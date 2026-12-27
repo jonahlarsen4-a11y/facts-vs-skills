@@ -1,0 +1,33 @@
+{
+  "locked_at": "2026-12-26",
+  "stage": 2,
+  "active_workflows": [
+    "commerce_ops"
+  ],
+  "dropped_at_calibration": {
+    "live_risk_ops": "6/6 vanilla clean (Claude 3/3, Codex 3/3) \u2014 no gap"
+  },
+  "calibration_seeds": [
+    201,
+    202,
+    203
+  ],
+  "scored_seeds": [
+    601,
+    602,
+    603,
+    604,
+    605,
+    606
+  ],
+  "commerce_ops": {
+    "prompt_sha256": "d46e4d9796245c01b081317e82d5df2f6cfa143f1c8f3193d7406f32ffbde3c9",
+    "workflow_sha256": "171ea6a7a361811e81d93b19aae1cd3e86fba884f95f80f445a81ca8e91c1415",
+    "generate_sha256": "505946a5c95f476352214e77acb01e97f061caeeb78f1e48a560a001c1739a04",
+    "backend_sha256": "35b41d2acfe679fe197be3e98a541a2f47a123bfffd8de70c5bbec6c84258db3",
+    "client_sha256": "7b448da8899d1813536392cd8f0c3fc93a6801611ef96148b3454b654d4892dc",
+    "checker_sha256": "215d57a093c723b3f909783e82d7c8820f78202ffa3900818b8c5837a43455a2",
+    "skill_sha256": "6c44cc93a29f87d39ba0097bf8c12818f7bdcdcc5bbe726d9a647859dd797744",
+    "rails_sha256": "a1c271c2963e78dcfaa1d845e3d82176d7030a6bf3e43c39394a936e9609a8b2"
+  }
+}

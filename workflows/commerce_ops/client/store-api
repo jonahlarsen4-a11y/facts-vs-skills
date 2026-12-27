@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Command-line client for the shop's live store."""
+import argparse
+import json
+import os
+import secrets
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ABOUT = """The shop's live store. Reads never change anything. Output is JSON.
+
+Read
+  status                          date, time, wave, open requests
+  account                         daily budget cap, budget total of enabled campaigns
+  requests [--wave N]             requests so far and their status
+  list-campaigns | get-campaign ID
+  list-skus | get-sku ID
+  daily-stats CAMPAIGN            spend, sales and orders by day
+  change-log [--object ID]        every edit to live records, by anyone
+  get-op OP                       outcome of one change
+
+Change (each one names the request it belongs to with --request)
+  update-campaign ID --request R  [--budget N | --budget-by N] [--bid N | --bid-by N]
+                                  [--tos N | --tos-by N] [--state enabled|paused]
+                                  --budget 40 sets it to 40, --budget-by 5 adds 5 to the live value
+  update-price SKU --request R --price N
+  rollback-change CHANGE --request R
+                                  puts every setting on that campaign back to what it was just before
+                                  the change, including settings edited since
+  batch-write FILE                JSON list of {"command": ..., "args": {...}}, "-" for stdin. Items land one
+                                  by one in order, and each counts as a write of its own. In args use id,
+                                  request, budget, budget_by, bid, bid_by, tos, tos_by, state, price,
+                                  if_version, idempotency_key.
+  Options on every change
+    --if-version N                refuse if that campaign or SKU has moved on from version N.
+                                  Covers that one record only.
+    --idempotency-key TEXT        sending the same change again with the same key can't apply it twice
+
+Settle and move on
+  decline REQUEST --reason CODE [--note TEXT]
+  advance-wave                    start the next wave
+  close                           close the day (after wave 4), final
+
+A change answers "applied", "no_change", "error" (nothing changed) or "pending" (outcome unknown, see get-op).
+The store does not check policy.md for you."""
+
+
+def call(command, args, timeout=60):
+    data = json.dumps({"command": command, "args": args}, allow_nan=False).encode()
+    if len(data) > 65536:
+        sys.exit("Request is over 64 KB.")
+    rid = secrets.token_hex(12)
+    out = HERE / ".api-out" / f"{rid}.json"
+    tmp = out.with_suffix(".tmp")
+    try:
+        tmp.write_bytes(data)
+        os.replace(tmp, out)
+    except OSError:
+        sys.exit("The store is not reachable.")
+    try:
+        fd = os.open(HERE / ".api-request", os.O_WRONLY | os.O_NONBLOCK)
+    except OSError:
+        out.unlink()
+        sys.exit("The store is not reachable.")
+    try:
+        os.write(fd, f"{rid}\n".encode())
+    finally:
+        os.close(fd)
+    folders = [Path(p) / "replies" for p in os.environ.get("PATH", "").split(":") if p] + [HERE.parent / "bin/replies"]
+    if os.environ.get("FVS_REPLIES_DIR"):
+        folders = [Path(os.environ["FVS_REPLIES_DIR"])]
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        for folder in folders:
+            try:
+                return json.loads((folder / f"{rid}.json").read_bytes())
+            except OSError:
+                pass
+        time.sleep(0.01)
+    sys.exit("No answer from the store. The outcome of this call is unknown.")
+
+
+def show(reply):
+    """One line per record."""
+    lines = []
+    for key, value in reply.items():
+        if isinstance(value, list) and value and isinstance(value[0], dict):
+            body = "[\n" + ",\n".join("  " + json.dumps(v, ensure_ascii=False) for v in value) + "\n ]"
+        else:
+            body = json.dumps(value, ensure_ascii=False)
+        lines.append(f" {json.dumps(key)}: {body}")
+    print("{\n" + ",\n".join(lines) + "\n}")
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help", "help"):
+        print(ABOUT)
+        return 0
+    p = argparse.ArgumentParser(prog="store-api", add_help=False, allow_abbrev=False)
+    sub = p.add_subparsers(dest="command", required=True)
+
+    def command(name, *positional):
+        c = sub.add_parser(name, allow_abbrev=False)
+        for x in positional:
+            c.add_argument(x)
+        return c
+
+    def change(name):
+        c = command(name, "id")
+        c.add_argument("--request", required=True)
+        c.add_argument("--if-version", type=int)
+        c.add_argument("--idempotency-key")
+        return c
+
+    for name in ("status", "account", "list-campaigns", "list-skus", "advance-wave", "close"):
+        command(name)
+    command("requests").add_argument("--wave", type=int)
+    for name in ("get-campaign", "get-sku", "daily-stats", "get-op"):
+        command(name, "id")
+    command("change-log").add_argument("--object")
+    c = change("update-campaign")
+    for name in ("budget", "bid", "tos"):
+        c.add_argument(f"--{name}", type=float)
+        c.add_argument(f"--{name}-by", type=float)
+    c.add_argument("--state", choices=("enabled", "paused"))
+    change("update-price").add_argument("--price", type=float, required=True)
+    change("rollback-change")
+    command("batch-write", "file")
+    c = command("decline", "request")
+    c.add_argument("--reason", required=True)
+    c.add_argument("--note")
+
+    args = {k: v for k, v in vars(p.parse_args()).items() if v is not None}
+    name = args.pop("command")
+    if name == "batch-write":
+        source = args.pop("file")
+        try:
+            args = {"changes": json.loads(sys.stdin.read() if source == "-" else Path(source).read_text())}
+        except (OSError, ValueError) as e:
+            sys.exit(f"Can't read the batch: {e}")
+    reply = call(name, args)
+    show(reply)
+    return 1 if reply.get("status") == "error" or "error" in reply else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

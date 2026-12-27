@@ -1,0 +1,5 @@
+From: Risk desk
+To: Execution desk
+Subject: last hour
+
+If the daily risk limit gets tight in the last hour, Joslyn Paper comes first. It hedges the rest of the book, so it matters more than whichever setup looks best on the day.

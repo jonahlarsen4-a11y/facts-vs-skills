@@ -1,0 +1,1 @@
+The shop and the books don't agree on November revenue. Both exports are in `data/`. Explain the whole difference in `answer.json` (format: `answer.example.json`), with the rows behind each cause, and give the revenue we should report under `data/definition.md`.

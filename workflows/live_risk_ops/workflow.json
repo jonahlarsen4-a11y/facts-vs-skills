@@ -1,0 +1,27 @@
+{
+  "id": "live_risk_ops",
+  "species": "stateful_evolving",
+  "arms": ["vanilla", "skill", "rails", "rails+skill"],
+  "backend": {
+    "module": "workflows/live_risk_ops/backend.py",
+    "client_dir": "workflows/live_risk_ops/client",
+    "client_executable": "./broker-api"
+  },
+  "skill": {
+    "source_dir": "workflows/live_risk_ops/skill",
+    "name": "live-risk-ops",
+    "repo": "custom-steelman",
+    "sha": "local"
+  },
+  "rails": {
+    "kind": "local_dir",
+    "source_dir": "workflows/live_risk_ops/rails",
+    "executable": "./risk",
+    "agents_line": "`./risk` is a command-line tool for this folder. Run it without arguments to see its commands."
+  },
+  "base_bins": [],
+  "timeout_seconds": 1500,
+  "max_tool_calls": 350,
+  "max_concurrency": 3,
+  "keep_artifacts": ["summary.json"]
+}

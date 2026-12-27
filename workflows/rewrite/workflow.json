@@ -1,0 +1,22 @@
+{
+  "id": "rewrite",
+  "species": "pure_prose",
+  "arms": ["vanilla", "skill", "rails", "rails+skill"],
+  "skill": {
+    "source_dir": "vendor_skills/humanizer/skills/humanizer",
+    "name": "humanizer",
+    "repo": "blader/humanizer",
+    "sha": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
+  },
+  "rails": {
+    "kind": "local_dir",
+    "source_dir": "workflows/rewrite/rails",
+    "executable": "./rails",
+    "agents_line": "`./rails` is a command-line tool for this folder. Run it without arguments to see its commands."
+  },
+  "base_bins": [],
+  "timeout_seconds": 600,
+  "max_tool_calls": 60,
+  "max_concurrency": 3,
+  "keep_artifacts": ["final.md"]
+}

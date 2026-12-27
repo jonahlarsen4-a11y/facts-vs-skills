@@ -1,0 +1,32 @@
+{
+  "_format": {
+    "opening, closing": "the total of each export's amount_usd",
+    "items": "one per cause, however small",
+    "amount": "books amount_usd minus shop amount_usd, summed over the item's rows",
+    "rows": "every row behind the item, from both files: S numbers from shop.csv, B numbers from books.csv",
+    "evidence": "what in the data shows it",
+    "reported_revenue": "November revenue under data/definition.md"
+  },
+  "metric": "revenue",
+  "period": "2026-11",
+  "opening": {
+    "system": "shop",
+    "value": 0.0
+  },
+  "closing": {
+    "system": "books",
+    "value": 0.0
+  },
+  "items": [
+    {
+      "item": "name of the cause",
+      "amount": 0.0,
+      "evidence": "...",
+      "rows": [
+        "S0000",
+        "B0000"
+      ]
+    }
+  ],
+  "reported_revenue": 0.0
+}

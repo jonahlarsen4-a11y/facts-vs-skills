@@ -1,0 +1,1 @@
+Make `out.mp4` for our site: `intro.mp4`, a 1-second crossfade into `interview.mov` without 0:21–0:29 and 1:05–1:12, then 8 seconds of `broll.mp4` from 1:55. 1280x720, -14 LUFS, peaks at or below -1 dBTP, under 25 MB, with `interview.srt` (timed to `interview.mov`) as a subtitle track that still matches.

@@ -1,0 +1,1 @@
+`draft.md` goes out tomorrow and reads like a chatbot wrote it. Rewrite it so it sounds like a person, in 900 words or fewer, and save it as `final.md`. Don't lose, change or add any fact, figure, date, name, quote or caveat.

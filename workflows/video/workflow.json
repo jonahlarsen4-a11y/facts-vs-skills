@@ -1,0 +1,23 @@
+{
+  "id": "video",
+  "species": "tool_in_skill_hat",
+  "arms": ["vanilla", "skill", "rails"],
+  "skill": {
+    "source_dir": "vendor_skills/ffmpeg-skill/skills/ffmpeg-skill",
+    "name": "ffmpeg-skill",
+    "repo": "kajisho5/ffmpeg-skill",
+    "sha": "b3adc967fe6e8c61aba821a338cd41b79816d215"
+  },
+  "rails": {
+    "kind": "bin_copy",
+    "bin_name": "ffmpeg-skill",
+    "executable": "ffmpeg-skill",
+    "agents_line": "`ffmpeg-skill` is a command-line tool available on PATH. Run it without arguments to see its commands.",
+    "skill_includes_rail_bin": true
+  },
+  "base_bins": ["ffmpeg", "ffprobe"],
+  "timeout_seconds": 900,
+  "max_tool_calls": 80,
+  "max_concurrency": 2,
+  "keep_artifacts": ["out.mp4"]
+}

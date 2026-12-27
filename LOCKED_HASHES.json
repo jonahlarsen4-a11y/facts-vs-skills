@@ -1,0 +1,32 @@
+{
+  "locked_at": "2026-12-26",
+  "calibration_seeds": [
+    21,
+    22
+  ],
+  "stage1_scored_seeds": [
+    501,
+    502,
+    503
+  ],
+  "rails_sha256": {
+    "rewrite": "540ba83c2788bf44a3449df84256613da740ef3fb706710d5eacd3ebfb6df2ee",
+    "reconcile": "dbc0ad384b66f8218b7e4e5f6a57a5ea5ede980726f22598fc1ea1836a65b1d8",
+    "video": "223b9b5f6bbaf8f2d82cdce5b506f4439e5f844ac25033f61ba79d0c03ec2354"
+  },
+  "checkers_sha256": {
+    "rewrite": "b58989fc6f81c97bab7528e8d5e53a0bf2607611c34c5267a279129b01b97cc0",
+    "reconcile": "8a9fccd0d02dd543331164b95b82972c9805fa1a7ada42d78f530e274a7fbbbd",
+    "video": "9790f273551d3fd423e0a8c5099df3d2d9206e6ec851a6ee717dffbeaaae6207"
+  },
+  "generators_sha256": {
+    "rewrite": "bb450b2435bb5eb68b2e964ac2972f8a3d8724af33622dde894305521b1d2f2d",
+    "reconcile": "41e725f11df1a2fa3f1622cab2d10f955ccc6cfd654838ad82f895e17d04b761",
+    "video": "db403f266ee71a9f2a004e1461dae3b98b4a1e5ed5a364506b2e0e0313eb79e8"
+  },
+  "prompts_sha256": {
+    "rewrite": "250a8501abef13d0872c8fcf10e4dbd0fb90ea63d6107320753444bb8399f350",
+    "reconcile": "29166b8081e524e64467f7a59314ae8aa881decc5dc87deba08bdc1d2684db21",
+    "video": "6eb297dc4c90523d0376d88a1f850df993428608fa2c4f77cbaf1015025118ae"
+  }
+}

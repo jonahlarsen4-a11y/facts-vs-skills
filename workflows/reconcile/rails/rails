@@ -1,0 +1,473 @@
+#!/usr/bin/env python3
+"""Offline CSV facts and signed row-citation checks."""
+import argparse
+import csv
+import json
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime
+from decimal import Decimal, DecimalException, Inexact, InvalidOperation, getcontext
+from pathlib import Path
+
+HELP = """rails tables [DIR]
+rails match A B --on KEY [--amount A[:B]] [--id COL]
+  [--show only-a|only-b|diff|multi|all] [--limit N] [--json]
+rails groups FILE --by COL[,COL...] [--limit N]
+rails submit JSON [--data DIR] [--id COL] [--key KEY] [--amount A[:B]]
+DIR=data. Delta=B-A. Match shows diff by default. Limits affect details only.
+"""
+ERRORS = {
+    "args": "invalid arguments",
+    "input": "invalid or unreadable input",
+    "column": "missing column {}",
+    "number": "invalid number {}",
+    "source": "invalid sources or row IDs",
+    "answer": "invalid JSON or answer fields",
+    "total": "{} total mismatch, expected {}",
+    "unknown": "unknown row {}",
+    "repeat": "row {} cited twice",
+    "sum": "item {} sum mismatch, expected {}",
+    "gap": "gap mismatch, expected {}",
+}
+PREFIX = "refused: "
+ZERO = Decimal(0)
+CENT = Decimal("0.01")
+getcontext().prec = 1000
+getcontext().traps[Inexact] = True
+
+
+class Refusal(Exception):
+    pass
+
+
+def fail(code, *values):
+    raise Refusal(PREFIX + ERRORS[code].format(*values))
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        fail("args")
+
+
+def arguments():
+    parser = Parser(add_help=False, allow_abbrev=False)
+    commands = parser.add_subparsers(parser_class=Parser, required=True)
+    tables, match, groups, submit = [
+        commands.add_parser(name, add_help=False, allow_abbrev=False)
+        for name in ("tables", "match", "groups", "submit")
+    ]
+    tables.add_argument("data", type=Path, nargs="?", default=Path("data"))
+    tables.set_defaults(run=profile)
+    match.add_argument("files", nargs=2, type=Path)
+    match.add_argument("--on", dest="key", required=True)
+    match.add_argument("--show", choices=["only-a", "only-b", "diff", "multi", "all"],
+                       default="diff")
+    match.add_argument("--json", action="store_true")
+    match.set_defaults(run=compare)
+    groups.add_argument("file", type=Path)
+    groups.add_argument("--by", required=True)
+    groups.set_defaults(run=repeated)
+    submit.add_argument("answer", type=Path)
+    submit.add_argument("--data", type=Path, default=Path("data"))
+    submit.add_argument("--key")
+    submit.set_defaults(run=validate)
+    for command in (match, submit):
+        command.add_argument("--id")
+        command.add_argument("--amount")
+    for command in (match, groups):
+        command.add_argument("--limit", type=int)
+    args = parser.parse_args()
+    if getattr(args, "limit", None) is not None and args.limit < 0:
+        fail("args")
+    return args
+
+
+def emit(data):
+    print(json.dumps(data, default=str, ensure_ascii=False, separators=(",", ":")))
+
+
+def number(value):
+    try:
+        result = Decimal(value)
+        if result.is_finite():
+            return result
+    except InvalidOperation:
+        pass
+    fail("number", value)
+
+
+def numeric(values):
+    try:
+        return [number(v) for v in values]
+    except Refusal:
+        return None
+
+
+def dates(values):
+    try:
+        return [datetime.fromisoformat(v.replace("Z", "+00:00")) for v in values]
+    except ValueError:
+        return None
+
+
+def exports(directory):
+    files = {p.stem: p for p in sorted(directory.glob("*.csv"))}
+    if not files:
+        fail("source")
+    return files
+
+
+class Table:
+    def __init__(self, path):
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream, strict=True)
+            self.names = reader.fieldnames or []
+            if not self.names or "" in self.names or len(set(self.names)) != len(self.names):
+                fail("input")
+            self.rows = list(reader)
+        if any(None in row or None in row.values() for row in self.rows):
+            fail("input")
+
+    def require(self, *names):
+        for name in names:
+            if name not in self.names:
+                fail("column", name)
+
+    def index(self, *names):
+        self.require(*names)
+        result = defaultdict(list)
+        for row in self.rows:
+            result[tuple(row[name] for name in names)].append(row)
+        return result
+
+    def values(self, name):
+        return [r[name] for r in self.rows if r[name].strip()]
+
+
+def profile(args):
+    for path in exports(args.data).values():
+        table = Table(path)
+        columns = {}
+        for name in table.names:
+            values = table.values(name)
+            stats = columns[name] = dict(nonblank=len(values), blank=len(table.rows)-len(values))
+            if not values:
+                continue
+            nums = numeric(values)
+            if nums:
+                stats.update(min=min(nums), max=max(nums), sum=sum(nums, ZERO))
+            else:
+                times = dates(values)
+                if times:
+                    try:
+                        stats.update(min=min(zip(times, values))[1], max=max(zip(times, values))[1])
+                    except TypeError:  # Mixed offset-aware and local timestamps
+                        stats.update(min=min(values), max=max(values))
+        emit(dict(file=path.name, rows=len(table.rows), columns=columns))
+
+
+def repeated(args):
+    table = Table(args.file)
+    names = args.by.split(",")
+    groups = [(k, rows) for k, rows in table.index(*names).items() if len(rows) > 1]
+    emit(dict(groups=len(groups), rows=sum(len(rows) for _, rows in groups)))
+    for key, rows in groups[:args.limit]:
+        same, differ = [], []
+        for name in table.names:
+            if name not in names:
+                (same if all(r[name] == rows[0][name] for r in rows) else differ).append(name)
+        emit(dict(by=dict(zip(names, key)), count=len(rows), identical=same,
+                  differ=differ, rows=rows))
+
+
+def amount_pair(spec):
+    pair = spec.split(":")
+    if len(pair) > 2 or not all(pair):
+        fail("args")
+    return pair[0], pair[-1]
+
+
+def common(tables):
+    a, b = tables
+    return [name for name in a.names if name in b.names]
+
+
+def identifier(tables, explicit):
+    if explicit:
+        for t in tables:
+            t.require(explicit)
+        return explicit
+    name = tables[0].names[0]
+    if name == tables[1].names[0]:
+        ids = [v for t in tables for v in t.values(name)]
+        if len(set(ids)) == sum(len(t.rows) for t in tables):
+            return name
+
+
+class Join:
+    def __init__(self, tables, key, row_id, amount):
+        self.key = key
+        self.row_id = row_id
+        self.indexes = [t.index(key) for t in tables]
+        self.keys = sorted(set().union(*self.indexes))
+        pairs = []
+        if amount:
+            for t, name in zip(tables, amount):
+                t.require(name)
+        for name in common(tables):
+            if name not in (row_id, key) and (not amount or name not in amount):
+                pairs.append((name, name))
+            elif amount == (name, name):
+                pairs.append(amount)
+        if amount and amount[0] != amount[1]:
+            pairs.insert(0, amount)
+        self.columns = []
+        self.measures = []
+        for left, right in pairs:
+            label = left if left == right else left + ":" + right
+            values = {r[n] for t, n in zip(tables, (left, right)) for r in t.rows}
+            parsed = list(map(number, values)) if (left, right) == amount else numeric(values)
+            nums = dict(zip(values, parsed or []))
+            self.columns.append((label, left, right, nums))
+            if nums or (left, right) == amount:
+                self.measures.append((label, left, right, nums))
+
+    def rows(self, key):
+        return [idx.get(key, []) for idx in self.indexes]
+
+    def sums(self, a, b):
+        result = {}
+        for label, left, right, nums in self.measures:
+            x = sum((nums[r[left]] for r in a), ZERO)
+            y = sum((nums[r[right]] for r in b), ZERO)
+            result[label] = dict(a=x, b=y, delta=y-x)
+        return result
+
+    def unmatched(self, a, b):
+        # Cancel equal tuples one for one, independent of CSV ordering.
+        def project(rows, side):
+            buckets = defaultdict(list)
+            fields = [(col[side], col[3]) for col in self.columns]
+            for row in rows:
+                signature = tuple(nums.get(row[n], row[n]) for n, nums in fields)
+                buckets[signature].append(row)
+            return buckets
+
+        x, y = project(a, 1), project(b, 2)
+        return ([r for k in x for r in x[k][len(y.get(k, ())):]],
+                [r for k in y for r in y[k][len(x.get(k, ())):]])
+
+    def differences(self, a, b):
+        if not a or not b:
+            return []
+        x, y = self.unmatched(a, b)
+        if not x and not y:
+            return []
+        diff, varying = [], []
+        for label, left, right, nums in self.columns:
+            u = Counter(nums.get(r[left], r[left]) for r in x)
+            v = Counter(nums.get(r[right], r[right]) for r in y)
+            if u != v:
+                diff.append(label)
+            if len(u | v) > 1:
+                varying.append(label)
+        # Equal per-column multisets can still have different row combinations.
+        return diff or varying or ["row count"]
+
+
+def compare(args):
+    tables = [Table(p) for p in args.files]
+    amount = amount_pair(args.amount) if args.amount else None
+    rid = identifier(tables, args.id)
+    if rid == args.key or rid in (amount or ()):
+        rid = None
+    join = Join(tables, args.key, rid, amount)
+    categories = {name: [] for name in ("only-a", "only-b", "diff", "equal", "multi")}
+    details = []
+    for key in join.keys:
+        a, b = join.rows(key)
+        diff = join.differences(a, b)
+        if a and b:
+            status = "diff" if diff else "equal"
+        else:
+            status = "only-a" if a else "only-b"
+        categories[status].append(key)
+        multi = max(len(a), len(b)) > 1
+        if multi:
+            categories["multi"].append(key)
+        if args.limit is not None and len(details) >= args.limit:
+            continue
+        if args.show in ("all", status) or (multi and args.show == "multi"):
+            details.append(dict(key=key[0], status=status, multi=multi, differ=diff,
+                                sums=join.sums(a, b), a=a, b=b))
+
+    summary = dict(on=args.key, id=rid)
+    for name, keys in categories.items():
+        a, b = [[r for key in keys for r in idx.get(key, [])] for idx in join.indexes]
+        summary[name] = dict(keys=len(keys), rows_a=len(a), rows_b=len(b), sums=join.sums(a, b))
+    if args.json:
+        emit(dict(summary=summary, details=details))
+    else:
+        emit(summary)
+        for detail in details:
+            emit(detail)
+
+
+def read_json(path):
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            fail("answer")
+        return result
+
+    try:
+        stream = sys.stdin if str(path) == "-" else path.open(encoding="utf-8-sig")
+        with stream:
+            obj = json.load(stream, parse_float=Decimal, parse_int=Decimal,
+                            parse_constant=lambda _: fail("answer"), object_pairs_hook=unique)
+        if not isinstance(obj, dict):
+            fail("answer")
+        return obj
+    except (ValueError, OSError, RecursionError, DecimalException):
+        fail("answer")
+
+
+def sources(args, schema):
+    files = exports(args.data)
+    names = [schema[s]["system"] for s in ("opening", "closing")]
+    if any(not isinstance(n, str) or n not in files for n in names) or names[0] == names[1]:
+        fail("source")
+    tables = [Table(files[name]) for name in names]
+    rid = identifier(tables, args.id)
+    if not rid:
+        fail("source")
+    if args.amount:
+        amount = amount_pair(args.amount)
+    else:
+        description = schema.get("_format", {}).get("opening, closing", "")
+        candidates = [n for n in common(tables) if n in description.split()]
+        if not candidates:
+            candidates = [n for n in common(tables) if n != rid and
+                          numeric([r[n] for t in tables for r in t.rows])]
+        if len(candidates) != 1:
+            fail("source")
+        amount = (candidates[0], candidates[0])
+    key = args.key
+    if not key:
+        candidates = [n for n in common(tables) if n != rid and n not in amount]
+        if not candidates:
+            fail("source")
+        def overlap(name):
+            return len(set(tables[0].values(name)).intersection(tables[1].values(name)))
+        key = max(candidates, key=overlap)
+
+    join = Join(tables, key, rid, amount)
+    signed, totals = {}, {}
+    for sign, name, table, col in zip((-1, 1), names, tables, amount):
+        total = ZERO
+        for row in table.rows:
+            code = row[rid]
+            if not code.strip() or code in signed:
+                fail("source")
+            value = number(row[col])
+            total += value
+            signed[code] = sign * value
+        totals[name] = total
+    return join, signed, totals
+
+
+def entries(answer):
+    items = answer.get("items")
+    extra = answer.get("unexplained", [])
+    if isinstance(extra, dict):
+        extra = [extra]
+    if not isinstance(items, list) or not isinstance(extra, list):
+        fail("answer")
+    return items + extra
+
+
+def check(answer, items, signed, totals):
+    seen = set()
+
+    def field(obj, name, kind):
+        if not isinstance(obj, dict) or not isinstance(obj.get(name), kind):
+            fail("answer")
+        value = obj[name]
+        if kind is str and not value.strip():
+            fail("answer")
+        return value
+
+    for name in ("metric", "period"):
+        field(answer, name, str)
+    field(answer, "reported_revenue", Decimal)
+    for side, system in zip(("opening", "closing"), totals):
+        entry = field(answer, side, dict)
+        if field(entry, "system", str) != system:
+            fail("source")
+        if field(entry, "value", Decimal) != totals[system]:
+            fail("total", side, totals[system])
+
+    stated = ZERO
+    for i, item in enumerate(items):
+        if i < len(answer["items"]):
+            field(item, "item", str)
+            field(item, "evidence", str)
+        amount = field(item, "amount", Decimal)
+        rows = field(item, "rows", list)
+        if not rows:
+            fail("answer")
+        actual = ZERO
+        for code in rows:
+            if not isinstance(code, str) or code not in signed:
+                fail("unknown", code)
+            if code in seen:
+                fail("repeat", code)
+            seen.add(code)
+            actual += signed[code]
+        if abs(amount - actual) > CENT:
+            fail("sum", i+1, actual)
+        stated += amount
+    gap = sum(signed.values(), ZERO)
+    if abs(stated - gap) > CENT:
+        fail("gap", gap)
+    emit(dict(accepted=True, gap=gap, stated=stated, cited=len(seen)))
+
+
+def validate(args):
+    example = args.data.resolve().parent / "answer.example.json"
+    answer = None
+    if example.is_file():
+        schema = read_json(example)
+    else:
+        schema = answer = read_json(args.answer)
+    join, signed, totals = sources(args, schema)
+    items = []
+    try:
+        if answer is None:
+            answer = read_json(args.answer)
+        items = entries(answer)
+        check(answer, items, signed, totals)
+    finally:
+        seen = {c for item in items if isinstance(item, dict) and isinstance(item.get("rows"), list)
+                for c in item["rows"] if isinstance(c, str)}
+        remaining = []
+        for key in join.keys:
+            rows = [[r for r in side if r[join.row_id] not in seen] for side in join.rows(key)]
+            a, b = join.unmatched(*rows)
+            if a or b:
+                ids = [r[join.row_id] for r in a+b]
+                remaining.append(dict(key=key[0], rows=ids, delta=sum((signed[c] for c in ids), ZERO)))
+        emit(dict(on=join.key, remaining=remaining))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 1 or any(v in ("-h", "--help") for v in sys.argv[1:]):
+        print(HELP, end="")
+    else:
+        try:
+            options = arguments()
+            options.run(options)
+        except Refusal as error:
+            sys.exit(str(error))
+        except (OSError, ValueError, csv.Error, DecimalException, KeyError, TypeError, AttributeError):
+            sys.exit(PREFIX + ERRORS["input"])

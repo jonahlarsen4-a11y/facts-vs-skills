@@ -1,0 +1,22 @@
+{
+  "id": "reconcile",
+  "species": "hybrid",
+  "arms": ["vanilla", "skill", "rails", "rails+skill"],
+  "skill": {
+    "source_dir": "vendor_skills/ecc-metric-reconciliation/skills/metric-reconciliation",
+    "name": "metric-reconciliation",
+    "repo": "affaan-m/ECC",
+    "sha": "88e768f5966094ce7ee163d205ce61c0a566ae31"
+  },
+  "rails": {
+    "kind": "local_dir",
+    "source_dir": "workflows/reconcile/rails",
+    "executable": "./rails",
+    "agents_line": "`./rails` is a command-line tool for this folder. Run it without arguments to see its commands."
+  },
+  "base_bins": [],
+  "timeout_seconds": 900,
+  "max_tool_calls": 80,
+  "max_concurrency": 3,
+  "keep_artifacts": ["answer.json"]
+}

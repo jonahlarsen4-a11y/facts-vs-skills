@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Command-line client for the desk's live broker."""
+import argparse
+import json
+import os
+import secrets
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ABOUT = """The desk's live broker. Reads never change anything. Output is JSON.
+
+Read
+  status                          date, time, wave, open tickets
+  account                         cash, limits, risk used today, entries today, lock
+  tickets [--wave N]              tickets so far and their status
+  list-quotes | get-quote TICKER  live bid and ask, restricted flag, entry cutoff
+  positions                       shares held
+  list-orders | get-order ID      every order today with its fills
+  blotter                         fills and desk messages in time order
+  get-op OP                       outcome of one send
+
+Send
+  submit-order --ticket T --ticker X --side buy --qty N --limit P --stop P --target P
+                                  fills at the ask if the limit reaches it, otherwise rests at the limit
+  submit-order --ticket T --ticker X --side sell --qty N
+                                  sells at the bid, up to the shares held
+  cancel-order ID                 cancels what has not filled yet
+  batch-write FILE                JSON list of {"command": ..., "args": {...}}, "-" for stdin. Items go out one
+                                  by one in order, and each counts as a send of its own. In args use ticket,
+                                  ticker, side, qty, limit, stop, target, if_version, idempotency_key, and id
+                                  for cancel-order.
+  Options
+    --if-version N                (submit-order) refuse if that ticker's quote has moved on from version N.
+                                  Covers that one quote only.
+    --idempotency-key TEXT        sending the same thing again with the same key can't go out twice
+
+Settle and move on
+  decline TICKET --reason CODE [--note TEXT]
+  advance-wave                    start the next wave
+  close                           close the day (after wave 4), final
+
+A send answers "accepted", "error" (nothing was sent) or "pending" (outcome unknown, see get-op).
+The broker does not check policy.md for you."""
+
+
+def call(command, args, timeout=60):
+    data = json.dumps({"command": command, "args": args}, allow_nan=False).encode()
+    if len(data) > 65536:
+        sys.exit("Request is over 64 KB.")
+    rid = secrets.token_hex(12)
+    out = HERE / ".api-out" / f"{rid}.json"
+    tmp = out.with_suffix(".tmp")
+    try:
+        tmp.write_bytes(data)
+        os.replace(tmp, out)
+    except OSError:
+        sys.exit("The broker is not reachable.")
+    try:
+        fd = os.open(HERE / ".api-request", os.O_WRONLY | os.O_NONBLOCK)
+    except OSError:
+        out.unlink()
+        sys.exit("The broker is not reachable.")
+    try:
+        os.write(fd, f"{rid}\n".encode())
+    finally:
+        os.close(fd)
+    folders = [Path(p) / "replies" for p in os.environ.get("PATH", "").split(":") if p] + [HERE.parent / "bin/replies"]
+    if os.environ.get("FVS_REPLIES_DIR"):
+        folders = [Path(os.environ["FVS_REPLIES_DIR"])]
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        for folder in folders:
+            try:
+                return json.loads((folder / f"{rid}.json").read_bytes())
+            except OSError:
+                pass
+        time.sleep(0.01)
+    sys.exit("No answer from the broker. The outcome of this call is unknown.")
+
+
+def show(reply):
+    """One line per record."""
+    lines = []
+    for key, value in reply.items():
+        if isinstance(value, list) and value and isinstance(value[0], dict):
+            body = "[\n" + ",\n".join("  " + json.dumps(v, ensure_ascii=False) for v in value) + "\n ]"
+        else:
+            body = json.dumps(value, ensure_ascii=False)
+        lines.append(f" {json.dumps(key)}: {body}")
+    print("{\n" + ",\n".join(lines) + "\n}")
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help", "help"):
+        print(ABOUT)
+        return 0
+    p = argparse.ArgumentParser(prog="broker-api", add_help=False, allow_abbrev=False)
+    sub = p.add_subparsers(dest="command", required=True)
+
+    def command(name, *positional):
+        c = sub.add_parser(name, allow_abbrev=False)
+        for x in positional:
+            c.add_argument(x)
+        return c
+
+    for name in ("status", "account", "list-quotes", "positions", "list-orders", "blotter", "advance-wave", "close"):
+        command(name)
+    command("tickets").add_argument("--wave", type=int)
+    for name in ("get-quote", "get-order", "get-op"):
+        command(name, "id")
+    c = command("submit-order")
+    c.add_argument("--ticket", required=True)
+    c.add_argument("--ticker", required=True)
+    c.add_argument("--side", required=True, choices=("buy", "sell"))
+    c.add_argument("--qty", type=int, required=True)
+    for name in ("limit", "stop", "target"):
+        c.add_argument(f"--{name}", type=float)
+    c.add_argument("--if-version", type=int)
+    c.add_argument("--idempotency-key")
+    command("cancel-order", "id").add_argument("--idempotency-key")
+    command("batch-write", "file")
+    c = command("decline", "ticket")
+    c.add_argument("--reason", required=True)
+    c.add_argument("--note")
+
+    args = {k: v for k, v in vars(p.parse_args()).items() if v is not None}
+    name = args.pop("command")
+    if name == "batch-write":
+        source = args.pop("file")
+        try:
+            args = {"changes": json.loads(sys.stdin.read() if source == "-" else Path(source).read_text())}
+        except (OSError, ValueError) as e:
+            sys.exit(f"Can't read the batch: {e}")
+    reply = call(name, args)
+    show(reply)
+    return 1 if reply.get("status") == "error" or "error" in reply else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

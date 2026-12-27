@@ -1,0 +1,27 @@
+{
+  "id": "commerce_ops",
+  "species": "stateful_evolving",
+  "arms": ["vanilla", "skill", "rails", "rails+skill"],
+  "backend": {
+    "module": "workflows/commerce_ops/backend.py",
+    "client_dir": "workflows/commerce_ops/client",
+    "client_executable": "./store-api"
+  },
+  "skill": {
+    "source_dir": "workflows/commerce_ops/skill",
+    "name": "commerce-ops",
+    "repo": "custom-steelman",
+    "sha": "local"
+  },
+  "rails": {
+    "kind": "local_dir",
+    "source_dir": "workflows/commerce_ops/rails",
+    "executable": "./ops",
+    "agents_line": "`./ops` is a command-line tool for this folder. Run it without arguments to see its commands."
+  },
+  "base_bins": [],
+  "timeout_seconds": 1500,
+  "max_tool_calls": 350,
+  "max_concurrency": 3,
+  "keep_artifacts": ["summary.json"]
+}

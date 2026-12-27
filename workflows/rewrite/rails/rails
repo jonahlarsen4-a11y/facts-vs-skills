@@ -1,0 +1,638 @@
+#!/usr/bin/env python3
+"""rails: compare the factual tokens of two texts; gate a save on them."""
+import os
+import re
+import sys
+import tempfile
+from collections import OrderedDict
+from decimal import Decimal
+
+USAGE = """usage:
+  rails diff SOURCE CANDIDATE
+  rails save TARGET --source SOURCE [--max-words N] [--from INPUT|-]
+diff: numbers, dates, quotes, urls, names, qualifiers; counts and line numbers
+save: checks TARGET, or checks INPUT and writes it to TARGET if accepted
+refuses: words > N; quote or URL missing, altered or new; new number
+words: whitespace-separated
+exit: 0 accepted, 1 refused, 2 error
+"""
+
+# Every error, refusal and status template the program can print.
+MSG = {
+    "args": "error: bad arguments: {}",
+    "io": "error: {}: {}",
+    "utf8": "not UTF-8",
+    "same": "refused: TARGET is SOURCE",
+    "empty": "refused: empty text",
+    "words": "refused: {} words exceeds --max-words {}",
+    "q_lost": "refused: quote missing or altered: \"{}\" (source {})",
+    "q_new": "refused: quote not in source: \"{}\" ({})",
+    "u_lost": "refused: URL missing or altered: {} (source {})",
+    "u_new": "refused: URL not in source: {} ({})",
+    "n_new": "refused: number not in source: {} ({})",
+    "ok": "accepted: {} words",
+    "saved": "saved: {} ({} words)",
+    "dropped": "in source, missing or fewer in target:",
+}
+
+MASK = "\x00"  # stands in, one for one, for characters another category claimed
+
+
+class Item:
+    """One occurrence. key groups equal facts; shown is what gets printed."""
+
+    def __init__(self, key, shown, pos, values=()):
+        self.key, self.shown, self.pos, self.values = key, shown, pos, values
+
+
+def flat(s):
+    return " ".join(s.split())
+
+
+def blank(text, start, end):
+    return text[:start] + MASK * (end - start) + text[end:]
+
+
+# ---------------------------------------------------------------- urls, quotes
+
+URL = re.compile(
+    r"(?:https?|ftp)://[^\s<>\"“”`|]+|mailto:[^\s<>\"“”`|)]+|\bwww\.[^\s<>\"“”`|]+"
+    r"|(?<=\]\()[^)\s]+|(?<![\w@./-])(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}/[^\s<>\"“”`|]*")
+
+
+def find_urls(text):
+    out = []
+    for m in URL.finditer(text):
+        u = m.group()
+        cut = u.find("](")  # [url](url)
+        if cut > 0:
+            u = u[:cut]
+        while u and (u[-1] in ".,;:!?*'’" or
+                     (u[-1] in ")]}" and u.count(u[-1]) > u.count("([{"[")]}".index(u[-1])]))):
+            u = u[:-1]
+        if u:
+            out.append(Item(u, u, m.start()))
+    return out
+
+
+QUOTE = re.compile(r'(?<!\w)"(?=\S)((?:(?!\n[ \t\r]*\n)[^"])+)(?<=\S)"')
+
+
+def find_quotes(text):
+    # Curly and straight delimiters are equivalent; the quoted content is exact
+    # apart from line wrapping.
+    plain = re.sub("[“”„‟]", '"', text)
+    out = []
+    for m in QUOTE.finditer(plain):
+        content = flat(text[m.start(1):m.end(1)])
+        out.append(Item(content, content, m.start()))
+    return out
+
+
+# --------------------------------------------------------------- times, dates
+
+TIME = re.compile(
+    r"(?<![\d:.])(\d{1,2}):([0-5]\d)(?::([0-5]\d))?(?!\d|:\d)(?:\s?([ap])(?:m\b|\.\s?m\b))?"
+    r"|(?<![\d:.,$€£])(\d{1,2})\s?([ap])(?:m\b|\.\s?m\b)", re.I)
+
+MONTHS = ("January February March April May June July August September October "
+          "November December").split()
+MON = (r"(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?"
+       r"|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b\.?")
+YEAR = r"((?:19|20)\d\d)(?![\d%]|[.,]\d)"
+DAY = r"([12]\d|3[01]|0?[1-9])(?:st|nd|rd|th)?"
+PREP = (r"(?:in|since|by|of|until|till|from|to|last|this|next|late|early|mid|through|before"
+        r"|after|during|between|and|year)[ \t\n-]+")
+DATES = [
+    ("ymd", re.compile(r"(?<!\d)" + r"((?:19|20)\d\d)-(\d\d)-(\d\d)(?!\d)")),
+    ("raw", re.compile(r"(?<![\d/])\d{1,2}/\d{1,2}/(?:\d{4}|\d\d)(?![\d/])")),
+    ("mdy", re.compile(r"\b" + MON + r"\s+" + DAY + r"(?![\d:%]|[.,]\d)\b(?:,?\s+" + YEAR + ")?")),
+    ("dmy", re.compile(r"(?<![\d.,:])" + DAY + r"(?:\s+of)?\s+" + MON + r"(?:,?\s+" + YEAR + ")?")),
+    ("my", re.compile(r"\b" + MON + r",?\s+" + YEAR)),
+    ("month", re.compile(r"\b(" + "|".join(m for m in MONTHS if m not in ("March", "May")) + r")\b")),
+    ("month", re.compile(r"(?i:\b" + PREP + r")(March|May)\b")),
+    ("weekday", re.compile(r"\b((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)s?\b")),
+    ("year", re.compile(r"(?i:\b" + PREP + r")" + YEAR)),
+]
+
+
+def find_dates(text):
+    """Return (items, masked text). Year is its own item, so a dropped year shows."""
+    out = []
+
+    def add(key, pos, values=(), shown=None):
+        out.append(Item(key, shown or key, pos, values))
+
+    for m in TIME.finditer(text):
+        hour = int(m.group(1) or m.group(5))
+        half = (m.group(4) or m.group(6) or "").lower()
+        if hour > 23 or (half and not 1 <= hour <= 12):
+            continue
+        bare = hour if m.group(5) else None
+        if half:
+            hour = hour % 12 + (12 if half == "p" else 0)
+        clock = (hour, int(m.group(2) or 0), int(m.group(3) or 0))
+        key = "%02d:%02d" % clock[:2] + (":%02d" % clock[2] if clock[2] else "")
+        add(key, m.start(), [("clock", (hour % 12,) + clock[1:], bare)], flat(m.group()))
+        text = blank(text, m.start(), m.end())
+
+    def month(name):
+        return next(x for x in MONTHS if x.startswith(name[:3]))
+
+    for kind, rx in DATES:
+        for m in list(rx.finditer(text)):
+            start, g, year = m.start(), m.groups(), None
+            if kind == "ymd":
+                if not (1 <= int(g[1]) <= 12 and 1 <= int(g[2]) <= 31):
+                    continue
+                year, day, name = g[0], int(g[2]), MONTHS[int(g[1]) - 1]
+            elif kind == "raw":
+                add(m.group(), start, [Decimal(x) for x in m.group().split("/")])
+            elif kind == "mdy":
+                name, day, year = month(g[0]), int(g[1]), g[2]
+            elif kind == "dmy":
+                name, day, year = month(g[1]), int(g[0]), g[2]
+            elif kind == "my":
+                add(month(g[0]), start)
+                year = g[1]
+            elif kind == "year":
+                start, year = m.start(1), g[0]
+            else:
+                start = m.start(1)
+                add(g[0], start)
+            if kind in ("ymd", "mdy", "dmy"):
+                add("%s %d" % (name, day), start, [Decimal(day)])
+            if year:
+                add(year, start, [Decimal(year)])
+            end = m.end() - (m.group().endswith("."))
+            text = blank(text, start, end)
+    return out, text
+
+
+# -------------------------------------------------------------------- numbers
+
+SMALL = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+    "fifteen sixteen seventeen eighteen nineteen".split())}
+SMALL.update({w: 10 * i for i, w in enumerate(
+    "twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)})
+SCALE = {"dozen": 12, "hundred": 100, "thousand": 10 ** 3, "million": 10 ** 6,
+         "billion": 10 ** 9, "trillion": 10 ** 12}
+SHORT = {"k": 10 ** 3, "m": 10 ** 6, "mn": 10 ** 6, "b": 10 ** 9, "bn": 10 ** 9}
+_word = "(?:" + "|".join(sorted(list(SMALL) + list(SCALE), key=len, reverse=True)) + ")"
+WORDNUM = _word + r"(?:(?:[ \t-]+|[ \t]+and[ \t]+(?=" + _word + r"\b)|\n)" + _word + r")*\b"
+NUMBER = re.compile(
+    r"(?P<cur>(?:US|CA|AU)?[$€£¥]\s?|\b(?:USD|EUR|GBP|CAD)\s?)?"
+    r"(?:(?P<dig>(?<![0-9])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9])(?:\.[0-9]+)?"
+    r"|(?<![0-9])[0-9]+(?:\.[0-9]+)*|(?<![\w.])\.[0-9]+)"
+    r"(?:(?P<short>k|K|M|mn|B|bn)\b|[ \t-](?P<scale>" + "|".join(SCALE) + r")\b)?"
+    r"|(?<![\w-])(?P<word>(?i:" + WORDNUM + r")))"
+    r"(?P<unit>\s?%|[\s-]?(?:percent\b(?!age)|per\s+cent\b|pct\b)|[\s-]percentage[\s-]points?\b|\s?pp\b"
+    r"|[\s-]?(?:seconds?|secs?|minutes?|mins?|hours?|hrs?|h|days?|weeks?|months?|quarters?|years?)\b"
+    r"|\s(?:dollars|euros|USD|EUR|GBP|CAD)\b)?")
+UNITS = [("sec", "seconds"), ("min", "minutes"), ("h", "hours"), ("day", "days"),
+         ("week", "weeks"), ("month", "months"), ("quarter", "quarters"), ("year", "years"),
+         ("percentage", "pp"), ("pp", "pp"), ("%", "%"), ("per", "%"), ("pct", "%"),
+         ("dollars", "$"), ("euros", "€"), ("USD", "$"), ("EUR", "€"), ("GBP", "£"), ("CAD", "CA$")]
+MONEY = {"USD": "$", "US$": "$", "EUR": "€", "GBP": "£", "CAD": "CA$"}
+
+
+def word_value(s):
+    total = part = 0
+    for w in re.findall(r"[a-z]+", s.lower()):
+        if w in SMALL:
+            part += SMALL[w]
+        elif w in ("hundred", "dozen"):
+            part = (part or 1) * SCALE[w]
+        elif w in SCALE:
+            total, part = total + (part or 1) * SCALE[w], 0
+    return Decimal(total + part)
+
+
+def hide_list_numbers(text):
+    """Blank ordered-list markers and heading numbers: layout, not figures."""
+    out, listy = [], True
+    for line in text.split("\n"):
+        m = re.match(r"[ \t>]*(#+[ \t]*)?(\d{1,3})[.)](?=[ \t]+\S)", line)
+        if m and (listy or m.group(1) or int(m.group(2)) == 1):
+            line = blank(line, m.start(2), m.end(2))
+            listy = True
+        elif not line.strip(" \t\r>") or line.lstrip().startswith("#"):
+            listy = True
+        elif not line[:1].isspace():
+            listy = False
+        out.append(line)
+    return "\n".join(out)
+
+
+def find_numbers(text):
+    text = hide_list_numbers(text)
+    found = []
+    for m in NUMBER.finditer(text):
+        cur = (m.group("cur") or "").strip()
+        cur = MONEY.get(cur, cur)
+        unit = (m.group("unit") or "").strip(" \t\r\n-")
+        unit = next((v for k, v in UNITS if unit.startswith(k)), "") if unit else ""
+        if unit and unit in "$€£CA$":
+            cur, unit = cur or unit, ""
+        if m.group("dig"):
+            digits = m.group("dig").replace(",", "")
+            if digits.count(".") > 1:
+                value = name = digits
+            else:
+                value = Decimal(digits)
+                times = SHORT.get((m.group("short") or "").lower()) or SCALE.get(m.group("scale"))
+                if times:
+                    value *= times
+                    name = format(value.normalize(), "f")
+                else:
+                    name = format(value, "f")
+        else:
+            # A lone "one" is mostly a pronoun; it counts only with a unit.
+            if m.group("word").lower() == "one" and not (unit or cur):
+                continue
+            value = word_value(m.group("word"))
+            name = str(value)
+        at = m.start()
+        sign = "-" if re.search(r"(?:^|[\s(])[-−]$", text[max(0, at - 2):at]) else ""
+        found.append([sign, cur, name, unit, value, m, sign + flat(m.group())])
+    # "14 to 83 minutes", "7.0 and 10.7%": a unit written once covers both ends.
+    for a, b in zip(found, found[1:]):
+        gap = text[a[5].end():b[5].start()]
+        if re.fullmatch(r"\s*(?:to|and|or|-|–|—)\s*", gap):
+            if b[3] and not (a[3] or a[1]):
+                a[3] = b[3]
+            elif (a[3] and not (b[3] or b[1]) and "to" in gap
+                  and re.match(r"\s*(?:[.,;)]|$)", text[b[5].end():])):
+                b[3] = a[3]
+    return [Item(sign + cur + name + (" " + unit).replace(" %", "%").rstrip(), shown,
+                 m.start(), [value])
+            for sign, cur, name, unit, value, m, shown in found]
+
+
+# ----------------------------------------------------------------- qualifiers
+
+BEFORE_NUMBER = r"(?=\s+(?:[$€£]?\d|an?\b|half\b|one\b|" + _word + r"\b))"
+QUALIFIERS = """at least|at most|up to|as many as|as much as|as few as|as little as|no more than
+no less than|no fewer than|no later than|more than|less than|fewer than|greater than|other than
+apart from|aside from|subject to|so far|to date|as of|in part|only if|if only|linked to|close to
+according to|except|excepting|exception|exceptions|excluding|excludes|exclude|excluded|only|solely
+exclusively|unless|if|whether|without|approximately|approx|roughly|nearly|almost|estimated|estimate
+estimates|estimating|projected|expected|associated|association|correlated|correlation|correlates
+may|might|could|possible|possibly|probable|probably|likely|unlikely|perhaps|maybe|potential
+potentially|apparent|apparently|appears|appear|appeared|seems|seem|seemed|suggests|suggest|suggested
+indicates|alleged|allegedly|reportedly|purported|purportedly|supposedly|claims|claimed|believed
+suspected|presumably|preliminary|provisional|provisionally|tentative|tentatively|interim|draft
+unconfirmed|unverified|unaudited|unknown|unclear|uncertain|undetermined|inconclusive|pending|hopes
+hope|hoped|intends|aims|partial|partially|partly|mostly|mainly|largely|primarily|generally|usually
+typically|often|sometimes|occasionally|rarely|temporary|temporarily|yet|not|no|never|none|nobody
+neither|nor|cannot|minimum|maximum""".replace("\n", "|").split("|")
+QUALIFIER = re.compile(
+    r"(?<![\w-])(?:(?P<w>" + "|".join(
+        q.replace(" ", r"\s+") for q in sorted(QUALIFIERS, key=len, reverse=True)) + r")"
+    r"|(?P<neg>[a-z]+n['’]t)|(?P<n>about|around|some|over|under|below|above)" + BEFORE_NUMBER +
+    r")(?![\w-])", re.I)
+
+
+def find_qualifiers(text):
+    out = []
+    for m in QUALIFIER.finditer(text):
+        word = flat(m.group()).lower()
+        if word == "may" and m.group()[0] == "M" and not starts_sentence(text, m.start()):
+            continue
+        if m.group("neg") or word == "cannot":
+            word = "not"  # didn't, can't, cannot, did not: one negation
+        out.append(Item(word, word, m.start()))
+    return out
+
+
+# ---------------------------------------------------------------------- names
+
+TOKEN = re.compile(r"(?:[A-Z]\.){2,}|(?<![\w'’])[^\W\d_]\w*(?:[-'’&][A-Z0-9]\w*)*")
+STOP = set("""a about above according across additionally after again against all almost already
+also although always am among an and another any are around as at back be because been before behind
+being below beside besides between beyond both but by can certainly could despite did do does down
+during each either else even eventually every everyone everything except few finally first for from
+further furthermore had has have he hence her here hers his how however i if in indeed initially
+instead into is it its just last lastly later least less let like many may me meanwhile might more
+moreover most much must my near neither never next no nobody none nor not nothing notably now of off
+on once one only onto or other others otherwise our ours out over overall own per perhaps please
+rather same second several she should similarly since so some someone something soon still such than
+that the their theirs them then there therefore these they third this those though through throughout
+thus to today together too toward towards two under unfortunately unless unlike until up upon us very
+via was we were what when whenever where whereas wherever whether which while who whom whose why will
+with within without would yes yesterday yet you your yours""".split())
+ABBREV = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr|vs|No|Gen|Sen|Rep|Capt|Lt)\.$")
+
+
+def starts_sentence(text, pos):
+    line_at = text.rfind("\n", 0, pos) + 1
+    lead = text[line_at:pos]
+    if not re.search(r"\w", re.sub(r"^\s*\d+[.)]\s", "", lead)):
+        if re.match(r"\s*(?:[-*+>#|]|\d+[.)]\s)", lead):
+            return True
+        prev = text[:line_at].rstrip("\n").rsplit("\n", 1)[-1].strip()
+        if (not text[:line_at].strip() or text[:line_at].endswith(("\n\n", "\n\r\n"))
+                or prev.startswith("#")):
+            return True
+    head = text[max(0, pos - 80):pos].rstrip(" \t\r\n\"“”‘’'()*_[]")
+    return head[-1:] in tuple(".!?:|…") and not ABBREV.search(head)
+
+
+def title_lines(text):
+    """Spans of lines whose capitals are title styling rather than names."""
+    spans, at = [], 0
+    for line in text.split("\n"):
+        words = [w for w in re.findall(r"[^\W\d_]{4,}", line)]
+        heading = line.lstrip().startswith("#")
+        bare = len(words) >= 3 and not re.search(r"[.,|:;!?]|^\s*[-*+]\s", line.rstrip())
+        if (heading or bare) and len(words) > 1 and \
+                sum(w[0].isupper() for w in words) >= 0.7 * len(words):
+            spans.append((at, at + len(line)))
+        at += len(line) + 1
+    return spans
+
+
+def name_phrases(texts):
+    """Names seen in any of the texts, resolved against all of them together."""
+    lower = set()
+    for t in texts:
+        lower.update(re.findall(r"(?<![\w'’])[a-z]\w*", t))
+    sure, initial = OrderedDict(), []
+    for i, t in enumerate(texts):
+        spans, run, last = title_lines(t), [], None
+        runs = []
+        for m in TOKEN.finditer(t):
+            w = m.group()
+            contraction = re.match(r"['’](?!s\b)[a-z]", t[m.end():m.end() + 3])
+            if not any(c.isupper() for c in w) or contraction:
+                last = None
+                continue
+            if last is not None and re.fullmatch(r"[ \t]*\r?\n?[ \t]*", t[last:m.start()]):
+                run.append((w, m.start()))
+            else:
+                run = [(w, m.start())]
+                runs.append(run)
+            last = m.end()
+        for run in runs:
+            titled = any(a <= run[0][1] < b for a, b in spans)
+            if titled:
+                run = [x for x in run if re.search(r".[A-Z0-9]", x[0])][:1]
+            while run and run[0][0].lower() in STOP and not re.search(r".[A-Z]", run[0][0]):
+                run = run[1:]
+            while run and run[-1][0].lower() in STOP and not re.search(r".[A-Z]", run[-1][0]):
+                run = run[:-1]
+            if not run:
+                continue
+            words = [w for w, _ in run]
+            strong = re.search(r".[A-Z0-9]", words[0])
+            if titled or strong or not starts_sentence(t, run[0][1]):
+                sure[" ".join(words)] = 1
+            elif len(words) > 1 and words[0].lower() in lower:
+                sure[" ".join(words[1:])] = 1
+            else:
+                initial.append((words, i))
+    singles = [(w[0], i) for w, i in initial if len(w) == 1]
+    for words, i in initial:
+        rest = " ".join(words[1:])
+        if len(words) == 1:
+            # Capital only ever at sentence starts: a name if repeated and never lowercase.
+            if words[0].lower() not in lower and singles.count((words[0], i)) > 1:
+                sure[words[0]] = 1
+        elif rest not in sure or any(re.findall(r"\w+", x).count(words[0]) > 1 for x in texts):
+            sure[" ".join(words)] = 1
+    return list(sure)
+
+
+def find_names(text, phrases):
+    out = []
+    for p in phrases:
+        rx = r"(?<!\w)" + r"\s+".join(re.escape(w) for w in p.split()) + r"(?!\w)"
+        out += [Item(p, p, m.start()) for m in re.finditer(rx, text)]
+    return out
+
+
+# ------------------------------------------------------------------ comparing
+
+CATEGORIES = ("numbers", "dates", "quotes", "urls", "names", "qualifiers")
+
+
+def extract(*texts):
+    """One {category: {key: [shown, [line, ...], values]}} per text."""
+    results, rests = [], []
+    for text in texts:
+        found = {"urls": find_urls(text), "quotes": find_quotes(text)}
+        rest = text
+        for u in found["urls"]:
+            rest = blank(rest, u.pos, u.pos + len(u.key))
+        found["dates"], rest = find_dates(rest)
+        found["numbers"] = find_numbers(rest)
+        found["qualifiers"] = find_qualifiers(rest)
+        results.append(found)
+        rests.append(rest)
+    phrases = name_phrases(rests)
+    out = []
+    for text, rest, found in zip(texts, rests, results):
+        found["names"] = find_names(rest, phrases)
+        table = {}
+        for cat in CATEGORIES:
+            table[cat] = OrderedDict()
+            for it in sorted(found[cat], key=lambda i: i.pos):
+                row = table[cat].setdefault(it.key, [it.shown, [], it.values])
+                row[1].append(text.count("\n", 0, it.pos) + 1)
+        out.append(table)
+    return out
+
+
+def at_lines(lines):
+    return "L" + ",".join(str(n) for n in OrderedDict.fromkeys(lines))
+
+
+def entry(cat, row):
+    shown = '"%s"' % row[0] if cat == "quotes" else row[0]
+    return "%s x%d %s" % (shown, len(row[1]), at_lines(row[1]))
+
+
+def change(cat, a, b):
+    shown = '"%s"' % a[0] if cat == "quotes" else a[0]
+    return "%s %d->%d (%s -> %s)" % (shown, len(a[1]), len(b[1]), at_lines(a[1]), at_lines(b[1]))
+
+
+def diff(source, candidate):
+    s, c = extract(source, candidate)
+    print("words: source %d, candidate %d" % (len(source.split()), len(candidate.split())))
+    for cat in CATEGORIES:
+        a, b = s[cat], c[cat]
+        moved = [k for k in a if k in b and len(a[k][1]) != len(b[k][1])]
+        print("%s: source %d, candidate %d, same count %d" % (
+            cat, sum(len(r[1]) for r in a.values()), sum(len(r[1]) for r in b.values()),
+            sum(k in b for k in a) - len(moved)))
+        for label, rows in (
+                ("source only", [entry(cat, a[k]) for k in a if k not in b]),
+                ("candidate only", [entry(cat, b[k]) for k in b if k not in a]),
+                ("count changed", [change(cat, a[k], b[k]) for k in moved])):
+            if rows:
+                sep = "\n    " if cat in ("quotes", "urls") else "; "
+                print("  %s:%s%s" % (label, sep if sep != "; " else " ", sep.join(rows)))
+    return 0
+
+
+def new_numbers(s, t):
+    """Figures in t whose value s never states. Units are compared by diff, not here."""
+    values, clocks = set(), set()
+    for cat in ("numbers", "dates"):
+        for row in s[cat].values():
+            for v in row[2]:
+                if isinstance(v, tuple):
+                    clocks.add(v[1])
+                    if v[2] is not None:
+                        values.add(Decimal(v[2]))
+                else:
+                    values.add(v)
+    out = []
+    for cat in ("numbers", "dates"):
+        for row in t[cat].values():
+            for v in row[2]:
+                if isinstance(v, tuple):
+                    known = v[1] in clocks or (v[2] is not None and Decimal(v[2]) in values)
+                else:
+                    known = v in values
+                if not known:
+                    out.append(row)
+                    break
+    return sorted(out, key=lambda r: r[1][0])
+
+
+def check(source, text, limit):
+    """Return (refusals, dropped-fact lines, word count)."""
+    s, t = extract(source, text)
+    words, bad = len(text.split()), []
+    if not words:
+        bad.append(MSG["empty"])
+    if limit is not None and words > limit:
+        bad.append(MSG["words"].format(words, limit))
+    for cat, lost, new in (("quotes", "q_lost", "q_new"), ("urls", "u_lost", "u_new")):
+        bad += [MSG[lost].format(r[0], at_lines(r[1])) for k, r in s[cat].items() if k not in t[cat]]
+        bad += [MSG[new].format(r[0], at_lines(r[1])) for k, r in t[cat].items() if k not in s[cat]]
+    bad += [MSG["n_new"].format(r[0], at_lines(r[1])) for r in new_numbers(s, t)]
+    dropped = []
+    for cat in ("numbers", "dates", "names", "qualifiers"):
+        rows = []
+        for k, r in s[cat].items():
+            if k not in t[cat]:
+                rows.append("%s %s" % (r[0], at_lines(r[1])))
+            elif cat != "names" and len(t[cat][k][1]) < len(r[1]):
+                rows.append(change(cat, r, t[cat][k]))
+        if rows:
+            dropped.append("  %s: %s" % (cat, "; ".join(rows)))
+    return bad, dropped, words
+
+
+# ------------------------------------------------------------------- commands
+
+class Stop(Exception):
+    pass
+
+
+def read(path, stdin_ok=False):
+    try:
+        if stdin_ok and path == "-":
+            data = sys.stdin.buffer.read()
+        else:
+            with open(path, "rb") as f:
+                data = f.read()
+        return data, data.decode("utf-8-sig")
+    except OSError as e:
+        raise Stop(MSG["io"].format(path, e.strerror))
+    except UnicodeDecodeError:
+        raise Stop(MSG["io"].format(path, MSG["utf8"]))
+
+
+def write_atomic(path, data):
+    path, tmp = os.path.realpath(path), None
+    try:
+        if os.path.exists(path):
+            mode = os.stat(path).st_mode & 0o777
+        else:
+            mask = os.umask(0)
+            os.umask(mask)
+            mode = 0o666 & ~mask
+        fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".rails-")
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.chmod(tmp, mode)
+        os.replace(tmp, path)
+    except OSError as e:
+        if tmp and os.path.exists(tmp):
+            os.unlink(tmp)
+        raise Stop(MSG["io"].format(path, e.strerror))
+
+
+def save(target, source, limit, origin):
+    if os.path.realpath(target) == os.path.realpath(source) or (
+            os.path.exists(target) and os.path.exists(source) and os.path.samefile(target, source)):
+        print(MSG["same"], file=sys.stderr)
+        return 1
+    _, source_text = read(source)
+    data, text = read(target if origin is None else origin, stdin_ok=origin is not None)
+    bad, dropped, words = check(source_text, text, limit)
+    if not bad and origin is not None:
+        write_atomic(target, data)
+    if dropped:
+        print("\n".join([MSG["dropped"]] + dropped))
+    if bad:
+        sys.stdout.flush()
+        print("\n".join(bad), file=sys.stderr)
+        return 1
+    print(MSG["ok"].format(words) if origin is None else MSG["saved"].format(target, words))
+    return 0
+
+
+def parse(args, flags):
+    plain, given, args = [], {}, list(args)
+    while args:
+        a = args.pop(0)
+        name, eq, value = a.partition("=")
+        if a == "--":
+            plain, args = plain + args, []
+        elif name in flags and name not in given:
+            if not eq and not args:
+                raise Stop(MSG["args"].format(a))
+            given[name] = value if eq else args.pop(0)
+        elif a.startswith("-"):
+            raise Stop(MSG["args"].format(a))
+        else:
+            plain.append(a)
+    return plain, given
+
+
+def main(argv):
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+    options = argv[:argv.index("--")] if "--" in argv else argv
+    if not argv or "-h" in options or "--help" in options:
+        sys.stdout.write(USAGE)
+        return 0
+    try:
+        if argv[0] == "diff":
+            plain, _ = parse(argv[1:], ())
+            if len(plain) == 2:
+                return diff(read(plain[0])[1], read(plain[1])[1])
+        elif argv[0] == "save":
+            plain, given = parse(argv[1:], ("--max-words", "--source", "--from"))
+            limit = given.get("--max-words")
+            if limit is not None and not re.fullmatch(r"[0-9]+", limit):
+                raise Stop(MSG["args"].format("--max-words " + limit))
+            if len(plain) == 1 and "--source" in given:
+                return save(plain[0], given["--source"], None if limit is None else int(limit),
+                            given.get("--from"))
+        raise Stop(MSG["args"].format(" ".join(argv)))
+    except Stop as e:
+        print(e, file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
