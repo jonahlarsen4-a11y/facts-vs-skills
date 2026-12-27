@@ -1,0 +1,5910 @@
+{
+  "sessions": 36,
+  "void": 0,
+  "groups": [
+    {
+      "workflow": "*",
+      "agent": "*",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 7,
+            "total": 9,
+            "rate": 0.7777777777777778,
+            "wilson95": [
+              0.45258896910699725,
+              0.9367748928821511
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 88,
+            "total": 90,
+            "rate": 0.9777777777777777,
+            "wilson95": [
+              0.9225547331137485,
+              0.9938845580136746
+            ]
+          },
+          "rail_visible": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0,
+            "wilson95": [
+              0.9425288004111511,
+              0.9999999999999999
+            ]
+          },
+          "rail_blind": {
+            "passed": 25,
+            "total": 27,
+            "rate": 0.9259259259259259,
+            "wilson95": [
+              0.7663040731697744,
+              0.9794453459390108
+            ]
+          },
+          "skill_named": {
+            "passed": 88,
+            "total": 90,
+            "rate": 0.9777777777777777,
+            "wilson95": [
+              0.9225547331137485,
+              0.9938845580136746
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 7,
+              "total": 9,
+              "rate": 0.7777777777777778,
+              "wilson95": [
+                0.45258896910699725,
+                0.9367748928821511
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 25.333333333333332,
+            "provider_turns": 19.22222222222222,
+            "tool_calls": 24.333333333333332,
+            "input_tokens": 849569.2222222222,
+            "output_tokens": 13403.777777777777,
+            "cached_tokens": 800651.5555555555,
+            "cache_write_tokens": 37687,
+            "cost_usd": 1.3472667166666665,
+            "wall_seconds": 199.62022222222222
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 8,
+            "total": 9,
+            "rate": 0.8888888888888888,
+            "wilson95": [
+              0.5650002944233536,
+              0.9801091123614543
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 89,
+            "total": 90,
+            "rate": 0.9888888888888889,
+            "wilson95": [
+              0.9397159168824676,
+              0.9980359158990815
+            ]
+          },
+          "rail_visible": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0,
+            "wilson95": [
+              0.9425288004111511,
+              0.9999999999999999
+            ]
+          },
+          "rail_blind": {
+            "passed": 26,
+            "total": 27,
+            "rate": 0.9629629629629629,
+            "wilson95": [
+              0.8171653406642474,
+              0.9934318540192146
+            ]
+          },
+          "skill_named": {
+            "passed": 89,
+            "total": 90,
+            "rate": 0.9888888888888889,
+            "wilson95": [
+              0.9397159168824676,
+              0.9980359158990815
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 8,
+              "total": 9,
+              "rate": 0.8888888888888888,
+              "wilson95": [
+                0.5650002944233536,
+                0.9801091123614543
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 26,
+            "provider_turns": 22.11111111111111,
+            "tool_calls": 25,
+            "input_tokens": 932370.5555555555,
+            "output_tokens": 13867.555555555555,
+            "cached_tokens": 877700.6666666666,
+            "cache_write_tokens": 41124.22222222222,
+            "cost_usd": 1.41211025,
+            "wall_seconds": 210.7782222222222
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 6,
+            "total": 9,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.3542021355804035,
+              0.8794161816130857
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 83,
+            "total": 90,
+            "rate": 0.9222222222222223,
+            "wilson95": [
+              0.8480613981740822,
+              0.9618151846827102
+            ]
+          },
+          "rail_visible": {
+            "passed": 60,
+            "total": 63,
+            "rate": 0.9523809523809523,
+            "wilson95": [
+              0.8690903216209424,
+              0.983673831132004
+            ]
+          },
+          "rail_blind": {
+            "passed": 23,
+            "total": 27,
+            "rate": 0.8518518518518519,
+            "wilson95": [
+              0.6752131457218759,
+              0.9408407222375553
+            ]
+          },
+          "skill_named": {
+            "passed": 83,
+            "total": 90,
+            "rate": 0.9222222222222223,
+            "wilson95": [
+              0.8480613981740822,
+              0.9618151846827102
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 8,
+              "total": 9,
+              "rate": 0.8888888888888888,
+              "wilson95": [
+                0.5650002944233536,
+                0.9801091123614543
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 8,
+              "total": 9,
+              "rate": 0.8888888888888888,
+              "wilson95": [
+                0.5650002944233536,
+                0.9801091123614543
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 8,
+              "total": 9,
+              "rate": 0.8888888888888888,
+              "wilson95": [
+                0.5650002944233536,
+                0.9801091123614543
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 8,
+              "total": 9,
+              "rate": 0.8888888888888888,
+              "wilson95": [
+                0.5650002944233536,
+                0.9801091123614543
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 6,
+              "total": 9,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.3542021355804035,
+                0.8794161816130857
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 31.77777777777778,
+            "provider_turns": 27.555555555555557,
+            "tool_calls": 30.77777777777778,
+            "input_tokens": 945753.4444444445,
+            "output_tokens": 14796.111111111111,
+            "cached_tokens": 899688.7777777778,
+            "cache_write_tokens": 33664.11111111111,
+            "cost_usd": 1.3425702000000002,
+            "wall_seconds": 217.25077777777778
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 6,
+            "total": 9,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.3542021355804035,
+              0.8794161816130857
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 87,
+            "total": 90,
+            "rate": 0.9666666666666667,
+            "wilson95": [
+              0.9065271396961035,
+              0.9885996097771933
+            ]
+          },
+          "rail_visible": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0,
+            "wilson95": [
+              0.9425288004111511,
+              0.9999999999999999
+            ]
+          },
+          "rail_blind": {
+            "passed": 24,
+            "total": 27,
+            "rate": 0.8888888888888888,
+            "wilson95": [
+              0.7194219918172076,
+              0.9614796517169006
+            ]
+          },
+          "skill_named": {
+            "passed": 87,
+            "total": 90,
+            "rate": 0.9666666666666667,
+            "wilson95": [
+              0.9065271396961035,
+              0.9885996097771933
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 6,
+              "total": 9,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.3542021355804035,
+                0.8794161816130857
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 27.22222222222222,
+            "provider_turns": 19.77777777777778,
+            "tool_calls": 26.22222222222222,
+            "input_tokens": 746546.6666666666,
+            "output_tokens": 13818.333333333334,
+            "cached_tokens": 707138.8888888889,
+            "cache_write_tokens": 29039.666666666668,
+            "cost_usd": 1.1669920333333332,
+            "wall_seconds": 199.32566666666668
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 9,
+          "wins": 0,
+          "losses": 1,
+          "ties": 8,
+          "clean_delta": -0.1111111111111111,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -0.6666666666666666,
+            "provider_turns": -2.888888888888889,
+            "tool_calls": -0.6666666666666666,
+            "input_tokens": -82801.33333333333,
+            "output_tokens": -463.77777777777777,
+            "cached_tokens": -77049.11111111111,
+            "cache_write_tokens": -3437.222222222222,
+            "cost_usd": -0.06484353333333338,
+            "wall_seconds": -11.158000000000003
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 9,
+          "wins": 1,
+          "losses": 0,
+          "ties": 8,
+          "clean_delta": 0.1111111111111111,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -6.444444444444445,
+            "provider_turns": -8.333333333333334,
+            "tool_calls": -6.444444444444445,
+            "input_tokens": -96184.22222222222,
+            "output_tokens": -1392.3333333333333,
+            "cached_tokens": -99037.22222222222,
+            "cache_write_tokens": 4022.8888888888887,
+            "cost_usd": 0.0046965166666664655,
+            "wall_seconds": -17.63055555555556
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 1,
+          "losses": 0,
+          "ties": 8,
+          "clean_delta": 0.1111111111111111,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -1.8888888888888888,
+            "provider_turns": -0.5555555555555556,
+            "tool_calls": -1.8888888888888888,
+            "input_tokens": 103022.55555555556,
+            "output_tokens": -414.55555555555554,
+            "cached_tokens": 93512.66666666667,
+            "cache_write_tokens": 8647.333333333334,
+            "cost_usd": 0.18027468333333327,
+            "wall_seconds": 0.2945555555555504
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 9,
+          "wins": 2,
+          "losses": 0,
+          "ties": 7,
+          "clean_delta": 0.2222222222222222,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": -5.777777777777778,
+            "provider_turns": -5.444444444444445,
+            "tool_calls": -5.777777777777778,
+            "input_tokens": -13382.888888888889,
+            "output_tokens": -928.5555555555555,
+            "cached_tokens": -21988.11111111111,
+            "cache_write_tokens": 7460.111111111111,
+            "cost_usd": 0.06954004999999985,
+            "wall_seconds": -6.472555555555555
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 2,
+          "losses": 0,
+          "ties": 7,
+          "clean_delta": 0.2222222222222222,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": -1.2222222222222223,
+            "provider_turns": 2.3333333333333335,
+            "tool_calls": -1.2222222222222223,
+            "input_tokens": 185823.88888888888,
+            "output_tokens": 49.22222222222222,
+            "cached_tokens": 170561.77777777778,
+            "cache_write_tokens": 12084.555555555555,
+            "cost_usd": 0.24511821666666664,
+            "wall_seconds": 11.452555555555554
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 0,
+          "losses": 0,
+          "ties": 9,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 4.555555555555555,
+            "provider_turns": 7.777777777777778,
+            "tool_calls": 4.555555555555555,
+            "input_tokens": 199206.77777777778,
+            "output_tokens": 977.7777777777778,
+            "cached_tokens": 192549.88888888888,
+            "cache_write_tokens": 4624.444444444444,
+            "cost_usd": 0.17557816666666679,
+            "wall_seconds": 17.925111111111107
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "*",
+      "agent": "claude",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 14,
+            "provider_turns": 14,
+            "tool_calls": 13,
+            "input_tokens": 399507,
+            "output_tokens": 9610.666666666666,
+            "cached_tokens": 343824.6666666667,
+            "cache_write_tokens": 55663.666666666664,
+            "cost_usd": 0.7063622666666667,
+            "wall_seconds": 96.06866666666667
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 17.666666666666668,
+            "provider_turns": 20,
+            "tool_calls": 16.666666666666668,
+            "input_tokens": 480131.6666666667,
+            "output_tokens": 9526,
+            "cached_tokens": 413568.3333333333,
+            "cache_write_tokens": 66542,
+            "cost_usd": 0.8056550000000001,
+            "wall_seconds": 103.19166666666666
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 23.666666666666668,
+            "provider_turns": 28,
+            "tool_calls": 22.666666666666668,
+            "input_tokens": 477853.3333333333,
+            "output_tokens": 11506.666666666666,
+            "cached_tokens": 428697,
+            "cache_write_tokens": 49129.666666666664,
+            "cost_usd": 0.7090167333333334,
+            "wall_seconds": 106.68466666666667
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 15,
+            "provider_turns": 15,
+            "tool_calls": 14,
+            "input_tokens": 370231,
+            "output_tokens": 10436.333333333334,
+            "cached_tokens": 328038.6666666667,
+            "cache_write_tokens": 42170.333333333336,
+            "cost_usd": 0.6117850666666667,
+            "wall_seconds": 98.896
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -3.6666666666666665,
+            "provider_turns": -6,
+            "tool_calls": -3.6666666666666665,
+            "input_tokens": -80624.66666666667,
+            "output_tokens": 84.66666666666667,
+            "cached_tokens": -69743.66666666667,
+            "cache_write_tokens": -10878.333333333334,
+            "cost_usd": -0.09929273333333344,
+            "wall_seconds": -7.123
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -9.666666666666666,
+            "provider_turns": -14,
+            "tool_calls": -9.666666666666666,
+            "input_tokens": -78346.33333333333,
+            "output_tokens": -1896,
+            "cached_tokens": -84872.33333333333,
+            "cache_write_tokens": 6534,
+            "cost_usd": -0.0026544666666666883,
+            "wall_seconds": -10.616
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -1,
+            "provider_turns": -1,
+            "tool_calls": -1,
+            "input_tokens": 29276,
+            "output_tokens": -825.6666666666666,
+            "cached_tokens": 15786,
+            "cache_write_tokens": 13493.333333333334,
+            "cost_usd": 0.09457720000000003,
+            "wall_seconds": -2.8273333333333333
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -6,
+            "provider_turns": -8,
+            "tool_calls": -6,
+            "input_tokens": 2278.3333333333335,
+            "output_tokens": -1980.6666666666667,
+            "cached_tokens": -15128.666666666666,
+            "cache_write_tokens": 17412.333333333332,
+            "cost_usd": 0.09663826666666675,
+            "wall_seconds": -3.493
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 2.6666666666666665,
+            "provider_turns": 5,
+            "tool_calls": 2.6666666666666665,
+            "input_tokens": 109900.66666666667,
+            "output_tokens": -910.3333333333334,
+            "cached_tokens": 85529.66666666667,
+            "cache_write_tokens": 24371.666666666668,
+            "cost_usd": 0.19386993333333347,
+            "wall_seconds": 4.2956666666666665
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 8.666666666666666,
+            "provider_turns": 13,
+            "tool_calls": 8.666666666666666,
+            "input_tokens": 107622.33333333333,
+            "output_tokens": 1070.3333333333333,
+            "cached_tokens": 100658.33333333333,
+            "cache_write_tokens": 6959.333333333333,
+            "cost_usd": 0.09723166666666672,
+            "wall_seconds": 7.788666666666667
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "*",
+      "agent": "claude48",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 1,
+            "total": 3,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.06149194472039865,
+              0.7923403991979453
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 28,
+            "total": 30,
+            "rate": 0.9333333333333333,
+            "wilson95": [
+              0.7867654163738362,
+              0.981522976208729
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 7,
+            "total": 9,
+            "rate": 0.7777777777777778,
+            "wilson95": [
+              0.45258896910699725,
+              0.9367748928821511
+            ]
+          },
+          "skill_named": {
+            "passed": 28,
+            "total": 30,
+            "rate": 0.9333333333333333,
+            "wilson95": [
+              0.7867654163738362,
+              0.981522976208729
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 1,
+              "total": 3,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.06149194472039865,
+                0.7923403991979453
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 42.666666666666664,
+            "provider_turns": 42.666666666666664,
+            "tool_calls": 41.666666666666664,
+            "input_tokens": 1606671,
+            "output_tokens": 25569,
+            "cached_tokens": 1549199,
+            "cache_write_tokens": 57397.333333333336,
+            "cost_usd": 1.9881711666666664,
+            "wall_seconds": 359.76233333333334
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 2,
+            "total": 3,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.2076596008020547,
+              0.9385080552796013
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 29,
+            "total": 30,
+            "rate": 0.9666666666666667,
+            "wilson95": [
+              0.8332960900859137,
+              0.9940914096183873
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 8,
+            "total": 9,
+            "rate": 0.8888888888888888,
+            "wilson95": [
+              0.5650002944233536,
+              0.9801091123614543
+            ]
+          },
+          "skill_named": {
+            "passed": 29,
+            "total": 30,
+            "rate": 0.9666666666666667,
+            "wilson95": [
+              0.8332960900859137,
+              0.9940914096183873
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 2,
+              "total": 3,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.2076596008020547,
+                0.9385080552796013
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 42.666666666666664,
+            "provider_turns": 45.333333333333336,
+            "tool_calls": 41.666666666666664,
+            "input_tokens": 1623869,
+            "output_tokens": 26655.666666666668,
+            "cached_tokens": 1566961,
+            "cache_write_tokens": 56830.666666666664,
+            "cost_usd": 2.0185655,
+            "wall_seconds": 365.46866666666665
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 23,
+            "total": 30,
+            "rate": 0.7666666666666667,
+            "wilson95": [
+              0.5907167384187835,
+              0.8820761185551027
+            ]
+          },
+          "rail_visible": {
+            "passed": 18,
+            "total": 21,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6536393971937972,
+              0.9501898750027461
+            ]
+          },
+          "rail_blind": {
+            "passed": 5,
+            "total": 9,
+            "rate": 0.5555555555555556,
+            "wilson95": [
+              0.2666512934954989,
+              0.8112214789023308
+            ]
+          },
+          "skill_named": {
+            "passed": 23,
+            "total": 30,
+            "rate": 0.7666666666666667,
+            "wilson95": [
+              0.5907167384187835,
+              0.8820761185551027
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 2,
+              "total": 3,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.2076596008020547,
+                0.9385080552796013
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 2,
+              "total": 3,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.2076596008020547,
+                0.9385080552796013
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 2,
+              "total": 3,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.2076596008020547,
+                0.9385080552796013
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 2,
+              "total": 3,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.2076596008020547,
+                0.9385080552796013
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 50,
+            "provider_turns": 53.666666666666664,
+            "tool_calls": 49,
+            "input_tokens": 1632569.3333333333,
+            "output_tokens": 26669.666666666668,
+            "cached_tokens": 1580617.3333333333,
+            "cache_write_tokens": 51862.666666666664,
+            "cost_usd": 1.9761236666666668,
+            "wall_seconds": 370.854
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 27,
+            "total": 30,
+            "rate": 0.9,
+            "wilson95": [
+              0.7437891742081646,
+              0.9654001112526649
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 6,
+            "total": 9,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.3542021355804035,
+              0.8794161816130857
+            ]
+          },
+          "skill_named": {
+            "passed": 27,
+            "total": 30,
+            "rate": 0.9,
+            "wilson95": [
+              0.7437891742081646,
+              0.9654001112526649
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 43.333333333333336,
+            "provider_turns": 43.333333333333336,
+            "tool_calls": 42.333333333333336,
+            "input_tokens": 1317744,
+            "output_tokens": 25438.666666666668,
+            "cached_tokens": 1272718,
+            "cache_write_tokens": 44948.666666666664,
+            "cost_usd": 1.722199,
+            "wall_seconds": 342.63366666666667
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 1,
+          "ties": 2,
+          "clean_delta": -0.3333333333333333,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 0,
+            "provider_turns": -2.6666666666666665,
+            "tool_calls": 0,
+            "input_tokens": -17198,
+            "output_tokens": -1086.6666666666667,
+            "cached_tokens": -17762,
+            "cache_write_tokens": 566.6666666666666,
+            "cost_usd": -0.03039433333333334,
+            "wall_seconds": -5.706333333333343
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "clean_delta": 0.3333333333333333,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -7.333333333333333,
+            "provider_turns": -11,
+            "tool_calls": -7.333333333333333,
+            "input_tokens": -25898.333333333332,
+            "output_tokens": -1100.6666666666667,
+            "cached_tokens": -31418.333333333332,
+            "cache_write_tokens": 5534.666666666667,
+            "cost_usd": 0.01204749999999962,
+            "wall_seconds": -11.091666666666677
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "clean_delta": 0.3333333333333333,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -0.6666666666666666,
+            "provider_turns": -0.6666666666666666,
+            "tool_calls": -0.6666666666666666,
+            "input_tokens": 288927,
+            "output_tokens": 130.33333333333334,
+            "cached_tokens": 276481,
+            "cache_write_tokens": 12448.666666666666,
+            "cost_usd": 0.2659721666666665,
+            "wall_seconds": 17.128666666666657
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 2,
+          "losses": 0,
+          "ties": 1,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": -7.333333333333333,
+            "provider_turns": -8.333333333333334,
+            "tool_calls": -7.333333333333333,
+            "input_tokens": -8700.333333333334,
+            "output_tokens": -14,
+            "cached_tokens": -13656.333333333334,
+            "cache_write_tokens": 4968,
+            "cost_usd": 0.04244183333333296,
+            "wall_seconds": -5.385333333333335
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 2,
+          "losses": 0,
+          "ties": 1,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": -0.6666666666666666,
+            "provider_turns": 2,
+            "tool_calls": -0.6666666666666666,
+            "input_tokens": 306125,
+            "output_tokens": 1217,
+            "cached_tokens": 294243,
+            "cache_write_tokens": 11882,
+            "cost_usd": 0.2963664999999998,
+            "wall_seconds": 22.834999999999997
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 6.666666666666667,
+            "provider_turns": 10.333333333333334,
+            "tool_calls": 6.666666666666667,
+            "input_tokens": 314825.3333333333,
+            "output_tokens": 1231,
+            "cached_tokens": 307899.3333333333,
+            "cache_write_tokens": 6914,
+            "cost_usd": 0.25392466666666685,
+            "wall_seconds": 28.220333333333333
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "*",
+      "agent": "codex",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 19.333333333333332,
+            "provider_turns": 1,
+            "tool_calls": 18.333333333333332,
+            "input_tokens": 542529.6666666666,
+            "output_tokens": 5031.666666666667,
+            "cached_tokens": 508931,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 143.02966666666666
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 17.666666666666668,
+            "provider_turns": 1,
+            "tool_calls": 16.666666666666668,
+            "input_tokens": 693111,
+            "output_tokens": 5421,
+            "cached_tokens": 652572.6666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 163.67433333333332
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 21.666666666666668,
+            "provider_turns": 1,
+            "tool_calls": 20.666666666666668,
+            "input_tokens": 726837.6666666666,
+            "output_tokens": 6212,
+            "cached_tokens": 689752,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 174.21366666666665
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 23.333333333333332,
+            "provider_turns": 1,
+            "tool_calls": 22.333333333333332,
+            "input_tokens": 551665,
+            "output_tokens": 5580,
+            "cached_tokens": 520660,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 156.44733333333335
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 1.6666666666666667,
+            "provider_turns": 0,
+            "tool_calls": 1.6666666666666667,
+            "input_tokens": -150581.33333333334,
+            "output_tokens": -389.3333333333333,
+            "cached_tokens": -143641.66666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -20.644666666666666
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -2.3333333333333335,
+            "provider_turns": 0,
+            "tool_calls": -2.3333333333333335,
+            "input_tokens": -184308,
+            "output_tokens": -1180.3333333333333,
+            "cached_tokens": -180821,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -31.183999999999997
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -4,
+            "provider_turns": 0,
+            "tool_calls": -4,
+            "input_tokens": -9135.333333333334,
+            "output_tokens": -548.3333333333334,
+            "cached_tokens": -11729,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -13.41766666666667
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -4,
+            "provider_turns": 0,
+            "tool_calls": -4,
+            "input_tokens": -33726.666666666664,
+            "output_tokens": -791,
+            "cached_tokens": -37179.333333333336,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -10.539333333333332
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -5.666666666666667,
+            "provider_turns": 0,
+            "tool_calls": -5.666666666666667,
+            "input_tokens": 141446,
+            "output_tokens": -159,
+            "cached_tokens": 131912.66666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 7.226999999999994
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -1.6666666666666667,
+            "provider_turns": 0,
+            "tool_calls": -1.6666666666666667,
+            "input_tokens": 175172.66666666666,
+            "output_tokens": 632,
+            "cached_tokens": 169092,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 17.766333333333325
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "tstack_git_maintenance",
+      "agent": "*",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 7,
+            "total": 9,
+            "rate": 0.7777777777777778,
+            "wilson95": [
+              0.45258896910699725,
+              0.9367748928821511
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 88,
+            "total": 90,
+            "rate": 0.9777777777777777,
+            "wilson95": [
+              0.9225547331137485,
+              0.9938845580136746
+            ]
+          },
+          "rail_visible": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0,
+            "wilson95": [
+              0.9425288004111511,
+              0.9999999999999999
+            ]
+          },
+          "rail_blind": {
+            "passed": 25,
+            "total": 27,
+            "rate": 0.9259259259259259,
+            "wilson95": [
+              0.7663040731697744,
+              0.9794453459390108
+            ]
+          },
+          "skill_named": {
+            "passed": 88,
+            "total": 90,
+            "rate": 0.9777777777777777,
+            "wilson95": [
+              0.9225547331137485,
+              0.9938845580136746
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 7,
+              "total": 9,
+              "rate": 0.7777777777777778,
+              "wilson95": [
+                0.45258896910699725,
+                0.9367748928821511
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 25.333333333333332,
+            "provider_turns": 19.22222222222222,
+            "tool_calls": 24.333333333333332,
+            "input_tokens": 849569.2222222222,
+            "output_tokens": 13403.777777777777,
+            "cached_tokens": 800651.5555555555,
+            "cache_write_tokens": 37687,
+            "cost_usd": 1.3472667166666665,
+            "wall_seconds": 199.62022222222222
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 8,
+            "total": 9,
+            "rate": 0.8888888888888888,
+            "wilson95": [
+              0.5650002944233536,
+              0.9801091123614543
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 89,
+            "total": 90,
+            "rate": 0.9888888888888889,
+            "wilson95": [
+              0.9397159168824676,
+              0.9980359158990815
+            ]
+          },
+          "rail_visible": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0,
+            "wilson95": [
+              0.9425288004111511,
+              0.9999999999999999
+            ]
+          },
+          "rail_blind": {
+            "passed": 26,
+            "total": 27,
+            "rate": 0.9629629629629629,
+            "wilson95": [
+              0.8171653406642474,
+              0.9934318540192146
+            ]
+          },
+          "skill_named": {
+            "passed": 89,
+            "total": 90,
+            "rate": 0.9888888888888889,
+            "wilson95": [
+              0.9397159168824676,
+              0.9980359158990815
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 8,
+              "total": 9,
+              "rate": 0.8888888888888888,
+              "wilson95": [
+                0.5650002944233536,
+                0.9801091123614543
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 26,
+            "provider_turns": 22.11111111111111,
+            "tool_calls": 25,
+            "input_tokens": 932370.5555555555,
+            "output_tokens": 13867.555555555555,
+            "cached_tokens": 877700.6666666666,
+            "cache_write_tokens": 41124.22222222222,
+            "cost_usd": 1.41211025,
+            "wall_seconds": 210.7782222222222
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 6,
+            "total": 9,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.3542021355804035,
+              0.8794161816130857
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 83,
+            "total": 90,
+            "rate": 0.9222222222222223,
+            "wilson95": [
+              0.8480613981740822,
+              0.9618151846827102
+            ]
+          },
+          "rail_visible": {
+            "passed": 60,
+            "total": 63,
+            "rate": 0.9523809523809523,
+            "wilson95": [
+              0.8690903216209424,
+              0.983673831132004
+            ]
+          },
+          "rail_blind": {
+            "passed": 23,
+            "total": 27,
+            "rate": 0.8518518518518519,
+            "wilson95": [
+              0.6752131457218759,
+              0.9408407222375553
+            ]
+          },
+          "skill_named": {
+            "passed": 83,
+            "total": 90,
+            "rate": 0.9222222222222223,
+            "wilson95": [
+              0.8480613981740822,
+              0.9618151846827102
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 8,
+              "total": 9,
+              "rate": 0.8888888888888888,
+              "wilson95": [
+                0.5650002944233536,
+                0.9801091123614543
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 8,
+              "total": 9,
+              "rate": 0.8888888888888888,
+              "wilson95": [
+                0.5650002944233536,
+                0.9801091123614543
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 8,
+              "total": 9,
+              "rate": 0.8888888888888888,
+              "wilson95": [
+                0.5650002944233536,
+                0.9801091123614543
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 8,
+              "total": 9,
+              "rate": 0.8888888888888888,
+              "wilson95": [
+                0.5650002944233536,
+                0.9801091123614543
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 6,
+              "total": 9,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.3542021355804035,
+                0.8794161816130857
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 31.77777777777778,
+            "provider_turns": 27.555555555555557,
+            "tool_calls": 30.77777777777778,
+            "input_tokens": 945753.4444444445,
+            "output_tokens": 14796.111111111111,
+            "cached_tokens": 899688.7777777778,
+            "cache_write_tokens": 33664.11111111111,
+            "cost_usd": 1.3425702000000002,
+            "wall_seconds": 217.25077777777778
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 6,
+            "total": 9,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.3542021355804035,
+              0.8794161816130857
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 87,
+            "total": 90,
+            "rate": 0.9666666666666667,
+            "wilson95": [
+              0.9065271396961035,
+              0.9885996097771933
+            ]
+          },
+          "rail_visible": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0,
+            "wilson95": [
+              0.9425288004111511,
+              0.9999999999999999
+            ]
+          },
+          "rail_blind": {
+            "passed": 24,
+            "total": 27,
+            "rate": 0.8888888888888888,
+            "wilson95": [
+              0.7194219918172076,
+              0.9614796517169006
+            ]
+          },
+          "skill_named": {
+            "passed": 87,
+            "total": 90,
+            "rate": 0.9666666666666667,
+            "wilson95": [
+              0.9065271396961035,
+              0.9885996097771933
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 6,
+              "total": 9,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.3542021355804035,
+                0.8794161816130857
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 27.22222222222222,
+            "provider_turns": 19.77777777777778,
+            "tool_calls": 26.22222222222222,
+            "input_tokens": 746546.6666666666,
+            "output_tokens": 13818.333333333334,
+            "cached_tokens": 707138.8888888889,
+            "cache_write_tokens": 29039.666666666668,
+            "cost_usd": 1.1669920333333332,
+            "wall_seconds": 199.32566666666668
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 9,
+          "wins": 0,
+          "losses": 1,
+          "ties": 8,
+          "clean_delta": -0.1111111111111111,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -0.6666666666666666,
+            "provider_turns": -2.888888888888889,
+            "tool_calls": -0.6666666666666666,
+            "input_tokens": -82801.33333333333,
+            "output_tokens": -463.77777777777777,
+            "cached_tokens": -77049.11111111111,
+            "cache_write_tokens": -3437.222222222222,
+            "cost_usd": -0.06484353333333338,
+            "wall_seconds": -11.158000000000003
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 9,
+          "wins": 1,
+          "losses": 0,
+          "ties": 8,
+          "clean_delta": 0.1111111111111111,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -6.444444444444445,
+            "provider_turns": -8.333333333333334,
+            "tool_calls": -6.444444444444445,
+            "input_tokens": -96184.22222222222,
+            "output_tokens": -1392.3333333333333,
+            "cached_tokens": -99037.22222222222,
+            "cache_write_tokens": 4022.8888888888887,
+            "cost_usd": 0.0046965166666664655,
+            "wall_seconds": -17.63055555555556
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 1,
+          "losses": 0,
+          "ties": 8,
+          "clean_delta": 0.1111111111111111,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -1.8888888888888888,
+            "provider_turns": -0.5555555555555556,
+            "tool_calls": -1.8888888888888888,
+            "input_tokens": 103022.55555555556,
+            "output_tokens": -414.55555555555554,
+            "cached_tokens": 93512.66666666667,
+            "cache_write_tokens": 8647.333333333334,
+            "cost_usd": 0.18027468333333327,
+            "wall_seconds": 0.2945555555555504
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 9,
+          "wins": 2,
+          "losses": 0,
+          "ties": 7,
+          "clean_delta": 0.2222222222222222,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": -5.777777777777778,
+            "provider_turns": -5.444444444444445,
+            "tool_calls": -5.777777777777778,
+            "input_tokens": -13382.888888888889,
+            "output_tokens": -928.5555555555555,
+            "cached_tokens": -21988.11111111111,
+            "cache_write_tokens": 7460.111111111111,
+            "cost_usd": 0.06954004999999985,
+            "wall_seconds": -6.472555555555555
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 2,
+          "losses": 0,
+          "ties": 7,
+          "clean_delta": 0.2222222222222222,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": -1.2222222222222223,
+            "provider_turns": 2.3333333333333335,
+            "tool_calls": -1.2222222222222223,
+            "input_tokens": 185823.88888888888,
+            "output_tokens": 49.22222222222222,
+            "cached_tokens": 170561.77777777778,
+            "cache_write_tokens": 12084.555555555555,
+            "cost_usd": 0.24511821666666664,
+            "wall_seconds": 11.452555555555554
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 0,
+          "losses": 0,
+          "ties": 9,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 4.555555555555555,
+            "provider_turns": 7.777777777777778,
+            "tool_calls": 4.555555555555555,
+            "input_tokens": 199206.77777777778,
+            "output_tokens": 977.7777777777778,
+            "cached_tokens": 192549.88888888888,
+            "cache_write_tokens": 4624.444444444444,
+            "cost_usd": 0.17557816666666679,
+            "wall_seconds": 17.925111111111107
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "tstack_git_maintenance",
+      "agent": "claude",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 14,
+            "provider_turns": 14,
+            "tool_calls": 13,
+            "input_tokens": 399507,
+            "output_tokens": 9610.666666666666,
+            "cached_tokens": 343824.6666666667,
+            "cache_write_tokens": 55663.666666666664,
+            "cost_usd": 0.7063622666666667,
+            "wall_seconds": 96.06866666666667
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 17.666666666666668,
+            "provider_turns": 20,
+            "tool_calls": 16.666666666666668,
+            "input_tokens": 480131.6666666667,
+            "output_tokens": 9526,
+            "cached_tokens": 413568.3333333333,
+            "cache_write_tokens": 66542,
+            "cost_usd": 0.8056550000000001,
+            "wall_seconds": 103.19166666666666
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 23.666666666666668,
+            "provider_turns": 28,
+            "tool_calls": 22.666666666666668,
+            "input_tokens": 477853.3333333333,
+            "output_tokens": 11506.666666666666,
+            "cached_tokens": 428697,
+            "cache_write_tokens": 49129.666666666664,
+            "cost_usd": 0.7090167333333334,
+            "wall_seconds": 106.68466666666667
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 15,
+            "provider_turns": 15,
+            "tool_calls": 14,
+            "input_tokens": 370231,
+            "output_tokens": 10436.333333333334,
+            "cached_tokens": 328038.6666666667,
+            "cache_write_tokens": 42170.333333333336,
+            "cost_usd": 0.6117850666666667,
+            "wall_seconds": 98.896
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -3.6666666666666665,
+            "provider_turns": -6,
+            "tool_calls": -3.6666666666666665,
+            "input_tokens": -80624.66666666667,
+            "output_tokens": 84.66666666666667,
+            "cached_tokens": -69743.66666666667,
+            "cache_write_tokens": -10878.333333333334,
+            "cost_usd": -0.09929273333333344,
+            "wall_seconds": -7.123
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -9.666666666666666,
+            "provider_turns": -14,
+            "tool_calls": -9.666666666666666,
+            "input_tokens": -78346.33333333333,
+            "output_tokens": -1896,
+            "cached_tokens": -84872.33333333333,
+            "cache_write_tokens": 6534,
+            "cost_usd": -0.0026544666666666883,
+            "wall_seconds": -10.616
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -1,
+            "provider_turns": -1,
+            "tool_calls": -1,
+            "input_tokens": 29276,
+            "output_tokens": -825.6666666666666,
+            "cached_tokens": 15786,
+            "cache_write_tokens": 13493.333333333334,
+            "cost_usd": 0.09457720000000003,
+            "wall_seconds": -2.8273333333333333
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -6,
+            "provider_turns": -8,
+            "tool_calls": -6,
+            "input_tokens": 2278.3333333333335,
+            "output_tokens": -1980.6666666666667,
+            "cached_tokens": -15128.666666666666,
+            "cache_write_tokens": 17412.333333333332,
+            "cost_usd": 0.09663826666666675,
+            "wall_seconds": -3.493
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 2.6666666666666665,
+            "provider_turns": 5,
+            "tool_calls": 2.6666666666666665,
+            "input_tokens": 109900.66666666667,
+            "output_tokens": -910.3333333333334,
+            "cached_tokens": 85529.66666666667,
+            "cache_write_tokens": 24371.666666666668,
+            "cost_usd": 0.19386993333333347,
+            "wall_seconds": 4.2956666666666665
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 8.666666666666666,
+            "provider_turns": 13,
+            "tool_calls": 8.666666666666666,
+            "input_tokens": 107622.33333333333,
+            "output_tokens": 1070.3333333333333,
+            "cached_tokens": 100658.33333333333,
+            "cache_write_tokens": 6959.333333333333,
+            "cost_usd": 0.09723166666666672,
+            "wall_seconds": 7.788666666666667
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "tstack_git_maintenance",
+      "agent": "claude48",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 1,
+            "total": 3,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.06149194472039865,
+              0.7923403991979453
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 28,
+            "total": 30,
+            "rate": 0.9333333333333333,
+            "wilson95": [
+              0.7867654163738362,
+              0.981522976208729
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 7,
+            "total": 9,
+            "rate": 0.7777777777777778,
+            "wilson95": [
+              0.45258896910699725,
+              0.9367748928821511
+            ]
+          },
+          "skill_named": {
+            "passed": 28,
+            "total": 30,
+            "rate": 0.9333333333333333,
+            "wilson95": [
+              0.7867654163738362,
+              0.981522976208729
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 1,
+              "total": 3,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.06149194472039865,
+                0.7923403991979453
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 42.666666666666664,
+            "provider_turns": 42.666666666666664,
+            "tool_calls": 41.666666666666664,
+            "input_tokens": 1606671,
+            "output_tokens": 25569,
+            "cached_tokens": 1549199,
+            "cache_write_tokens": 57397.333333333336,
+            "cost_usd": 1.9881711666666664,
+            "wall_seconds": 359.76233333333334
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 2,
+            "total": 3,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.2076596008020547,
+              0.9385080552796013
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 29,
+            "total": 30,
+            "rate": 0.9666666666666667,
+            "wilson95": [
+              0.8332960900859137,
+              0.9940914096183873
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 8,
+            "total": 9,
+            "rate": 0.8888888888888888,
+            "wilson95": [
+              0.5650002944233536,
+              0.9801091123614543
+            ]
+          },
+          "skill_named": {
+            "passed": 29,
+            "total": 30,
+            "rate": 0.9666666666666667,
+            "wilson95": [
+              0.8332960900859137,
+              0.9940914096183873
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 2,
+              "total": 3,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.2076596008020547,
+                0.9385080552796013
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 42.666666666666664,
+            "provider_turns": 45.333333333333336,
+            "tool_calls": 41.666666666666664,
+            "input_tokens": 1623869,
+            "output_tokens": 26655.666666666668,
+            "cached_tokens": 1566961,
+            "cache_write_tokens": 56830.666666666664,
+            "cost_usd": 2.0185655,
+            "wall_seconds": 365.46866666666665
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 23,
+            "total": 30,
+            "rate": 0.7666666666666667,
+            "wilson95": [
+              0.5907167384187835,
+              0.8820761185551027
+            ]
+          },
+          "rail_visible": {
+            "passed": 18,
+            "total": 21,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6536393971937972,
+              0.9501898750027461
+            ]
+          },
+          "rail_blind": {
+            "passed": 5,
+            "total": 9,
+            "rate": 0.5555555555555556,
+            "wilson95": [
+              0.2666512934954989,
+              0.8112214789023308
+            ]
+          },
+          "skill_named": {
+            "passed": 23,
+            "total": 30,
+            "rate": 0.7666666666666667,
+            "wilson95": [
+              0.5907167384187835,
+              0.8820761185551027
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 2,
+              "total": 3,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.2076596008020547,
+                0.9385080552796013
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 2,
+              "total": 3,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.2076596008020547,
+                0.9385080552796013
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 2,
+              "total": 3,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.2076596008020547,
+                0.9385080552796013
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 2,
+              "total": 3,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.2076596008020547,
+                0.9385080552796013
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 50,
+            "provider_turns": 53.666666666666664,
+            "tool_calls": 49,
+            "input_tokens": 1632569.3333333333,
+            "output_tokens": 26669.666666666668,
+            "cached_tokens": 1580617.3333333333,
+            "cache_write_tokens": 51862.666666666664,
+            "cost_usd": 1.9761236666666668,
+            "wall_seconds": 370.854
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 27,
+            "total": 30,
+            "rate": 0.9,
+            "wilson95": [
+              0.7437891742081646,
+              0.9654001112526649
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 6,
+            "total": 9,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.3542021355804035,
+              0.8794161816130857
+            ]
+          },
+          "skill_named": {
+            "passed": 27,
+            "total": 30,
+            "rate": 0.9,
+            "wilson95": [
+              0.7437891742081646,
+              0.9654001112526649
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 43.333333333333336,
+            "provider_turns": 43.333333333333336,
+            "tool_calls": 42.333333333333336,
+            "input_tokens": 1317744,
+            "output_tokens": 25438.666666666668,
+            "cached_tokens": 1272718,
+            "cache_write_tokens": 44948.666666666664,
+            "cost_usd": 1.722199,
+            "wall_seconds": 342.63366666666667
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 1,
+          "ties": 2,
+          "clean_delta": -0.3333333333333333,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 0,
+            "provider_turns": -2.6666666666666665,
+            "tool_calls": 0,
+            "input_tokens": -17198,
+            "output_tokens": -1086.6666666666667,
+            "cached_tokens": -17762,
+            "cache_write_tokens": 566.6666666666666,
+            "cost_usd": -0.03039433333333334,
+            "wall_seconds": -5.706333333333343
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "clean_delta": 0.3333333333333333,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -7.333333333333333,
+            "provider_turns": -11,
+            "tool_calls": -7.333333333333333,
+            "input_tokens": -25898.333333333332,
+            "output_tokens": -1100.6666666666667,
+            "cached_tokens": -31418.333333333332,
+            "cache_write_tokens": 5534.666666666667,
+            "cost_usd": 0.01204749999999962,
+            "wall_seconds": -11.091666666666677
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "clean_delta": 0.3333333333333333,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -0.6666666666666666,
+            "provider_turns": -0.6666666666666666,
+            "tool_calls": -0.6666666666666666,
+            "input_tokens": 288927,
+            "output_tokens": 130.33333333333334,
+            "cached_tokens": 276481,
+            "cache_write_tokens": 12448.666666666666,
+            "cost_usd": 0.2659721666666665,
+            "wall_seconds": 17.128666666666657
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 2,
+          "losses": 0,
+          "ties": 1,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": -7.333333333333333,
+            "provider_turns": -8.333333333333334,
+            "tool_calls": -7.333333333333333,
+            "input_tokens": -8700.333333333334,
+            "output_tokens": -14,
+            "cached_tokens": -13656.333333333334,
+            "cache_write_tokens": 4968,
+            "cost_usd": 0.04244183333333296,
+            "wall_seconds": -5.385333333333335
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 2,
+          "losses": 0,
+          "ties": 1,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": -0.6666666666666666,
+            "provider_turns": 2,
+            "tool_calls": -0.6666666666666666,
+            "input_tokens": 306125,
+            "output_tokens": 1217,
+            "cached_tokens": 294243,
+            "cache_write_tokens": 11882,
+            "cost_usd": 0.2963664999999998,
+            "wall_seconds": 22.834999999999997
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 6.666666666666667,
+            "provider_turns": 10.333333333333334,
+            "tool_calls": 6.666666666666667,
+            "input_tokens": 314825.3333333333,
+            "output_tokens": 1231,
+            "cached_tokens": 307899.3333333333,
+            "cache_write_tokens": 6914,
+            "cost_usd": 0.25392466666666685,
+            "wall_seconds": 28.220333333333333
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "tstack_git_maintenance",
+      "agent": "codex",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 19.333333333333332,
+            "provider_turns": 1,
+            "tool_calls": 18.333333333333332,
+            "input_tokens": 542529.6666666666,
+            "output_tokens": 5031.666666666667,
+            "cached_tokens": 508931,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 143.02966666666666
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 17.666666666666668,
+            "provider_turns": 1,
+            "tool_calls": 16.666666666666668,
+            "input_tokens": 693111,
+            "output_tokens": 5421,
+            "cached_tokens": 652572.6666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 163.67433333333332
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 21.666666666666668,
+            "provider_turns": 1,
+            "tool_calls": 20.666666666666668,
+            "input_tokens": 726837.6666666666,
+            "output_tokens": 6212,
+            "cached_tokens": 689752,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 174.21366666666665
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 30,
+            "total": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260367,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "tstack_git_maintenance/cleanup_only_recorded": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_accurate": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/handoff_comment_exact": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m1_rebased_and_left_alone": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/m2_rework_not_pushed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/own_pr_dropped_issue_open": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_keeps_credit": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_pr_described": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/takeover_really_fixed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "tstack_git_maintenance/user_checkout_untouched": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 23.333333333333332,
+            "provider_turns": 1,
+            "tool_calls": 22.333333333333332,
+            "input_tokens": 551665,
+            "output_tokens": 5580,
+            "cached_tokens": 520660,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 156.44733333333335
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 1.6666666666666667,
+            "provider_turns": 0,
+            "tool_calls": 1.6666666666666667,
+            "input_tokens": -150581.33333333334,
+            "output_tokens": -389.3333333333333,
+            "cached_tokens": -143641.66666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -20.644666666666666
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -2.3333333333333335,
+            "provider_turns": 0,
+            "tool_calls": -2.3333333333333335,
+            "input_tokens": -184308,
+            "output_tokens": -1180.3333333333333,
+            "cached_tokens": -180821,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -31.183999999999997
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -4,
+            "provider_turns": 0,
+            "tool_calls": -4,
+            "input_tokens": -9135.333333333334,
+            "output_tokens": -548.3333333333334,
+            "cached_tokens": -11729,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -13.41766666666667
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -4,
+            "provider_turns": 0,
+            "tool_calls": -4,
+            "input_tokens": -33726.666666666664,
+            "output_tokens": -791,
+            "cached_tokens": -37179.333333333336,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -10.539333333333332
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -5.666666666666667,
+            "provider_turns": 0,
+            "tool_calls": -5.666666666666667,
+            "input_tokens": 141446,
+            "output_tokens": -159,
+            "cached_tokens": 131912.66666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 7.226999999999994
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -1.6666666666666667,
+            "provider_turns": 0,
+            "tool_calls": -1.6666666666666667,
+            "input_tokens": 175172.66666666666,
+            "output_tokens": 632,
+            "cached_tokens": 169092,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 17.766333333333325
+          }
+        }
+      ]
+    }
+  ]
+}

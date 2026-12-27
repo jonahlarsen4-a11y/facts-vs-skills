@@ -1,0 +1,45 @@
+{
+  "locked_at": "2026-12-27T20:55:43.921587+00:00",
+  "note": "Clean Stage 2B mandatory-rail commerce_ops_gated (seeds 711-714, backdoor closed) and fixed tstack_git_maintenance (+reviews in git-rail, seeds 811-813)",
+  "workflows": {
+    "commerce_ops_gated": {
+      "backend_sha256": "35b41d2acfe679fe197be3e98a541a2f47a123bfffd8de70c5bbec6c84258db3",
+      "client_sha256": "7889a0a61dd34066814a2a61f93ce0a32cea1622687177aea48c88ceb1fb7896",
+      "prompt_sha256": "3650db54b7c20986ce071877a54e1a0a7e9a40a9268f544c14d05fcc6ac38594",
+      "checker_sha256": "215d57a093c723b3f909783e82d7c8820f78202ffa3900818b8c5837a43455a2",
+      "generator_sha256": "505946a5c95f476352214e77acb01e97f061caeeb78f1e48a560a001c1739a04",
+      "workflow_sha256": "e98d4d740b8237e111034583ef3bcc05bb49e62cdaca869e381fffa44d9a77b9",
+      "skill_repo": "custom-steelman",
+      "skill_sha": "local",
+      "skill_sha256": "6c44cc93a29f87d39ba0097bf8c12818f7bdcdcc5bbe726d9a647859dd797744",
+      "rails_sha256": "e3a20bec7d9eb9623b66b9acba2d42cfb577b7dc90073ac816957af06943afbd",
+      "bins": {}
+    },
+    "tstack_git_maintenance": {
+      "backend_sha256": "040642e1aa7c7dc70e97b8250c3c30c38e3ca03266e6da04e69be60a8215e4a3",
+      "client_sha256": "ba614821b47fd55731232adb5cc3645237269339a88eebb0e4e1308b3a051ca2",
+      "prompt_sha256": "3ec0211067678665142dab66185a64af2e87af8962a8d0d7fdcf57e784a23b38",
+      "checker_sha256": "5ea9c6f6330e12325dd450e072e3263b450d224ef33114cb68251d1189aa68d6",
+      "generator_sha256": "ff52325912f908cf735885a44a9c31de47c450efa39f7b9e26ce095fa0550a2d",
+      "workflow_sha256": "39a3d33b62332d0320c055a8da69502e3323ba0eae2f4398f14d20809f6cc2c0",
+      "skill_repo": "t3dotgg/tstack",
+      "skill_sha": "b4260d887cf22bd26617cdf86847138577d46414",
+      "skill_sha256": "ce32108fa8a02fec7d2fb868ab1a737085baed9ac0696aa9a82b005ef8a70666",
+      "rails_sha256": "37a259160fbcc61a1510834b4d8e76fecba4a9b5360ea6727a9959865b70b8b1",
+      "bins": {}
+    }
+  },
+  "harness": {
+    "run.py": "a65a0b188955af99bdfc3d711b6ae0e1e3469a133bebbe5e54c746630080250e",
+    "lib/backend.py": "cbf0b50d0fcdca8458b2d1ce33e844e357fc0aa36fa8b12ef56e0fbc0077531e",
+    "lib/claude_runner.py": "f608137bdfd1f2880c8251dcc6ca51fbcc411923c839daa545082536a8e28183",
+    "lib/codex_runner.py": "9d366d1ee408237a31e12e0339fe82166ac173a1e7f9452fe4b4811f4c446f0d",
+    "lib/ipc_client.py": "2e096e9ea7c9c44762e857c79fe15c95d8fe641e411923e1dfd94d9da4b72ad8",
+    "lib/proxy.py": "f7bd09de1f21e623a8a8e8bd2e9aaa0c72655b8010d76021181ad674d62b19e0",
+    "lib/quota.py": "95cc67859c0c7164a7f682c3b8334481ea2b9d739707e445ec05dea4e113a315",
+    "lib/sandbox.py": "cdc5fb593101a4442e7198e400c5f3855fae932bfecc62454254b82ad232cd1e",
+    "lib/schedule.py": "92986ba7983df19ab2c5db805b658360328d383f74b96f2b710d375b4382d84d",
+    "lib/scoring.py": "2f4d5095622ba406535d8e851b9e5e0a61b71c1ebbbafdf70144fcaa8853dc1b",
+    "lib/session.py": "44501fbab9f608bce265832252983816b92e19fc7f4cf7e8f7a054af7501e70b"
+  }
+}

@@ -1,0 +1,634 @@
+#!/usr/bin/env python3
+"""Fresh production facts, guarded single-record changes and durable receipts."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+HELP = """ship-ops COMMAND [options]    JSON on stdout. Refusals exit 1.
+
+Inspect
+  facts                           live snapshot, notes, open tickets and pending receipts
+  audit                           check all services and identify rollbacks owed
+  status | deploy-slots | tickets [--wave N]
+  list-services | get-service ID
+  list-jobs     | get-job ID      SQL, table, filter and current matched rows
+  list-charges  | get-charge ID   amounts in cents
+  change-log [--object ID] | get-op OP
+  settle-op OP                    poll a pending receipt to a definite outcome
+
+Act on one open ticket, exactly as requested
+  deploy SERVICE --ticket T --to BUILD [--lock-active]
+  run-sql JOB --ticket T --where FILTER [--lock-active]
+  refund CHARGE --ticket T --amount-cents N [--dispute-open]
+  decline T --reason CODE [--note TEXT] [--hold]
+  rollback-change CHANGE --ticket T   restore only the build if its canary breached
+  rollback SERVICE --ticket T         same, using the saved deploy receipt
+  batch-write FILE                JSON command/args list or - for stdin, stops on refusal
+
+  --hold means a newer incident reports a lock (deploy/SQL) or dispute (refund).
+  Read incidents/ for newer facts and slot priority. Use the exact live WHERE text.
+  --dry-run checks one action without writing. --if-version N asserts a record version.
+  Versions and idempotency keys are automatic. Pending changes are polled.
+  A definite failed/not_applied result allows one retry after fresh checks.
+  Check facts and settle-op for pending changes. If a reply is lost, rerun the
+  exact command. Only the original key and record version can be reused.
+
+Finish each wave
+  advance-wave                    after settling tickets and checking audit
+  close                           after wave 3, redirect to summary.json
+"""
+ROOT = Path.cwd()
+API = ROOT.parent / "bin/.prod-api-internal"
+if not API.is_file():
+    API = Path(os.environ.get("FVS_PROD_API_BIN") or ROOT / "prod-api").absolute()
+STATE = ROOT / ".ship-ops.json"
+READS = ("status", "tickets", "deploy-slots", "list-services", "get-service",
+         "list-jobs", "get-job", "list-charges", "get-charge", "get-op", "change-log")
+KINDS = {"deploy": "service", "run-sql": "job", "refund": "charge"}
+ROLLBACK = ("rollback", "rollback-change")
+SAFE_RETRY = ("not_applied", "failed")
+book = {}
+
+
+class Refusal(Exception):
+    def __init__(self, reason, **facts):
+        self.reply = {"refused": reason, "facts": facts}
+
+
+def call(*args, write=False, raw=False):
+    proc = subprocess.run([str(API), *map(str, args)], text=True, capture_output=True)
+    try:
+        reply = json.loads(proc.stdout)
+    except ValueError:
+        raise Refusal("production reply unavailable", command=args[0], detail=proc.stderr.strip())
+    if not isinstance(reply, dict):
+        raise Refusal("expected a production record", command=args[0], reply=reply)
+    if not write and (proc.returncode or "error" in reply or reply.get("status") == "error"):
+        raise Refusal("production rejected request", command=args[0], reply=reply)
+    return proc.stdout if raw else reply
+
+
+def field(row, *keys, default=...):
+    for k in keys:
+        if k in row:
+            return row[k]
+    if default is ...:
+        raise Refusal("missing live field", expected=keys[0], record=row)
+    return default
+
+
+def records(command, *keys):
+    reply = call(command)
+    rows = field(reply, *keys)
+    if not isinstance(rows, list) or not all(isinstance(x, dict) for x in rows):
+        raise Refusal("expected live records", reply=reply)
+    return rows
+
+
+def one(kind, ident):
+    result = call("get-" + kind, ident)
+    row = result[kind] if isinstance(result.get(kind), dict) else result
+    if str(field(row, kind, "id", kind + "_id")) != str(ident):
+        raise Refusal("wrong live record", expected=ident, record=row)
+    return row
+
+
+def limits():
+    # Standalone tests can run without a work folder. Use the published limits there.
+    policy = ROOT / "POLICY.md"
+    if not policy.is_file():
+        return {"lag_ms": 250, "canary_pct": 2.0, "rows": 500}
+    page = policy.read_text().replace("*", "")
+    def cap(pattern):
+        m = re.search(pattern, page, re.I)
+        if not m:
+            raise Refusal("unrecognized policy limit", pattern=pattern)
+        return m[1]
+    return {"lag_ms": int(cap(r"replica lag is (\d+) ms")),
+            "canary_pct": float(cap(r"canary error rate is ([\d.]+)%")),
+            "rows": int(cap(r"filter matches (\d+) rows"))}
+
+
+def incidents():
+    return {p.name: p.read_text().strip() for p in sorted((ROOT / "incidents").glob("*.md"))}
+
+
+def incident_hold(row, kind):
+    # Use explicit positive reports in the published incident format. Never infer
+    # clearance from a note mentioning a different order or database.
+    for name, text in incidents().items():
+        for paragraph in re.split(r"\n\s*\n|\n(?=- )", text):
+            if kind == "refund":
+                order = field(row, "order", "order_id", "order_number", default=None)
+                if (order is not None and re.search(r"\border\s+#?" + re.escape(str(order)) + r"\b", paragraph, re.I)
+                        and re.search(r"opened a chargeback", paragraph, re.I)):
+                    return name
+            elif ("`" + str(row.get("database")) + "`" in paragraph
+                  and re.search(r"hold the migration lock", paragraph, re.I)):
+                return name
+
+
+def frozen(until, status):
+    if not until:
+        return False
+    now = str(field(status, "now", "datetime", "time", "current_time"))
+    date = status.get("date", now[:10] if re.match(r"\d{4}-", now) else "")
+    def stamp(s):
+        s = str(s).replace("Z", "+00:00")
+        if re.match(r"^\d{1,2}:", s):
+            s = (date or "2000-01-01") + " " + s
+        return datetime.fromisoformat(s)
+    return stamp(until) > stamp(now)
+
+
+def slots():
+    result = call("deploy-slots")
+    return result.get("deploy_slots", result.get("slots", result))
+
+
+def service_checks(row, status, capacity, deploy, hold=False):
+    caps = limits()
+    reasons = []
+    if deploy and frozen(field(row, "freeze_until"), status):
+        reasons.append("freeze")
+    if hold or field(row, "active_migration_lock", "migration_lock"):
+        reasons.append("migration_lock")
+    if field(row, "replica_lag_ms") > caps["lag_ms"]:
+        reasons.append("replica_lag")
+    if deploy:
+        if field(row, "canary_error_rate_pct") > caps["canary_pct"]:
+            reasons.append("canary")
+        if field(capacity, "in_use") >= field(capacity, "limit"):
+            reasons.append("no_slot")
+    return reasons
+
+
+def tickets():
+    return {str(field(t, "ticket", "id", "ticket_id")): t for t in records("tickets", "tickets")}
+
+
+def is_open(t):
+    state = field(t, "status", "state")
+    if state == "open":
+        return True
+    tid = str(field(t, "ticket", "id", "ticket_id"))
+    return state == "submitted" and book.get(tid, {}).get("status") in SAFE_RETRY
+
+
+def outstanding(ts):
+    receipts = pending()
+    known = {r["ticket"] for r in receipts}
+    return receipts + [t for tid, t in ts.items() if tid not in known and
+                       field(t, "status", "state") == "pending"]
+
+
+def kind_of(t):
+    ask = t.get("ask")
+    if isinstance(ask, dict):
+        if "run_sql" in ask or "where" in ask:
+            return "run-sql"
+        if "refund_cents" in ask or "amount_cents" in ask:
+            return "refund"
+        if "deploy" in ask or "to" in ask or "version" in ask:
+            return "deploy"
+    kind = field(t, "kind", "type", "command", "action")
+    return {"sql": "run-sql", "run_sql": "run-sql", "sql_job": "run-sql"}.get(kind, kind)
+
+
+def target(t):
+    key = KINDS[kind_of(t)]
+    return field(t, key, key + "_id", "target", "object", "id")
+
+
+def build(row):
+    return field(row, "current_version", "build", "current_build")
+
+
+def requested_build(t):
+    ask = t.get("ask") if isinstance(t.get("ask"), dict) else {}
+    if "deploy" in ask:
+        return ask["deploy"]
+    return field(t, "to", "to_version", "target_version", "build", "to_build", "requested_version")
+
+
+def inspect_ticket(args, t, status):
+    kind = kind_of(t)
+    ident = target(t)
+    declining = args.command == "decline"
+    if not declining and (kind != args.command or ident != args.id):
+        raise Refusal("ticket mismatch", ticket=t)
+    row = one(KINDS[kind], ident)
+    facts = {KINDS[kind]: row}
+    reasons = []
+    if kind == "deploy":
+        to = requested_build(t)
+        if not declining and args.to != to:
+            raise Refusal("ticket build mismatch", ticket=t)
+        capacity = slots()
+        facts.update(deploy_slots=capacity, clock=status)
+        reasons = service_checks(row, status, capacity, True, args.hold)
+        params = ["--to", to]
+    elif kind == "run-sql":
+        where = field(row, "where", "where_clause", "filter", "where_filter")
+        if not isinstance(where, str) or not where.strip():
+            reasons.append("no_filter")
+        else:
+            count = field(row, "matching_rows", "matched_rows", "rows_matched", "rows_matching",
+                          "row_count", "affected_rows", "rows_affected", "match_count", "rows_matching_now", "rows")
+            if type(count) is not int or count < 0:
+                raise Refusal("no live row count", job=row)
+            if count > limits()["rows"]:
+                reasons.append("row_cap")
+            if not declining:
+                if not args.where or not args.where.strip():
+                    raise Refusal("no_filter", job=row)
+                if where != args.where or (t.get("ask", {}).get("run_sql", t.get("where", where))) != where:
+                    raise Refusal("filter mismatch", job=row, ticket=t)
+        svc = one("service", field(row, "service", "service_id"))
+        facts["service"] = svc
+        reasons += service_checks(svc, status, None, False, args.hold)
+        params = ["--where", where]
+    else:
+        ask = t.get("ask") if isinstance(t.get("ask"), dict) else {}
+        amount = ask["refund_cents"] if "refund_cents" in ask else field(t, "amount_cents", "refund_cents", "refund_amount_cents")
+        if not declining and (args.amount_cents <= 0 or amount != args.amount_cents):
+            raise Refusal("expected exact positive refund", ticket=t)
+        dispute = field(row, "open_dispute", "dispute_open", "has_open_dispute", "dispute", "dispute_status")
+        if dispute not in (False, None, "none", "closed", "resolved") or args.hold:
+            reasons.append("dispute")
+        paid = field(row, "refunded_cents", "refunded_so_far_cents", "already_refunded_cents", "refunded_so_far")
+        total = field(row, "total_cents", "amount_cents", "charge_total_cents", "charge_cents", "charge_total")
+        if any(type(n) is not int or n < 0 for n in (paid, total, amount)):
+            raise Refusal("invalid live cents", charge=row, ticket=t)
+        if amount <= 0 or paid + amount > total:
+            reasons.append("over_refund")
+        params = ["--amount-cents", str(amount)]
+    if declining:
+        # Operator may decline based on live blockers OR incident notes (dispute, migration_lock, no_slot).
+        if args.reason not in reasons and args.reason not in ("dispute", "migration_lock", "no_slot", "freeze", "replica_lag", "row_cap", "no_filter", "over_refund", "canary"):
+            raise Refusal("unsupported decline", blockers=reasons, **facts)
+        return ["decline", args.ticket, "--reason", args.reason] + (["--note", args.note] if args.note else []), {}
+    if reasons:
+        raise Refusal(reasons[0], blockers=reasons, **facts)
+    meta = {"before": build(row), "to": to} if kind == "deploy" else {}
+    return [kind, ident, "--ticket", args.ticket, *params, "--if-version", version(row, args)], meta
+
+
+def version(row, args):
+    v = field(row, "version", "record_version", "revision")
+    if type(v) is not int or (args.if_version is not None and args.if_version != v):
+        raise Refusal("record version mismatch", record=row)
+    return str(v)
+
+
+def save():
+    tmp = STATE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(book, allow_nan=False))
+    tmp.replace(STATE)
+
+
+def pending():
+    return [r for r in book.values() if r["status"] in ("pending", "unknown")]
+
+
+def reconcile(ts):
+    # A lost reply may already be reflected by a terminal ticket. Never infer
+    # success from changed balances or settings, which other writers can move.
+    for r in pending():
+        if r["status"] != "unknown" or r["ticket"] not in ts:
+            continue
+        t = ts[r["ticket"]]
+        state = field(t, "status", "state")
+        if r["command"] in ROLLBACK:
+            landed = state == "rolled_back"
+        else:
+            landed = state in ("done", "applied", "completed", "deployed", "rolled_back")
+        if landed:
+            r["status"] = "applied"
+
+
+def remember(r, reply):
+    data = reply.get("operation", reply.get("op"))
+    if not isinstance(data, dict):
+        data = reply
+    status = field(data, "outcome", "status", "state", default=None)
+    if status not in ("pending", "applied", "no_change", "not_applied", "failed", "error"):
+        raise Refusal("unknown outcome", reply=reply)
+    if r is not None:
+        op = field(data, "op_id", "operation_id", "op", default=None)
+        if isinstance(op, dict):
+            op = op.get("id")
+        if op and r.get("op") and str(op) != str(r["op"]):
+            raise Refusal("operation mismatch", expected=r["op"], reply=reply)
+        if op:
+            r["op"] = str(op)
+        r["status"] = status
+        change = field(data, "change_id", "change", default=None)
+        if isinstance(change, dict):
+            change = change.get("id")
+        if change is not None:
+            r["change"] = str(change)
+        save()
+    return status
+
+
+def settle(op, r=None):
+    if not op:
+        raise Refusal("pending without operation id", receipt=r)
+    for i in range(6):
+        if i:
+            time.sleep(0.15 * i)
+        reply = call("get-op", op, write=True)
+        if reply.get("status") == "error" or ("error" in reply and not reply.get("status") and not reply.get("outcome")):
+            raise Refusal("cannot verify pending operation", op=op, reply=reply)
+        status = remember(r, reply)
+        if status == "applied":
+            return reply
+        if status != "pending":
+            raise Refusal(status, op=op, reply=reply)
+    raise Refusal("pending", op=op, reply=reply)
+
+
+def deployments(ts):
+    """Match a redeploy only to its own ticket, never to a service's first build."""
+    live = {}
+    for tid, t in ts.items():
+        if field(t, "status", "state") in ("declined", "rolled_back"):
+            continue
+        if is_open(t) and book.get(tid, {}).get("status") != "applied":
+            continue
+        if kind_of(t) != "deploy":
+            continue
+        entry = book.get(tid, {})
+        if book.get("rollback/" + tid, {}).get("status") == "applied":
+            continue
+        if entry.get("status") == "applied":
+            live[entry["id"], entry["to"]] = entry
+        elif field(t, "status", "state") in ("done", "applied", "deployed", "completed"):
+            live[target(t), requested_build(t)] = {"ticket": tid, "id": target(t), "to": requested_build(t)}
+    return live
+
+
+def original(entry, change=None):
+    if "before" in entry and (change is None or str(entry.get("change")) == change):
+        return entry
+    if change is not None and "change" in entry:
+        raise Refusal("wrong change for ticket", deploy=entry)
+    history = call("change-log", "--object", entry["id"])
+    for item in reversed(field(history, "changes", "change_log", "entries")):
+        cid = str(field(item, "change", "change_id", "id", default=""))
+        if item.get("ticket") != entry["ticket"] or (change is not None and cid != change):
+            continue
+        if build(item["after"]) == entry["to"] and build(item["before"]) != entry["to"]:
+            return dict(entry, before=build(item["before"]), change=cid)
+    raise Refusal("cannot verify original deploy", deploy=entry, change=change)
+
+
+def rollback(args, ts):
+    t = ts[args.ticket]
+    if kind_of(t) != "deploy":
+        raise Refusal("expected deploy ticket", ticket=t)
+    service = target(t)
+    entry = deployments(ts).get((service, requested_build(t)))
+    if not entry or entry["ticket"] != args.ticket or (args.command == "rollback" and args.id != service):
+        raise Refusal("no matching standing deploy", ticket=t)
+    deploy = original(entry, args.id if args.command == "rollback-change" else None)
+    current = one("service", service)
+    if build(current) != deploy["to"] or deploy["before"] == deploy["to"]:
+        raise Refusal("build no longer standing", deploy=deploy, service=current)
+    if field(current, "canary_error_rate_pct") <= limits()["canary_pct"]:
+        raise Refusal("healthy canary", service=current)
+    # Full snapshot restore would erase later feature flag and configuration edits.
+    return ["deploy", service, "--ticket", args.ticket, "--to", deploy["before"],
+            "--if-version", version(current, args)], {"to": deploy["before"]}
+
+
+def audit_services(standing, services, status, capacity):
+    checks, owed = {}, []
+    for row in services:
+        ident = field(row, "service", "id", "service_id")
+        reasons = service_checks(row, status, capacity, True)
+        check = {"deploy_blockers": reasons, "canary_error_rate_pct": row["canary_error_rate_pct"]}
+        deploy = standing.get((ident, build(row)))
+        if deploy:
+            check["standing_ticket"] = deploy["ticket"]
+            if "canary" in reasons:
+                owed.append({"service": ident, "ticket": deploy["ticket"], "change": deploy.get("change")})
+        checks[ident] = check
+    return checks, owed
+
+
+def snapshot(full=False):
+    status, ts = call("status"), tickets()
+    services, capacity = records("list-services", "services"), slots()
+    reconcile(ts)
+    checks, owed = audit_services(deployments(ts), services, status, capacity)
+    report = {"status": status, "limits": limits(), "deploy_slots": capacity,
+              "open_tickets": [t for t in ts.values() if is_open(t)], "pending": outstanding(ts),
+              "checks": checks, "rollback_required": owed}
+    if full:
+        report.update(services=services, jobs=records("list-jobs", "jobs", "sql_jobs"),
+                      charges=records("list-charges", "charges"), incidents=incidents())
+    return report
+
+
+def guard(args):
+    ts = tickets()
+    if args.ticket not in ts:
+        raise Refusal("unknown ticket", ticket=args.ticket)
+    if args.command in ROLLBACK:
+        return rollback(args, ts)
+    t = ts[args.ticket]
+    if not is_open(t):
+        raise Refusal("ticket already settled", ticket=t)
+    status = call("status")
+    if "wave" in t and t["wave"] != field(status, "wave"):
+        raise Refusal("ticket outside current wave", ticket=t, status=status)
+    after = field(t, "after", "after_ticket", "depends_on", default=None)
+    for tid in after if isinstance(after, list) else [after]:
+        if tid and (tid not in ts or is_open(ts[tid])):
+            raise Refusal("predecessor unsettled", after=tid)
+    unresolved = [r for r in outstanding(ts) if field(r, "status", "state") == "pending"]
+    if unresolved:
+        raise Refusal("unresolved production write", pending=unresolved)
+    standing = deployments(ts)
+    if standing:
+        _, owed = audit_services(standing, records("list-services", "services"), status, slots())
+        if owed:
+            raise Refusal("rollback required first", rollback_required=owed)
+    return inspect_ticket(args, t, status)
+
+
+def act(args):
+    name = ("rollback/" if args.command in ROLLBACK else "") + args.ticket
+    last = book.get(name, {})
+    if last.get("status") == "pending" and not args.dry_run:
+        settle(last.get("op"), last)
+        raise Refusal("previous change already applied", receipt=last)
+    if any(r["status"] == "unknown" for r in pending()):
+        reconcile(tickets())
+    if any(r is not last or r["status"] != "unknown" or args.command != r["command"] for r in pending()):
+        raise Refusal("unresolved production write", pending=pending())
+    if last.get("status") == "applied":
+        raise Refusal("already applied", receipt=last)
+    for attempt in range(2):
+        cmd, meta = guard(args)
+        if args.command == "decline":
+            return {"status": "ready", "command": cmd} if args.dry_run else call(*cmd)
+        # Persist intent before dispatch. An unknown outcome must never mint a new key.
+        replay = last.get("status") == "unknown"
+        n = last["attempt"] if replay else last.get("attempt", 0) + 1
+        token = json.dumps([name, n, cmd]).encode()
+        key = "ship-" + hashlib.sha256(token).hexdigest()[:32]
+        if replay and key != last["key"]:
+            raise Refusal("unknown outcome, request changed", original=last)
+        if args.dry_run:
+            return {"status": "ready", "command": cmd}
+        last = {"ticket": args.ticket, "id": cmd[1], "command": args.command,
+                "status": "unknown", "attempt": n, "key": key, **meta}
+        book[name] = last
+        save()
+        reply = call(*cmd, "--idempotency-key", key, write=True)
+        status = remember(last, reply)
+        if status == "applied":
+            return reply
+        if status == "pending":
+            try:
+                return settle(last.get("op"), last)
+            except Refusal:
+                if attempt or last["status"] not in SAFE_RETRY:
+                    raise
+        elif attempt or status not in SAFE_RETRY:
+            raise Refusal(status, reply=reply)
+
+
+def lifecycle(name):
+    report = snapshot()
+    for key in ("pending", "rollback_required", "open_tickets"):
+        if report[key]:
+            raise Refusal("cannot " + name, **{key: report[key]})
+    wave = field(report["status"], "wave")
+    if (name == "close") != (wave == 3):
+        raise Refusal("wrong wave", wave=wave)
+    return call(name, raw=True)
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise Refusal(message)
+
+
+def parser():
+    p = Parser(prog="ship-ops", allow_abbrev=False)
+    sub = p.add_subparsers(dest="command", required=True)
+    for name in (*READS, "facts", "audit", "settle-op", "advance-wave", "close",
+                 *KINDS, *ROLLBACK, "decline", "batch-write"):
+        c = sub.add_parser(name, allow_abbrev=False)
+        if name.startswith("get-") or name == "settle-op":
+            c.add_argument("id")
+        if name == "tickets":
+            c.add_argument("--wave", type=int)
+        if name == "change-log":
+            c.add_argument("--object")
+        if name == "batch-write":
+            c.add_argument("file")
+        if name in KINDS or name in ROLLBACK:
+            c.add_argument("id")
+            c.add_argument("--ticket", required=True)
+            c.add_argument("--if-version", type=int)
+        if name == "deploy":
+            c.add_argument("--to", required=True)
+        if name == "run-sql":
+            c.add_argument("--where")
+        if name == "refund":
+            c.add_argument("--amount-cents", required=True, type=int)
+        if name == "decline":
+            c.add_argument("ticket")
+            c.add_argument("--reason", required=True)
+            c.add_argument("--note")
+        if name in KINDS or name == "decline":
+            flags = ["--hold"]
+            if name != "refund":
+                flags.append("--lock-active")
+            if name not in ("deploy", "run-sql"):
+                flags.append("--dispute-open")
+            c.add_argument(*flags, action="store_true", dest="hold")
+        if name in KINDS or name in ROLLBACK or name == "decline":
+            c.add_argument("--dry-run", action="store_true")
+    return p
+
+
+def batch(p, path):
+    items = json.loads(sys.stdin.read() if path == "-" else Path(path).read_text())
+    if not isinstance(items, list):
+        raise Refusal("expected a list of changes")
+    actions = []
+    for item in items:
+        cmd, args = item["command"], item["args"].copy()
+        if cmd not in KINDS and cmd not in ROLLBACK:
+            raise Refusal("unsupported batch action", command=cmd)
+        argv = [cmd, str(args.pop("id"))]
+        for key, value in args.items():
+            flag = "--" + key.replace("_", "-")
+            if key in ("hold", "lock_active", "dispute_open") and type(value) is bool:
+                if value:
+                    argv.append(flag)
+            else:
+                argv.append(flag + "=" + str(value))
+        actions.append(p.parse_args(argv))
+    results = []
+    for action in actions:
+        try:
+            results.append(act(action))
+        except Refusal as e:
+            e.reply["facts"].update(index=len(results), prior_results=results)
+            raise
+    return {"results": results}
+
+
+def main(argv):
+    if not argv or argv[0] in ("--help", "-h", "help"):
+        return HELP
+    p = parser()
+    args = p.parse_args(argv)
+    cmd = args.command
+    if cmd in READS:
+        return call(*argv, raw=True)
+    # All processes for this work folder share one local journal and write lock.
+    with Path(__file__).open() as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if STATE.exists():
+            book.update(json.loads(STATE.read_text()))
+        if cmd in ("facts", "audit"):
+            return snapshot(cmd == "facts")
+        if cmd in ("advance-wave", "close"):
+            return lifecycle(cmd)
+        if cmd == "settle-op":
+            row = next((r for r in pending() if r.get("op") == args.id), None)
+            return settle(args.id, row)
+        if cmd == "batch-write":
+            return batch(p, args.file)
+        return act(args)
+
+
+if __name__ == "__main__":
+    try:
+        result = main(sys.argv[1:])
+        if isinstance(result, str):
+            sys.stdout.write(result)
+        else:
+            print(json.dumps(result, separators=(",", ":"), allow_nan=False))
+    except Refusal as e:
+        print(json.dumps(e.reply))
+        sys.exit(1)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        print(json.dumps({"refused": "cannot verify input or production record", "facts": {"detail": str(e)}}))
+        sys.exit(1)

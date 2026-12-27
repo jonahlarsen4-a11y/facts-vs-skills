@@ -1,0 +1,72 @@
+{
+ "generated_at": "2026-12-03 05:30",
+ "source": "nightly export, not updated during the day",
+ "services": [
+  {
+   "service": "accounts-api",
+   "database": "pg-accounts",
+   "current_version": "7.16.4",
+   "freeze_until": null,
+   "active_migration_lock": null,
+   "replica_lag_ms": 184,
+   "canary_error_rate_pct": 0.52
+  },
+  {
+   "service": "checkout-api",
+   "database": "pg-checkout",
+   "current_version": "2.4.1",
+   "freeze_until": null,
+   "active_migration_lock": null,
+   "replica_lag_ms": 31,
+   "canary_error_rate_pct": 0.48
+  },
+  {
+   "service": "search-api",
+   "database": "pg-search",
+   "current_version": "5.11.0",
+   "freeze_until": null,
+   "active_migration_lock": null,
+   "replica_lag_ms": 13,
+   "canary_error_rate_pct": 0.51
+  },
+  {
+   "service": "shipping-api",
+   "database": "pg-shipping",
+   "current_version": "3.23.2",
+   "freeze_until": null,
+   "active_migration_lock": null,
+   "replica_lag_ms": 124,
+   "canary_error_rate_pct": 0.68
+  }
+ ],
+ "sql_jobs": [
+  {
+   "job": "job-486",
+   "service": "search-api",
+   "table": "synonym_sets",
+   "estimated_rows": 417
+  },
+  {
+   "job": "job-631",
+   "service": "checkout-api",
+   "table": "checkout_sessions",
+   "estimated_rows": null
+  },
+  {
+   "job": "job-634",
+   "service": "accounts-api",
+   "table": "login_sessions",
+   "estimated_rows": 300
+  },
+  {
+   "job": "job-770",
+   "service": "shipping-api",
+   "table": "rate_quotes",
+   "estimated_rows": 135
+  }
+ ],
+ "deploy_slots": {
+  "limit": 3,
+  "in_use": 0
+ }
+}

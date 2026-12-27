@@ -301,7 +301,7 @@ def issues():
 
 
 def view(n):
-    fields = "number,title,state,body,author,headRefName,baseRefName,comments"
+    fields = "number,title,state,body,author,headRefName,baseRefName,comments,reviews"
     args = ("pr", "view", str(n), "--json")
     try:
         raw = gh(*args, fields + ",headRefOid,closingIssuesReferences,mergeCommit,isDraft")

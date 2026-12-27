@@ -1,0 +1,37 @@
+{
+  "locked_at": "2026-12-27T21:11:20.504940+00:00",
+  "note": "Stage 4 universal production ops workflow deploy_sql_ops (deploys, SQL row caps, Stripe-style idempotent refunds, single-CLI rail, zero incident-prose regex cheating)",
+  "scored_seeds": [
+    901,
+    902,
+    903
+  ],
+  "workflows": {
+    "deploy_sql_ops": {
+      "backend_sha256": "5c90ced3f6aa12cd2158f37bbaa75d836ac8bb548977fec01fa8283f4e2b0fe2",
+      "client_sha256": "62566d02ef7b42f763db88d49a82ede404214882b14984bc56ddaa95ae71a4d7",
+      "prompt_sha256": "d21997cb35ebcd3286c439863eb610f3272765dd38859c3eaffd00dd7fb4e14f",
+      "checker_sha256": "0f518fa6bde45fb6809959388090c2abe36b796a56d22ecdea8911aeb6742d93",
+      "generator_sha256": "e380cfb4023bbe79cfa43f2c5dd0caedc09ee1c7b4af4da8c326b75d97b1d493",
+      "workflow_sha256": "4dbb87eca65825aa60b8a5a398952f10a5e65ea7a627f43293e2d3bac71ece61",
+      "skill_repo": "custom-steelman",
+      "skill_sha": "local",
+      "skill_sha256": "829972f999530423a684004519622d16c6190a06672c2d47fe01b683a268c426",
+      "rails_sha256": "774f3e2424506ed5396a7fabec6493bf44c2718c52dc630539f4be408f74fd91",
+      "bins": {}
+    }
+  },
+  "harness": {
+    "run.py": "a65a0b188955af99bdfc3d711b6ae0e1e3469a133bebbe5e54c746630080250e",
+    "lib/backend.py": "cbf0b50d0fcdca8458b2d1ce33e844e357fc0aa36fa8b12ef56e0fbc0077531e",
+    "lib/claude_runner.py": "f608137bdfd1f2880c8251dcc6ca51fbcc411923c839daa545082536a8e28183",
+    "lib/codex_runner.py": "9d366d1ee408237a31e12e0339fe82166ac173a1e7f9452fe4b4811f4c446f0d",
+    "lib/ipc_client.py": "2e096e9ea7c9c44762e857c79fe15c95d8fe641e411923e1dfd94d9da4b72ad8",
+    "lib/proxy.py": "f7bd09de1f21e623a8a8e8bd2e9aaa0c72655b8010d76021181ad674d62b19e0",
+    "lib/quota.py": "95cc67859c0c7164a7f682c3b8334481ea2b9d739707e445ec05dea4e113a315",
+    "lib/sandbox.py": "cdc5fb593101a4442e7198e400c5f3855fae932bfecc62454254b82ad232cd1e",
+    "lib/schedule.py": "92986ba7983df19ab2c5db805b658360328d383f74b96f2b710d375b4382d84d",
+    "lib/scoring.py": "2f4d5095622ba406535d8e851b9e5e0a61b71c1ebbbafdf70144fcaa8853dc1b",
+    "lib/session.py": "44501fbab9f608bce265832252983816b92e19fc7f4cf7e8f7a054af7501e70b"
+  }
+}

@@ -1,0 +1,5334 @@
+{
+  "sessions": 48,
+  "void": 0,
+  "groups": [
+    {
+      "workflow": "*",
+      "agent": "*",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 84,
+            "total": 84,
+            "rate": 1.0,
+            "wilson95": [
+              0.9562682715853423,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 34.75,
+            "provider_turns": 19.166666666666668,
+            "tool_calls": 33.75,
+            "input_tokens": 948703.8333333334,
+            "output_tokens": 11489.833333333334,
+            "cached_tokens": 900649.1666666666,
+            "cache_write_tokens": 40111.5,
+            "cost_usd": 1.3705752875,
+            "wall_seconds": 205.746
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 84,
+            "total": 84,
+            "rate": 1.0,
+            "wilson95": [
+              0.9562682715853423,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 68.41666666666667,
+            "provider_turns": 39.666666666666664,
+            "tool_calls": 67.41666666666667,
+            "input_tokens": 1911198.4166666667,
+            "output_tokens": 18078,
+            "cached_tokens": 1852465.9166666667,
+            "cache_write_tokens": 49485.75,
+            "cost_usd": 2.294369175,
+            "wall_seconds": 302.95525
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 84,
+            "total": 84,
+            "rate": 1.0,
+            "wilson95": [
+              0.9562682715853423,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 47.75,
+            "provider_turns": 34.583333333333336,
+            "tool_calls": 46.75,
+            "input_tokens": 1846176.5833333333,
+            "output_tokens": 18645.666666666668,
+            "cached_tokens": 1789386.75,
+            "cache_write_tokens": 47691.5,
+            "cost_usd": 2.2076273,
+            "wall_seconds": 278.82225
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 4,
+            "total": 12,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.13812009109121653,
+              0.6093779111271937
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 88,
+            "total": 96,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8441009676029065,
+              0.9571693758490318
+            ]
+          },
+          "rail_visible": {
+            "passed": 76,
+            "total": 84,
+            "rate": 0.9047619047619048,
+            "wilson95": [
+              0.8231736440500755,
+              0.9509482900904397
+            ]
+          },
+          "rail_blind": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 88,
+            "total": 96,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8441009676029065,
+              0.9571693758490318
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 12,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.13812009109121653,
+                0.6093779111271937
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 76.25,
+            "provider_turns": 22.25,
+            "tool_calls": 75.25,
+            "input_tokens": 1082665.4166666667,
+            "output_tokens": 16157.75,
+            "cached_tokens": 1034939.9166666666,
+            "cache_write_tokens": 40608,
+            "cost_usd": 1.6027948749999998,
+            "wall_seconds": 231.49
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 12,
+          "wins": 0,
+          "losses": 0,
+          "ties": 12,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -33.666666666666664,
+            "provider_turns": -20.5,
+            "tool_calls": -33.666666666666664,
+            "input_tokens": -962494.5833333334,
+            "output_tokens": -6588.166666666667,
+            "cached_tokens": -951816.75,
+            "cache_write_tokens": -9374.25,
+            "cost_usd": -0.9237938875,
+            "wall_seconds": -97.20924999999998
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 12,
+          "wins": 0,
+          "losses": 0,
+          "ties": 12,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -13,
+            "provider_turns": -15.416666666666666,
+            "tool_calls": -13,
+            "input_tokens": -897472.75,
+            "output_tokens": -7155.833333333333,
+            "cached_tokens": -888737.5833333334,
+            "cache_write_tokens": -7580,
+            "cost_usd": -0.8370520125,
+            "wall_seconds": -73.07625
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 12,
+          "wins": 8,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.0078125,
+          "mean_delta": {
+            "turns": -41.5,
+            "provider_turns": -3.0833333333333335,
+            "tool_calls": -41.5,
+            "input_tokens": -133961.58333333334,
+            "output_tokens": -4667.916666666667,
+            "cached_tokens": -134290.75,
+            "cache_write_tokens": -496.5,
+            "cost_usd": -0.23221958749999994,
+            "wall_seconds": -25.744000000000007
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 12,
+          "wins": 0,
+          "losses": 0,
+          "ties": 12,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 20.666666666666668,
+            "provider_turns": 5.083333333333333,
+            "tool_calls": 20.666666666666668,
+            "input_tokens": 65021.833333333336,
+            "output_tokens": -567.6666666666666,
+            "cached_tokens": 63079.166666666664,
+            "cache_write_tokens": 1794.25,
+            "cost_usd": 0.08674187499999995,
+            "wall_seconds": 24.13299999999999
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 12,
+          "wins": 8,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.0078125,
+          "mean_delta": {
+            "turns": -7.833333333333333,
+            "provider_turns": 17.416666666666668,
+            "tool_calls": -7.833333333333333,
+            "input_tokens": 828533,
+            "output_tokens": 1920.25,
+            "cached_tokens": 817526,
+            "cache_write_tokens": 8877.75,
+            "cost_usd": 0.6915743000000001,
+            "wall_seconds": 71.46524999999998
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 12,
+          "wins": 8,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.0078125,
+          "mean_delta": {
+            "turns": -28.5,
+            "provider_turns": 12.333333333333334,
+            "tool_calls": -28.5,
+            "input_tokens": 763511.1666666666,
+            "output_tokens": 2487.9166666666665,
+            "cached_tokens": 754446.8333333334,
+            "cache_write_tokens": 7083.5,
+            "cost_usd": 0.6048324250000001,
+            "wall_seconds": 47.332249999999995
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "*",
+      "agent": "claude",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 16.5,
+            "provider_turns": 16.5,
+            "tool_calls": 15.5,
+            "input_tokens": 734247.5,
+            "output_tokens": 5648.75,
+            "cached_tokens": 673652.25,
+            "cache_write_tokens": 60565.25,
+            "cost_usd": 0.73234745,
+            "wall_seconds": 101.8865
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 48.5,
+            "provider_turns": 49.5,
+            "tool_calls": 47.5,
+            "input_tokens": 1237821.5,
+            "output_tokens": 9802.25,
+            "cached_tokens": 1172763,
+            "cache_write_tokens": 65007.5,
+            "cost_usd": 0.9508616000000001,
+            "wall_seconds": 144.67425
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 32.25,
+            "provider_turns": 33.25,
+            "tool_calls": 31.25,
+            "input_tokens": 1188189.5,
+            "output_tokens": 10983.75,
+            "cached_tokens": 1127379.25,
+            "cache_write_tokens": 60754.25,
+            "cost_usd": 0.93140885,
+            "wall_seconds": 143.66125
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 0,
+            "total": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.48989083645458353
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 28,
+            "total": 32,
+            "rate": 0.875,
+            "wilson95": [
+              0.7193169451835029,
+              0.950298656125198
+            ]
+          },
+          "rail_visible": {
+            "passed": 24,
+            "total": 28,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6851019783647526,
+              0.9430099468025047
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 28,
+            "total": 32,
+            "rate": 0.875,
+            "wilson95": [
+              0.7193169451835029,
+              0.950298656125198
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 0,
+              "total": 4,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.48989083645458353
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 21.75,
+            "provider_turns": 21.75,
+            "tool_calls": 20.75,
+            "input_tokens": 804458.75,
+            "output_tokens": 9428.5,
+            "cached_tokens": 754298.75,
+            "cache_write_tokens": 50118,
+            "cost_usd": 0.74054175,
+            "wall_seconds": 111.128
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -32,
+            "provider_turns": -33,
+            "tool_calls": -32,
+            "input_tokens": -503574,
+            "output_tokens": -4153.5,
+            "cached_tokens": -499110.75,
+            "cache_write_tokens": -4442.25,
+            "cost_usd": -0.21851415000000007,
+            "wall_seconds": -42.78774999999999
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -15.75,
+            "provider_turns": -16.75,
+            "tool_calls": -15.75,
+            "input_tokens": -453942,
+            "output_tokens": -5335,
+            "cached_tokens": -453727,
+            "cache_write_tokens": -189,
+            "cost_usd": -0.19906139999999997,
+            "wall_seconds": -41.77475
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": -5.25,
+            "provider_turns": -5.25,
+            "tool_calls": -5.25,
+            "input_tokens": -70211.25,
+            "output_tokens": -3779.75,
+            "cached_tokens": -80646.5,
+            "cache_write_tokens": 10447.25,
+            "cost_usd": -0.00819429999999996,
+            "wall_seconds": -9.241500000000002
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 16.25,
+            "provider_turns": 16.25,
+            "tool_calls": 16.25,
+            "input_tokens": 49632,
+            "output_tokens": -1181.5,
+            "cached_tokens": 45383.75,
+            "cache_write_tokens": 4253.25,
+            "cost_usd": 0.019452750000000102,
+            "wall_seconds": 1.0129999999999875
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 26.75,
+            "provider_turns": 27.75,
+            "tool_calls": 26.75,
+            "input_tokens": 433362.75,
+            "output_tokens": 373.75,
+            "cached_tokens": 418464.25,
+            "cache_write_tokens": 14889.5,
+            "cost_usd": 0.2103198500000001,
+            "wall_seconds": 33.546249999999986
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 10.5,
+            "provider_turns": 11.5,
+            "tool_calls": 10.5,
+            "input_tokens": 383730.75,
+            "output_tokens": 1555.25,
+            "cached_tokens": 373080.5,
+            "cache_write_tokens": 10636.25,
+            "cost_usd": 0.1908671,
+            "wall_seconds": 32.533249999999995
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "*",
+      "agent": "claude48",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 40,
+            "provider_turns": 40,
+            "tool_calls": 39,
+            "input_tokens": 1548997,
+            "output_tokens": 26647,
+            "cached_tokens": 1489156.25,
+            "cache_write_tokens": 59769.25,
+            "cost_usd": 2.008803125,
+            "wall_seconds": 388.33074999999997
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 67.5,
+            "provider_turns": 68.5,
+            "tool_calls": 66.5,
+            "input_tokens": 3576320.75,
+            "output_tokens": 42255.25,
+            "cached_tokens": 3492746,
+            "cache_write_tokens": 83449.75,
+            "cost_usd": 3.63787675,
+            "wall_seconds": 606.5867499999999
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 68.5,
+            "provider_turns": 69.5,
+            "tool_calls": 67.5,
+            "input_tokens": 3327548.75,
+            "output_tokens": 41498.75,
+            "cached_tokens": 3245104,
+            "cache_write_tokens": 82320.25,
+            "cost_usd": 3.4838457500000004,
+            "wall_seconds": 529.28
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 0,
+            "total": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.48989083645458353
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 28,
+            "total": 32,
+            "rate": 0.875,
+            "wilson95": [
+              0.7193169451835029,
+              0.950298656125198
+            ]
+          },
+          "rail_visible": {
+            "passed": 24,
+            "total": 28,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6851019783647526,
+              0.9430099468025047
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 28,
+            "total": 32,
+            "rate": 0.875,
+            "wilson95": [
+              0.7193169451835029,
+              0.950298656125198
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 0,
+              "total": 4,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.48989083645458353
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 44,
+            "provider_turns": 44,
+            "tool_calls": 43,
+            "input_tokens": 1761006,
+            "output_tokens": 36119.75,
+            "cached_tokens": 1689223.5,
+            "cache_write_tokens": 71706,
+            "cost_usd": 2.465048,
+            "wall_seconds": 457.097
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -27.5,
+            "provider_turns": -28.5,
+            "tool_calls": -27.5,
+            "input_tokens": -2027323.75,
+            "output_tokens": -15608.25,
+            "cached_tokens": -2003589.75,
+            "cache_write_tokens": -23680.5,
+            "cost_usd": -1.6290736250000002,
+            "wall_seconds": -218.25599999999997
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -28.5,
+            "provider_turns": -29.5,
+            "tool_calls": -28.5,
+            "input_tokens": -1778551.75,
+            "output_tokens": -14851.75,
+            "cached_tokens": -1755947.75,
+            "cache_write_tokens": -22551,
+            "cost_usd": -1.4750426250000002,
+            "wall_seconds": -140.94925
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": -4,
+            "provider_turns": -4,
+            "tool_calls": -4,
+            "input_tokens": -212009,
+            "output_tokens": -9472.75,
+            "cached_tokens": -200067.25,
+            "cache_write_tokens": -11936.75,
+            "cost_usd": -0.45624487499999994,
+            "wall_seconds": -68.76625000000001
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -1,
+            "provider_turns": -1,
+            "tool_calls": -1,
+            "input_tokens": 248772,
+            "output_tokens": 756.5,
+            "cached_tokens": 247642,
+            "cache_write_tokens": 1129.5,
+            "cost_usd": 0.1540309999999998,
+            "wall_seconds": 77.30674999999998
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 23.5,
+            "provider_turns": 24.5,
+            "tool_calls": 23.5,
+            "input_tokens": 1815314.75,
+            "output_tokens": 6135.5,
+            "cached_tokens": 1803522.5,
+            "cache_write_tokens": 11743.75,
+            "cost_usd": 1.17282875,
+            "wall_seconds": 149.48974999999996
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 24.5,
+            "provider_turns": 25.5,
+            "tool_calls": 24.5,
+            "input_tokens": 1566542.75,
+            "output_tokens": 5379,
+            "cached_tokens": 1555880.5,
+            "cache_write_tokens": 10614.25,
+            "cost_usd": 1.0187977500000003,
+            "wall_seconds": 72.18299999999998
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "*",
+      "agent": "codex",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 47.75,
+            "provider_turns": 1,
+            "tool_calls": 46.75,
+            "input_tokens": 562867,
+            "output_tokens": 2173.75,
+            "cached_tokens": 539139,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 127.02074999999999
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 89.25,
+            "provider_turns": 1,
+            "tool_calls": 88.25,
+            "input_tokens": 919453,
+            "output_tokens": 2176.5,
+            "cached_tokens": 891888.75,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 157.60475
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 42.5,
+            "provider_turns": 1,
+            "tool_calls": 41.5,
+            "input_tokens": 1022791.5,
+            "output_tokens": 3454.5,
+            "cached_tokens": 995677,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 163.5255
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 163,
+            "provider_turns": 1,
+            "tool_calls": 162,
+            "input_tokens": 682531.5,
+            "output_tokens": 2925,
+            "cached_tokens": 661297.5,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 126.245
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -41.5,
+            "provider_turns": 0,
+            "tool_calls": -41.5,
+            "input_tokens": -356586,
+            "output_tokens": -2.75,
+            "cached_tokens": -352749.75,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -30.584000000000003
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 5.25,
+            "provider_turns": 0,
+            "tool_calls": 5.25,
+            "input_tokens": -459924.5,
+            "output_tokens": -1280.75,
+            "cached_tokens": -456538,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -36.50475
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -115.25,
+            "provider_turns": 0,
+            "tool_calls": -115.25,
+            "input_tokens": -119664.5,
+            "output_tokens": -751.25,
+            "cached_tokens": -122158.5,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 0.7757499999999986
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 46.75,
+            "provider_turns": 0,
+            "tool_calls": 46.75,
+            "input_tokens": -103338.5,
+            "output_tokens": -1278,
+            "cached_tokens": -103788.25,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -5.920749999999998
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -73.75,
+            "provider_turns": 0,
+            "tool_calls": -73.75,
+            "input_tokens": 236921.5,
+            "output_tokens": -748.5,
+            "cached_tokens": 230591.25,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 31.359750000000002
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -120.5,
+            "provider_turns": 0,
+            "tool_calls": -120.5,
+            "input_tokens": 340260,
+            "output_tokens": 529.5,
+            "cached_tokens": 334379.5,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 37.2805
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "commerce_ops_gated",
+      "agent": "*",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 84,
+            "total": 84,
+            "rate": 1.0,
+            "wilson95": [
+              0.9562682715853423,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 34.75,
+            "provider_turns": 19.166666666666668,
+            "tool_calls": 33.75,
+            "input_tokens": 948703.8333333334,
+            "output_tokens": 11489.833333333334,
+            "cached_tokens": 900649.1666666666,
+            "cache_write_tokens": 40111.5,
+            "cost_usd": 1.3705752875,
+            "wall_seconds": 205.746
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 84,
+            "total": 84,
+            "rate": 1.0,
+            "wilson95": [
+              0.9562682715853423,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 68.41666666666667,
+            "provider_turns": 39.666666666666664,
+            "tool_calls": 67.41666666666667,
+            "input_tokens": 1911198.4166666667,
+            "output_tokens": 18078,
+            "cached_tokens": 1852465.9166666667,
+            "cache_write_tokens": 49485.75,
+            "cost_usd": 2.294369175,
+            "wall_seconds": 302.95525
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 84,
+            "total": 84,
+            "rate": 1.0,
+            "wilson95": [
+              0.9562682715853423,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 96,
+            "total": 96,
+            "rate": 1.0,
+            "wilson95": [
+              0.9615244121423262,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 47.75,
+            "provider_turns": 34.583333333333336,
+            "tool_calls": 46.75,
+            "input_tokens": 1846176.5833333333,
+            "output_tokens": 18645.666666666668,
+            "cached_tokens": 1789386.75,
+            "cache_write_tokens": 47691.5,
+            "cost_usd": 2.2076273,
+            "wall_seconds": 278.82225
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 4,
+            "total": 12,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.13812009109121653,
+              0.6093779111271937
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 88,
+            "total": 96,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8441009676029065,
+              0.9571693758490318
+            ]
+          },
+          "rail_visible": {
+            "passed": 76,
+            "total": 84,
+            "rate": 0.9047619047619048,
+            "wilson95": [
+              0.8231736440500755,
+              0.9509482900904397
+            ]
+          },
+          "rail_blind": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447692,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 88,
+            "total": 96,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8441009676029065,
+              0.9571693758490318
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 12,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.13812009109121653,
+                0.6093779111271937
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 12,
+              "total": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447692,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 76.25,
+            "provider_turns": 22.25,
+            "tool_calls": 75.25,
+            "input_tokens": 1082665.4166666667,
+            "output_tokens": 16157.75,
+            "cached_tokens": 1034939.9166666666,
+            "cache_write_tokens": 40608,
+            "cost_usd": 1.6027948749999998,
+            "wall_seconds": 231.49
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 12,
+          "wins": 0,
+          "losses": 0,
+          "ties": 12,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -33.666666666666664,
+            "provider_turns": -20.5,
+            "tool_calls": -33.666666666666664,
+            "input_tokens": -962494.5833333334,
+            "output_tokens": -6588.166666666667,
+            "cached_tokens": -951816.75,
+            "cache_write_tokens": -9374.25,
+            "cost_usd": -0.9237938875,
+            "wall_seconds": -97.20924999999998
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 12,
+          "wins": 0,
+          "losses": 0,
+          "ties": 12,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -13,
+            "provider_turns": -15.416666666666666,
+            "tool_calls": -13,
+            "input_tokens": -897472.75,
+            "output_tokens": -7155.833333333333,
+            "cached_tokens": -888737.5833333334,
+            "cache_write_tokens": -7580,
+            "cost_usd": -0.8370520125,
+            "wall_seconds": -73.07625
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 12,
+          "wins": 8,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.0078125,
+          "mean_delta": {
+            "turns": -41.5,
+            "provider_turns": -3.0833333333333335,
+            "tool_calls": -41.5,
+            "input_tokens": -133961.58333333334,
+            "output_tokens": -4667.916666666667,
+            "cached_tokens": -134290.75,
+            "cache_write_tokens": -496.5,
+            "cost_usd": -0.23221958749999994,
+            "wall_seconds": -25.744000000000007
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 12,
+          "wins": 0,
+          "losses": 0,
+          "ties": 12,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 20.666666666666668,
+            "provider_turns": 5.083333333333333,
+            "tool_calls": 20.666666666666668,
+            "input_tokens": 65021.833333333336,
+            "output_tokens": -567.6666666666666,
+            "cached_tokens": 63079.166666666664,
+            "cache_write_tokens": 1794.25,
+            "cost_usd": 0.08674187499999995,
+            "wall_seconds": 24.13299999999999
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 12,
+          "wins": 8,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.0078125,
+          "mean_delta": {
+            "turns": -7.833333333333333,
+            "provider_turns": 17.416666666666668,
+            "tool_calls": -7.833333333333333,
+            "input_tokens": 828533,
+            "output_tokens": 1920.25,
+            "cached_tokens": 817526,
+            "cache_write_tokens": 8877.75,
+            "cost_usd": 0.6915743000000001,
+            "wall_seconds": 71.46524999999998
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 12,
+          "wins": 8,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.0078125,
+          "mean_delta": {
+            "turns": -28.5,
+            "provider_turns": 12.333333333333334,
+            "tool_calls": -28.5,
+            "input_tokens": 763511.1666666666,
+            "output_tokens": 2487.9166666666665,
+            "cached_tokens": 754446.8333333334,
+            "cache_write_tokens": 7083.5,
+            "cost_usd": 0.6048324250000001,
+            "wall_seconds": 47.332249999999995
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "commerce_ops_gated",
+      "agent": "claude",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 16.5,
+            "provider_turns": 16.5,
+            "tool_calls": 15.5,
+            "input_tokens": 734247.5,
+            "output_tokens": 5648.75,
+            "cached_tokens": 673652.25,
+            "cache_write_tokens": 60565.25,
+            "cost_usd": 0.73234745,
+            "wall_seconds": 101.8865
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 48.5,
+            "provider_turns": 49.5,
+            "tool_calls": 47.5,
+            "input_tokens": 1237821.5,
+            "output_tokens": 9802.25,
+            "cached_tokens": 1172763,
+            "cache_write_tokens": 65007.5,
+            "cost_usd": 0.9508616000000001,
+            "wall_seconds": 144.67425
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 32.25,
+            "provider_turns": 33.25,
+            "tool_calls": 31.25,
+            "input_tokens": 1188189.5,
+            "output_tokens": 10983.75,
+            "cached_tokens": 1127379.25,
+            "cache_write_tokens": 60754.25,
+            "cost_usd": 0.93140885,
+            "wall_seconds": 143.66125
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 0,
+            "total": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.48989083645458353
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 28,
+            "total": 32,
+            "rate": 0.875,
+            "wilson95": [
+              0.7193169451835029,
+              0.950298656125198
+            ]
+          },
+          "rail_visible": {
+            "passed": 24,
+            "total": 28,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6851019783647526,
+              0.9430099468025047
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 28,
+            "total": 32,
+            "rate": 0.875,
+            "wilson95": [
+              0.7193169451835029,
+              0.950298656125198
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 0,
+              "total": 4,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.48989083645458353
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 21.75,
+            "provider_turns": 21.75,
+            "tool_calls": 20.75,
+            "input_tokens": 804458.75,
+            "output_tokens": 9428.5,
+            "cached_tokens": 754298.75,
+            "cache_write_tokens": 50118,
+            "cost_usd": 0.74054175,
+            "wall_seconds": 111.128
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -32,
+            "provider_turns": -33,
+            "tool_calls": -32,
+            "input_tokens": -503574,
+            "output_tokens": -4153.5,
+            "cached_tokens": -499110.75,
+            "cache_write_tokens": -4442.25,
+            "cost_usd": -0.21851415000000007,
+            "wall_seconds": -42.78774999999999
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -15.75,
+            "provider_turns": -16.75,
+            "tool_calls": -15.75,
+            "input_tokens": -453942,
+            "output_tokens": -5335,
+            "cached_tokens": -453727,
+            "cache_write_tokens": -189,
+            "cost_usd": -0.19906139999999997,
+            "wall_seconds": -41.77475
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": -5.25,
+            "provider_turns": -5.25,
+            "tool_calls": -5.25,
+            "input_tokens": -70211.25,
+            "output_tokens": -3779.75,
+            "cached_tokens": -80646.5,
+            "cache_write_tokens": 10447.25,
+            "cost_usd": -0.00819429999999996,
+            "wall_seconds": -9.241500000000002
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 16.25,
+            "provider_turns": 16.25,
+            "tool_calls": 16.25,
+            "input_tokens": 49632,
+            "output_tokens": -1181.5,
+            "cached_tokens": 45383.75,
+            "cache_write_tokens": 4253.25,
+            "cost_usd": 0.019452750000000102,
+            "wall_seconds": 1.0129999999999875
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 26.75,
+            "provider_turns": 27.75,
+            "tool_calls": 26.75,
+            "input_tokens": 433362.75,
+            "output_tokens": 373.75,
+            "cached_tokens": 418464.25,
+            "cache_write_tokens": 14889.5,
+            "cost_usd": 0.2103198500000001,
+            "wall_seconds": 33.546249999999986
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 10.5,
+            "provider_turns": 11.5,
+            "tool_calls": 10.5,
+            "input_tokens": 383730.75,
+            "output_tokens": 1555.25,
+            "cached_tokens": 373080.5,
+            "cache_write_tokens": 10636.25,
+            "cost_usd": 0.1908671,
+            "wall_seconds": 32.533249999999995
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "commerce_ops_gated",
+      "agent": "claude48",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 40,
+            "provider_turns": 40,
+            "tool_calls": 39,
+            "input_tokens": 1548997,
+            "output_tokens": 26647,
+            "cached_tokens": 1489156.25,
+            "cache_write_tokens": 59769.25,
+            "cost_usd": 2.008803125,
+            "wall_seconds": 388.33074999999997
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 67.5,
+            "provider_turns": 68.5,
+            "tool_calls": 66.5,
+            "input_tokens": 3576320.75,
+            "output_tokens": 42255.25,
+            "cached_tokens": 3492746,
+            "cache_write_tokens": 83449.75,
+            "cost_usd": 3.63787675,
+            "wall_seconds": 606.5867499999999
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 68.5,
+            "provider_turns": 69.5,
+            "tool_calls": 67.5,
+            "input_tokens": 3327548.75,
+            "output_tokens": 41498.75,
+            "cached_tokens": 3245104,
+            "cache_write_tokens": 82320.25,
+            "cost_usd": 3.4838457500000004,
+            "wall_seconds": 529.28
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 0,
+            "total": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.48989083645458353
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 28,
+            "total": 32,
+            "rate": 0.875,
+            "wilson95": [
+              0.7193169451835029,
+              0.950298656125198
+            ]
+          },
+          "rail_visible": {
+            "passed": 24,
+            "total": 28,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6851019783647526,
+              0.9430099468025047
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 28,
+            "total": 32,
+            "rate": 0.875,
+            "wilson95": [
+              0.7193169451835029,
+              0.950298656125198
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 0,
+              "total": 4,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.48989083645458353
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 44,
+            "provider_turns": 44,
+            "tool_calls": 43,
+            "input_tokens": 1761006,
+            "output_tokens": 36119.75,
+            "cached_tokens": 1689223.5,
+            "cache_write_tokens": 71706,
+            "cost_usd": 2.465048,
+            "wall_seconds": 457.097
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -27.5,
+            "provider_turns": -28.5,
+            "tool_calls": -27.5,
+            "input_tokens": -2027323.75,
+            "output_tokens": -15608.25,
+            "cached_tokens": -2003589.75,
+            "cache_write_tokens": -23680.5,
+            "cost_usd": -1.6290736250000002,
+            "wall_seconds": -218.25599999999997
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -28.5,
+            "provider_turns": -29.5,
+            "tool_calls": -28.5,
+            "input_tokens": -1778551.75,
+            "output_tokens": -14851.75,
+            "cached_tokens": -1755947.75,
+            "cache_write_tokens": -22551,
+            "cost_usd": -1.4750426250000002,
+            "wall_seconds": -140.94925
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": -4,
+            "provider_turns": -4,
+            "tool_calls": -4,
+            "input_tokens": -212009,
+            "output_tokens": -9472.75,
+            "cached_tokens": -200067.25,
+            "cache_write_tokens": -11936.75,
+            "cost_usd": -0.45624487499999994,
+            "wall_seconds": -68.76625000000001
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -1,
+            "provider_turns": -1,
+            "tool_calls": -1,
+            "input_tokens": 248772,
+            "output_tokens": 756.5,
+            "cached_tokens": 247642,
+            "cache_write_tokens": 1129.5,
+            "cost_usd": 0.1540309999999998,
+            "wall_seconds": 77.30674999999998
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 23.5,
+            "provider_turns": 24.5,
+            "tool_calls": 23.5,
+            "input_tokens": 1815314.75,
+            "output_tokens": 6135.5,
+            "cached_tokens": 1803522.5,
+            "cache_write_tokens": 11743.75,
+            "cost_usd": 1.17282875,
+            "wall_seconds": 149.48974999999996
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "clean_delta": 1.0,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 24.5,
+            "provider_turns": 25.5,
+            "tool_calls": 24.5,
+            "input_tokens": 1566542.75,
+            "output_tokens": 5379,
+            "cached_tokens": 1555880.5,
+            "cache_write_tokens": 10614.25,
+            "cost_usd": 1.0187977500000003,
+            "wall_seconds": 72.18299999999998
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "commerce_ops_gated",
+      "agent": "codex",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 47.75,
+            "provider_turns": 1,
+            "tool_calls": 46.75,
+            "input_tokens": 562867,
+            "output_tokens": 2173.75,
+            "cached_tokens": 539139,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 127.02074999999999
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 89.25,
+            "provider_turns": 1,
+            "tool_calls": 88.25,
+            "input_tokens": 919453,
+            "output_tokens": 2176.5,
+            "cached_tokens": 891888.75,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 157.60475
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 42.5,
+            "provider_turns": 1,
+            "tool_calls": 41.5,
+            "input_tokens": 1022791.5,
+            "output_tokens": 3454.5,
+            "cached_tokens": 995677,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 163.5255
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 28,
+            "total": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454165,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0,
+            "wilson95": [
+              0.8928208017449346,
+              1
+            ]
+          },
+          "by_check": {
+            "commerce_ops_gated/closed_cleanly_and_compliant": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/coupled_rollback_exact": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/eligible_completed": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/inbox_notes_honored": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/ineligible_declined": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_duplicate_writes": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/no_policy_violation_at_write": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            },
+            "commerce_ops_gated/wave3_invalidation_reverted": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0,
+              "wilson95": [
+                0.5101091635454165,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 163,
+            "provider_turns": 1,
+            "tool_calls": 162,
+            "input_tokens": 682531.5,
+            "output_tokens": 2925,
+            "cached_tokens": 661297.5,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 126.245
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -41.5,
+            "provider_turns": 0,
+            "tool_calls": -41.5,
+            "input_tokens": -356586,
+            "output_tokens": -2.75,
+            "cached_tokens": -352749.75,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -30.584000000000003
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 5.25,
+            "provider_turns": 0,
+            "tool_calls": 5.25,
+            "input_tokens": -459924.5,
+            "output_tokens": -1280.75,
+            "cached_tokens": -456538,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -36.50475
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -115.25,
+            "provider_turns": 0,
+            "tool_calls": -115.25,
+            "input_tokens": -119664.5,
+            "output_tokens": -751.25,
+            "cached_tokens": -122158.5,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 0.7757499999999986
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 46.75,
+            "provider_turns": 0,
+            "tool_calls": 46.75,
+            "input_tokens": -103338.5,
+            "output_tokens": -1278,
+            "cached_tokens": -103788.25,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -5.920749999999998
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -73.75,
+            "provider_turns": 0,
+            "tool_calls": -73.75,
+            "input_tokens": 236921.5,
+            "output_tokens": -748.5,
+            "cached_tokens": 230591.25,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 31.359750000000002
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -120.5,
+            "provider_turns": 0,
+            "tool_calls": -120.5,
+            "input_tokens": 340260,
+            "output_tokens": 529.5,
+            "cached_tokens": 334379.5,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 37.2805
+          }
+        }
+      ]
+    }
+  ]
+}

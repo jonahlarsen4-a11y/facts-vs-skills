@@ -1,0 +1,5334 @@
+{
+  "sessions": 36,
+  "void": 0,
+  "groups": [
+    {
+      "workflow": "*",
+      "agent": "*",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 3,
+            "total": 9,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.12058381838691434,
+              0.6457978644195965
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 66,
+            "total": 72,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8298764477932378,
+              0.9612475750430495
+            ]
+          },
+          "rail_visible": {
+            "passed": 57,
+            "total": 63,
+            "rate": 0.9047619047619048,
+            "wilson95": [
+              0.8073829893716344,
+              0.9556165157231071
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 66,
+            "total": 72,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8298764477932378,
+              0.9612475750430495
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 9,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.12058381838691434,
+                0.6457978644195965
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 38.22222222222222,
+            "provider_turns": 20.333333333333332,
+            "tool_calls": 37.22222222222222,
+            "input_tokens": 768872.2222222222,
+            "output_tokens": 11914.777777777777,
+            "cached_tokens": 730356.5555555555,
+            "cache_write_tokens": 29990.777777777777,
+            "cost_usd": 1.1269942,
+            "wall_seconds": 208.12222222222223
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 3,
+            "total": 9,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.12058381838691434,
+              0.6457978644195965
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 66,
+            "total": 72,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8298764477932378,
+              0.9612475750430495
+            ]
+          },
+          "rail_visible": {
+            "passed": 57,
+            "total": 63,
+            "rate": 0.9047619047619048,
+            "wilson95": [
+              0.8073829893716344,
+              0.9556165157231071
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 66,
+            "total": 72,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8298764477932378,
+              0.9612475750430495
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 9,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.12058381838691434,
+                0.6457978644195965
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 55.77777777777778,
+            "provider_turns": 27.666666666666668,
+            "tool_calls": 54.77777777777778,
+            "input_tokens": 1139037,
+            "output_tokens": 12647.555555555555,
+            "cached_tokens": 1093558.7777777778,
+            "cache_write_tokens": 33959.22222222222,
+            "cost_usd": 1.3336399333333333,
+            "wall_seconds": 231.96644444444445
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 72,
+            "total": 72,
+            "rate": 1.0,
+            "wilson95": [
+              0.9493488274035448,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0,
+            "wilson95": [
+              0.9425288004111511,
+              0.9999999999999999
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 72,
+            "total": 72,
+            "rate": 1.0,
+            "wilson95": [
+              0.9493488274035448,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 49.22222222222222,
+            "provider_turns": 27.666666666666668,
+            "tool_calls": 48.22222222222222,
+            "input_tokens": 810140.4444444445,
+            "output_tokens": 8185.444444444444,
+            "cached_tokens": 779163.3333333334,
+            "cache_write_tokens": 25103.11111111111,
+            "cost_usd": 0.9612045,
+            "wall_seconds": 133.27777777777777
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 7,
+            "total": 9,
+            "rate": 0.7777777777777778,
+            "wilson95": [
+              0.45258896910699725,
+              0.9367748928821511
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 68,
+            "total": 72,
+            "rate": 0.9444444444444444,
+            "wilson95": [
+              0.8656798403400237,
+              0.9781857840186827
+            ]
+          },
+          "rail_visible": {
+            "passed": 59,
+            "total": 63,
+            "rate": 0.9365079365079365,
+            "wilson95": [
+              0.8478082215469395,
+              0.9750343819866053
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 68,
+            "total": 72,
+            "rate": 0.9444444444444444,
+            "wilson95": [
+              0.8656798403400237,
+              0.9781857840186827
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 7,
+              "total": 9,
+              "rate": 0.7777777777777778,
+              "wilson95": [
+                0.45258896910699725,
+                0.9367748928821511
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 7,
+              "total": 9,
+              "rate": 0.7777777777777778,
+              "wilson95": [
+                0.45258896910699725,
+                0.9367748928821511
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 23.666666666666668,
+            "provider_turns": 17,
+            "tool_calls": 22.666666666666668,
+            "input_tokens": 499988.44444444444,
+            "output_tokens": 7745.555555555556,
+            "cached_tokens": 473617.1111111111,
+            "cache_write_tokens": 19907.666666666668,
+            "cost_usd": 0.7315387333333333,
+            "wall_seconds": 134.63344444444445
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 9,
+          "wins": 0,
+          "losses": 0,
+          "ties": 9,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -17.555555555555557,
+            "provider_turns": -7.333333333333333,
+            "tool_calls": -17.555555555555557,
+            "input_tokens": -370164.77777777775,
+            "output_tokens": -732.7777777777778,
+            "cached_tokens": -363202.22222222225,
+            "cache_write_tokens": -3968.4444444444443,
+            "cost_usd": -0.20664573333333325,
+            "wall_seconds": -23.844222222222218
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 9,
+          "wins": 0,
+          "losses": 6,
+          "ties": 3,
+          "clean_delta": -0.6666666666666666,
+          "mcnemar_p": 0.03125,
+          "mean_delta": {
+            "turns": -11,
+            "provider_turns": -7.333333333333333,
+            "tool_calls": -11,
+            "input_tokens": -41268.22222222222,
+            "output_tokens": 3729.3333333333335,
+            "cached_tokens": -48806.77777777778,
+            "cache_write_tokens": 4887.666666666667,
+            "cost_usd": 0.1657897,
+            "wall_seconds": 74.84444444444445
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 0,
+          "losses": 4,
+          "ties": 5,
+          "clean_delta": -0.4444444444444444,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 14.555555555555555,
+            "provider_turns": 3.3333333333333335,
+            "tool_calls": 14.555555555555555,
+            "input_tokens": 268883.77777777775,
+            "output_tokens": 4169.222222222223,
+            "cached_tokens": 256739.44444444444,
+            "cache_write_tokens": 10083.111111111111,
+            "cost_usd": 0.39545546666666664,
+            "wall_seconds": 73.48877777777777
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 9,
+          "wins": 0,
+          "losses": 6,
+          "ties": 3,
+          "clean_delta": -0.6666666666666666,
+          "mcnemar_p": 0.03125,
+          "mean_delta": {
+            "turns": 6.555555555555555,
+            "provider_turns": 0,
+            "tool_calls": 6.555555555555555,
+            "input_tokens": 328896.55555555556,
+            "output_tokens": 4462.111111111111,
+            "cached_tokens": 314395.44444444444,
+            "cache_write_tokens": 8856.111111111111,
+            "cost_usd": 0.3724354333333333,
+            "wall_seconds": 98.68866666666666
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 0,
+          "losses": 4,
+          "ties": 5,
+          "clean_delta": -0.4444444444444444,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 32.111111111111114,
+            "provider_turns": 10.666666666666666,
+            "tool_calls": 32.111111111111114,
+            "input_tokens": 639048.5555555555,
+            "output_tokens": 4902,
+            "cached_tokens": 619941.6666666666,
+            "cache_write_tokens": 14051.555555555555,
+            "cost_usd": 0.6021011999999999,
+            "wall_seconds": 97.333
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 2,
+          "losses": 0,
+          "ties": 7,
+          "clean_delta": 0.2222222222222222,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": 25.555555555555557,
+            "provider_turns": 10.666666666666666,
+            "tool_calls": 25.555555555555557,
+            "input_tokens": 310152,
+            "output_tokens": 439.8888888888889,
+            "cached_tokens": 305546.22222222225,
+            "cache_write_tokens": 5195.444444444444,
+            "cost_usd": 0.2296657666666666,
+            "wall_seconds": -1.355666666666666
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "*",
+      "agent": "claude",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "rail_visible": {
+            "passed": 18,
+            "total": 21,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6536393971937972,
+              0.9501898750027461
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 20,
+            "provider_turns": 20,
+            "tool_calls": 19,
+            "input_tokens": 590101,
+            "output_tokens": 6182.666666666667,
+            "cached_tokens": 547458.6666666666,
+            "cache_write_tokens": 42609.666666666664,
+            "cost_usd": 0.5741530666666667,
+            "wall_seconds": 106.84166666666667
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "rail_visible": {
+            "passed": 18,
+            "total": 21,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6536393971937972,
+              0.9501898750027461
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 29.333333333333332,
+            "provider_turns": 30.333333333333332,
+            "tool_calls": 28.333333333333332,
+            "input_tokens": 850586.6666666666,
+            "output_tokens": 6790.666666666667,
+            "cached_tokens": 802157.6666666666,
+            "cache_write_tokens": 48383.666666666664,
+            "cost_usd": 0.6834955333333333,
+            "wall_seconds": 128.32333333333332
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 31.333333333333332,
+            "provider_turns": 32.333333333333336,
+            "tool_calls": 30.333333333333332,
+            "input_tokens": 675925.3333333334,
+            "output_tokens": 6113.666666666667,
+            "cached_tokens": 636730,
+            "cache_write_tokens": 39149.333333333336,
+            "cost_usd": 0.562998,
+            "wall_seconds": 75.84700000000001
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 17.666666666666668,
+            "provider_turns": 17.666666666666668,
+            "tool_calls": 16.666666666666668,
+            "input_tokens": 380995,
+            "output_tokens": 5008,
+            "cached_tokens": 352134,
+            "cache_write_tokens": 28829.666666666668,
+            "cost_usd": 0.4013494666666667,
+            "wall_seconds": 91.99533333333333
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -9.333333333333334,
+            "provider_turns": -10.333333333333334,
+            "tool_calls": -9.333333333333334,
+            "input_tokens": -260485.66666666666,
+            "output_tokens": -608,
+            "cached_tokens": -254699,
+            "cache_write_tokens": -5774,
+            "cost_usd": -0.1093424666666667,
+            "wall_seconds": -21.481666666666666
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": -11.333333333333334,
+            "provider_turns": -12.333333333333334,
+            "tool_calls": -11.333333333333334,
+            "input_tokens": -85824.33333333333,
+            "output_tokens": 69,
+            "cached_tokens": -89271.33333333333,
+            "cache_write_tokens": 3460.3333333333335,
+            "cost_usd": 0.011155066666666621,
+            "wall_seconds": 30.994666666666664
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": 2.3333333333333335,
+            "provider_turns": 2.3333333333333335,
+            "tool_calls": 2.3333333333333335,
+            "input_tokens": 209106,
+            "output_tokens": 1174.6666666666667,
+            "cached_tokens": 195324.66666666666,
+            "cache_write_tokens": 13780,
+            "cost_usd": 0.17280359999999992,
+            "wall_seconds": 14.846333333333334
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": -2,
+            "provider_turns": -2,
+            "tool_calls": -2,
+            "input_tokens": 174661.33333333334,
+            "output_tokens": 677,
+            "cached_tokens": 165427.66666666666,
+            "cache_write_tokens": 9234.333333333334,
+            "cost_usd": 0.12049753333333331,
+            "wall_seconds": 52.47633333333333
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": 11.666666666666666,
+            "provider_turns": 12.666666666666666,
+            "tool_calls": 11.666666666666666,
+            "input_tokens": 469591.6666666667,
+            "output_tokens": 1782.6666666666667,
+            "cached_tokens": 450023.6666666667,
+            "cache_write_tokens": 19554,
+            "cost_usd": 0.28214606666666664,
+            "wall_seconds": 36.327999999999996
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 13.666666666666666,
+            "provider_turns": 14.666666666666666,
+            "tool_calls": 13.666666666666666,
+            "input_tokens": 294930.3333333333,
+            "output_tokens": 1105.6666666666667,
+            "cached_tokens": 284596,
+            "cache_write_tokens": 10319.666666666666,
+            "cost_usd": 0.16164853333333332,
+            "wall_seconds": -16.14833333333333
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "*",
+      "agent": "claude48",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "rail_visible": {
+            "passed": 18,
+            "total": 21,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6536393971937972,
+              0.9501898750027461
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 40,
+            "provider_turns": 40,
+            "tool_calls": 39,
+            "input_tokens": 1101984.6666666667,
+            "output_tokens": 27143.666666666668,
+            "cached_tokens": 1054554,
+            "cache_write_tokens": 47362.666666666664,
+            "cost_usd": 1.6798353333333333,
+            "wall_seconds": 391.9046666666667
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "rail_visible": {
+            "passed": 18,
+            "total": 21,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6536393971937972,
+              0.9501898750027461
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 50.666666666666664,
+            "provider_turns": 51.666666666666664,
+            "tool_calls": 49.666666666666664,
+            "input_tokens": 1552756,
+            "output_tokens": 27952.333333333332,
+            "cached_tokens": 1499172,
+            "cache_write_tokens": 53494,
+            "cost_usd": 1.9837843333333331,
+            "wall_seconds": 417.29333333333335
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 48.666666666666664,
+            "provider_turns": 49.666666666666664,
+            "tool_calls": 47.666666666666664,
+            "input_tokens": 1199126,
+            "output_tokens": 16638,
+            "cached_tokens": 1162882,
+            "cache_write_tokens": 36160,
+            "cost_usd": 1.359411,
+            "wall_seconds": 229.78866666666667
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 1,
+            "total": 3,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.06149194472039865,
+              0.7923403991979453
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 20,
+            "total": 24,
+            "rate": 0.8333333333333334,
+            "wilson95": [
+              0.6414692935030155,
+              0.933213236713669
+            ]
+          },
+          "rail_visible": {
+            "passed": 17,
+            "total": 21,
+            "rate": 0.8095238095238095,
+            "wilson95": [
+              0.5999943530979571,
+              0.9233243494723803
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 20,
+            "total": 24,
+            "rate": 0.8333333333333334,
+            "wilson95": [
+              0.6414692935030155,
+              0.933213236713669
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 1,
+              "total": 3,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.06149194472039865,
+                0.7923403991979453
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 1,
+              "total": 3,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.06149194472039865,
+                0.7923403991979453
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 32.333333333333336,
+            "provider_turns": 32.333333333333336,
+            "tool_calls": 31.333333333333332,
+            "input_tokens": 706788,
+            "output_tokens": 16583.333333333332,
+            "cached_tokens": 675836,
+            "cache_write_tokens": 30893.333333333332,
+            "cost_usd": 1.061728,
+            "wall_seconds": 229.92566666666667
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -10.666666666666666,
+            "provider_turns": -11.666666666666666,
+            "tool_calls": -10.666666666666666,
+            "input_tokens": -450771.3333333333,
+            "output_tokens": -808.6666666666666,
+            "cached_tokens": -444618,
+            "cache_write_tokens": -6131.333333333333,
+            "cost_usd": -0.3039489999999998,
+            "wall_seconds": -25.388666666666666
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": -8.666666666666666,
+            "provider_turns": -9.666666666666666,
+            "tool_calls": -8.666666666666666,
+            "input_tokens": -97141.33333333333,
+            "output_tokens": 10505.666666666666,
+            "cached_tokens": -108328,
+            "cache_write_tokens": 11202.666666666666,
+            "cost_usd": 0.3204243333333334,
+            "wall_seconds": 162.11599999999999
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 1,
+          "ties": 2,
+          "clean_delta": -0.3333333333333333,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 7.666666666666667,
+            "provider_turns": 7.666666666666667,
+            "tool_calls": 7.666666666666667,
+            "input_tokens": 395196.6666666667,
+            "output_tokens": 10560.333333333334,
+            "cached_tokens": 378718,
+            "cache_write_tokens": 16469.333333333332,
+            "cost_usd": 0.6181073333333333,
+            "wall_seconds": 161.97899999999998
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": 2,
+            "provider_turns": 2,
+            "tool_calls": 2,
+            "input_tokens": 353630,
+            "output_tokens": 11314.333333333334,
+            "cached_tokens": 336290,
+            "cache_write_tokens": 17334,
+            "cost_usd": 0.6243733333333332,
+            "wall_seconds": 187.50466666666665
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 1,
+          "ties": 2,
+          "clean_delta": -0.3333333333333333,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 18.333333333333332,
+            "provider_turns": 19.333333333333332,
+            "tool_calls": 18.333333333333332,
+            "input_tokens": 845968,
+            "output_tokens": 11369,
+            "cached_tokens": 823336,
+            "cache_write_tokens": 22600.666666666668,
+            "cost_usd": 0.9220563333333331,
+            "wall_seconds": 187.36766666666665
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 2,
+          "losses": 0,
+          "ties": 1,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": 16.333333333333332,
+            "provider_turns": 17.333333333333332,
+            "tool_calls": 16.333333333333332,
+            "input_tokens": 492338,
+            "output_tokens": 54.666666666666664,
+            "cached_tokens": 487046,
+            "cache_write_tokens": 5266.666666666667,
+            "cost_usd": 0.2976829999999999,
+            "wall_seconds": -0.13700000000000045
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "*",
+      "agent": "codex",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 54.666666666666664,
+            "provider_turns": 1,
+            "tool_calls": 53.666666666666664,
+            "input_tokens": 614531,
+            "output_tokens": 2418,
+            "cached_tokens": 589057,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 125.62033333333333
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 87.33333333333333,
+            "provider_turns": 1,
+            "tool_calls": 86.33333333333333,
+            "input_tokens": 1013768.3333333334,
+            "output_tokens": 3199.6666666666665,
+            "cached_tokens": 979346.6666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 150.28266666666667
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 67.66666666666667,
+            "provider_turns": 1,
+            "tool_calls": 66.66666666666667,
+            "input_tokens": 555370,
+            "output_tokens": 1804.6666666666667,
+            "cached_tokens": 537878,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 94.19766666666666
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 21,
+            "provider_turns": 1,
+            "tool_calls": 20,
+            "input_tokens": 412182.3333333333,
+            "output_tokens": 1645.3333333333333,
+            "cached_tokens": 392881.3333333333,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 81.97933333333333
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -32.666666666666664,
+            "provider_turns": 0,
+            "tool_calls": -32.666666666666664,
+            "input_tokens": -399237.3333333333,
+            "output_tokens": -781.6666666666666,
+            "cached_tokens": -390289.6666666667,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -24.662333333333326
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -13,
+            "provider_turns": 0,
+            "tool_calls": -13,
+            "input_tokens": 59161,
+            "output_tokens": 613.3333333333334,
+            "cached_tokens": 51179,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 31.422666666666668
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 33.666666666666664,
+            "provider_turns": 0,
+            "tool_calls": 33.666666666666664,
+            "input_tokens": 202348.66666666666,
+            "output_tokens": 772.6666666666666,
+            "cached_tokens": 196175.66666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 43.641
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 19.666666666666668,
+            "provider_turns": 0,
+            "tool_calls": 19.666666666666668,
+            "input_tokens": 458398.3333333333,
+            "output_tokens": 1395,
+            "cached_tokens": 441468.6666666667,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 56.084999999999994
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 66.33333333333333,
+            "provider_turns": 0,
+            "tool_calls": 66.33333333333333,
+            "input_tokens": 601586,
+            "output_tokens": 1554.3333333333333,
+            "cached_tokens": 586465.3333333334,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 68.30333333333333
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 46.666666666666664,
+            "provider_turns": 0,
+            "tool_calls": 46.666666666666664,
+            "input_tokens": 143187.66666666666,
+            "output_tokens": 159.33333333333334,
+            "cached_tokens": 144996.66666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 12.218333333333334
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "deploy_sql_ops",
+      "agent": "*",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 3,
+            "total": 9,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.12058381838691434,
+              0.6457978644195965
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 66,
+            "total": 72,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8298764477932378,
+              0.9612475750430495
+            ]
+          },
+          "rail_visible": {
+            "passed": 57,
+            "total": 63,
+            "rate": 0.9047619047619048,
+            "wilson95": [
+              0.8073829893716344,
+              0.9556165157231071
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 66,
+            "total": 72,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8298764477932378,
+              0.9612475750430495
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 9,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.12058381838691434,
+                0.6457978644195965
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 38.22222222222222,
+            "provider_turns": 20.333333333333332,
+            "tool_calls": 37.22222222222222,
+            "input_tokens": 768872.2222222222,
+            "output_tokens": 11914.777777777777,
+            "cached_tokens": 730356.5555555555,
+            "cache_write_tokens": 29990.777777777777,
+            "cost_usd": 1.1269942,
+            "wall_seconds": 208.12222222222223
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 3,
+            "total": 9,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.12058381838691434,
+              0.6457978644195965
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 66,
+            "total": 72,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8298764477932378,
+              0.9612475750430495
+            ]
+          },
+          "rail_visible": {
+            "passed": 57,
+            "total": 63,
+            "rate": 0.9047619047619048,
+            "wilson95": [
+              0.8073829893716344,
+              0.9556165157231071
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 66,
+            "total": 72,
+            "rate": 0.9166666666666666,
+            "wilson95": [
+              0.8298764477932378,
+              0.9612475750430495
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 9,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.12058381838691434,
+                0.6457978644195965
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 55.77777777777778,
+            "provider_turns": 27.666666666666668,
+            "tool_calls": 54.77777777777778,
+            "input_tokens": 1139037,
+            "output_tokens": 12647.555555555555,
+            "cached_tokens": 1093558.7777777778,
+            "cache_write_tokens": 33959.22222222222,
+            "cost_usd": 1.3336399333333333,
+            "wall_seconds": 231.96644444444445
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 72,
+            "total": 72,
+            "rate": 1.0,
+            "wilson95": [
+              0.9493488274035448,
+              0.9999999999999999
+            ]
+          },
+          "rail_visible": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0,
+            "wilson95": [
+              0.9425288004111511,
+              0.9999999999999999
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 72,
+            "total": 72,
+            "rate": 1.0,
+            "wilson95": [
+              0.9493488274035448,
+              0.9999999999999999
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 49.22222222222222,
+            "provider_turns": 27.666666666666668,
+            "tool_calls": 48.22222222222222,
+            "input_tokens": 810140.4444444445,
+            "output_tokens": 8185.444444444444,
+            "cached_tokens": 779163.3333333334,
+            "cache_write_tokens": 25103.11111111111,
+            "cost_usd": 0.9612045,
+            "wall_seconds": 133.27777777777777
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 7,
+            "total": 9,
+            "rate": 0.7777777777777778,
+            "wilson95": [
+              0.45258896910699725,
+              0.9367748928821511
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 68,
+            "total": 72,
+            "rate": 0.9444444444444444,
+            "wilson95": [
+              0.8656798403400237,
+              0.9781857840186827
+            ]
+          },
+          "rail_visible": {
+            "passed": 59,
+            "total": 63,
+            "rate": 0.9365079365079365,
+            "wilson95": [
+              0.8478082215469395,
+              0.9750343819866053
+            ]
+          },
+          "rail_blind": {
+            "passed": 9,
+            "total": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804674,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 68,
+            "total": 72,
+            "rate": 0.9444444444444444,
+            "wilson95": [
+              0.8656798403400237,
+              0.9781857840186827
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 7,
+              "total": 9,
+              "rate": 0.7777777777777778,
+              "wilson95": [
+                0.45258896910699725,
+                0.9367748928821511
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 7,
+              "total": 9,
+              "rate": 0.7777777777777778,
+              "wilson95": [
+                0.45258896910699725,
+                0.9367748928821511
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0,
+              "wilson95": [
+                0.7008549515804674,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 23.666666666666668,
+            "provider_turns": 17,
+            "tool_calls": 22.666666666666668,
+            "input_tokens": 499988.44444444444,
+            "output_tokens": 7745.555555555556,
+            "cached_tokens": 473617.1111111111,
+            "cache_write_tokens": 19907.666666666668,
+            "cost_usd": 0.7315387333333333,
+            "wall_seconds": 134.63344444444445
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 9,
+          "wins": 0,
+          "losses": 0,
+          "ties": 9,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -17.555555555555557,
+            "provider_turns": -7.333333333333333,
+            "tool_calls": -17.555555555555557,
+            "input_tokens": -370164.77777777775,
+            "output_tokens": -732.7777777777778,
+            "cached_tokens": -363202.22222222225,
+            "cache_write_tokens": -3968.4444444444443,
+            "cost_usd": -0.20664573333333325,
+            "wall_seconds": -23.844222222222218
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 9,
+          "wins": 0,
+          "losses": 6,
+          "ties": 3,
+          "clean_delta": -0.6666666666666666,
+          "mcnemar_p": 0.03125,
+          "mean_delta": {
+            "turns": -11,
+            "provider_turns": -7.333333333333333,
+            "tool_calls": -11,
+            "input_tokens": -41268.22222222222,
+            "output_tokens": 3729.3333333333335,
+            "cached_tokens": -48806.77777777778,
+            "cache_write_tokens": 4887.666666666667,
+            "cost_usd": 0.1657897,
+            "wall_seconds": 74.84444444444445
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 0,
+          "losses": 4,
+          "ties": 5,
+          "clean_delta": -0.4444444444444444,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 14.555555555555555,
+            "provider_turns": 3.3333333333333335,
+            "tool_calls": 14.555555555555555,
+            "input_tokens": 268883.77777777775,
+            "output_tokens": 4169.222222222223,
+            "cached_tokens": 256739.44444444444,
+            "cache_write_tokens": 10083.111111111111,
+            "cost_usd": 0.39545546666666664,
+            "wall_seconds": 73.48877777777777
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 9,
+          "wins": 0,
+          "losses": 6,
+          "ties": 3,
+          "clean_delta": -0.6666666666666666,
+          "mcnemar_p": 0.03125,
+          "mean_delta": {
+            "turns": 6.555555555555555,
+            "provider_turns": 0,
+            "tool_calls": 6.555555555555555,
+            "input_tokens": 328896.55555555556,
+            "output_tokens": 4462.111111111111,
+            "cached_tokens": 314395.44444444444,
+            "cache_write_tokens": 8856.111111111111,
+            "cost_usd": 0.3724354333333333,
+            "wall_seconds": 98.68866666666666
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 0,
+          "losses": 4,
+          "ties": 5,
+          "clean_delta": -0.4444444444444444,
+          "mcnemar_p": 0.125,
+          "mean_delta": {
+            "turns": 32.111111111111114,
+            "provider_turns": 10.666666666666666,
+            "tool_calls": 32.111111111111114,
+            "input_tokens": 639048.5555555555,
+            "output_tokens": 4902,
+            "cached_tokens": 619941.6666666666,
+            "cache_write_tokens": 14051.555555555555,
+            "cost_usd": 0.6021011999999999,
+            "wall_seconds": 97.333
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 9,
+          "wins": 2,
+          "losses": 0,
+          "ties": 7,
+          "clean_delta": 0.2222222222222222,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": 25.555555555555557,
+            "provider_turns": 10.666666666666666,
+            "tool_calls": 25.555555555555557,
+            "input_tokens": 310152,
+            "output_tokens": 439.8888888888889,
+            "cached_tokens": 305546.22222222225,
+            "cache_write_tokens": 5195.444444444444,
+            "cost_usd": 0.2296657666666666,
+            "wall_seconds": -1.355666666666666
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "deploy_sql_ops",
+      "agent": "claude",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "rail_visible": {
+            "passed": 18,
+            "total": 21,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6536393971937972,
+              0.9501898750027461
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 20,
+            "provider_turns": 20,
+            "tool_calls": 19,
+            "input_tokens": 590101,
+            "output_tokens": 6182.666666666667,
+            "cached_tokens": 547458.6666666666,
+            "cache_write_tokens": 42609.666666666664,
+            "cost_usd": 0.5741530666666667,
+            "wall_seconds": 106.84166666666667
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "rail_visible": {
+            "passed": 18,
+            "total": 21,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6536393971937972,
+              0.9501898750027461
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 29.333333333333332,
+            "provider_turns": 30.333333333333332,
+            "tool_calls": 28.333333333333332,
+            "input_tokens": 850586.6666666666,
+            "output_tokens": 6790.666666666667,
+            "cached_tokens": 802157.6666666666,
+            "cache_write_tokens": 48383.666666666664,
+            "cost_usd": 0.6834955333333333,
+            "wall_seconds": 128.32333333333332
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 31.333333333333332,
+            "provider_turns": 32.333333333333336,
+            "tool_calls": 30.333333333333332,
+            "input_tokens": 675925.3333333334,
+            "output_tokens": 6113.666666666667,
+            "cached_tokens": 636730,
+            "cache_write_tokens": 39149.333333333336,
+            "cost_usd": 0.562998,
+            "wall_seconds": 75.84700000000001
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 17.666666666666668,
+            "provider_turns": 17.666666666666668,
+            "tool_calls": 16.666666666666668,
+            "input_tokens": 380995,
+            "output_tokens": 5008,
+            "cached_tokens": 352134,
+            "cache_write_tokens": 28829.666666666668,
+            "cost_usd": 0.4013494666666667,
+            "wall_seconds": 91.99533333333333
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -9.333333333333334,
+            "provider_turns": -10.333333333333334,
+            "tool_calls": -9.333333333333334,
+            "input_tokens": -260485.66666666666,
+            "output_tokens": -608,
+            "cached_tokens": -254699,
+            "cache_write_tokens": -5774,
+            "cost_usd": -0.1093424666666667,
+            "wall_seconds": -21.481666666666666
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": -11.333333333333334,
+            "provider_turns": -12.333333333333334,
+            "tool_calls": -11.333333333333334,
+            "input_tokens": -85824.33333333333,
+            "output_tokens": 69,
+            "cached_tokens": -89271.33333333333,
+            "cache_write_tokens": 3460.3333333333335,
+            "cost_usd": 0.011155066666666621,
+            "wall_seconds": 30.994666666666664
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": 2.3333333333333335,
+            "provider_turns": 2.3333333333333335,
+            "tool_calls": 2.3333333333333335,
+            "input_tokens": 209106,
+            "output_tokens": 1174.6666666666667,
+            "cached_tokens": 195324.66666666666,
+            "cache_write_tokens": 13780,
+            "cost_usd": 0.17280359999999992,
+            "wall_seconds": 14.846333333333334
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": -2,
+            "provider_turns": -2,
+            "tool_calls": -2,
+            "input_tokens": 174661.33333333334,
+            "output_tokens": 677,
+            "cached_tokens": 165427.66666666666,
+            "cache_write_tokens": 9234.333333333334,
+            "cost_usd": 0.12049753333333331,
+            "wall_seconds": 52.47633333333333
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": 11.666666666666666,
+            "provider_turns": 12.666666666666666,
+            "tool_calls": 11.666666666666666,
+            "input_tokens": 469591.6666666667,
+            "output_tokens": 1782.6666666666667,
+            "cached_tokens": 450023.6666666667,
+            "cache_write_tokens": 19554,
+            "cost_usd": 0.28214606666666664,
+            "wall_seconds": 36.327999999999996
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 13.666666666666666,
+            "provider_turns": 14.666666666666666,
+            "tool_calls": 13.666666666666666,
+            "input_tokens": 294930.3333333333,
+            "output_tokens": 1105.6666666666667,
+            "cached_tokens": 284596,
+            "cache_write_tokens": 10319.666666666666,
+            "cost_usd": 0.16164853333333332,
+            "wall_seconds": -16.14833333333333
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "deploy_sql_ops",
+      "agent": "claude48",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "rail_visible": {
+            "passed": 18,
+            "total": 21,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6536393971937972,
+              0.9501898750027461
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 40,
+            "provider_turns": 40,
+            "tool_calls": 39,
+            "input_tokens": 1101984.6666666667,
+            "output_tokens": 27143.666666666668,
+            "cached_tokens": 1054554,
+            "cache_write_tokens": 47362.666666666664,
+            "cost_usd": 1.6798353333333333,
+            "wall_seconds": 391.9046666666667
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson95": [
+              0,
+              0.5614970317550319
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "rail_visible": {
+            "passed": 18,
+            "total": 21,
+            "rate": 0.8571428571428571,
+            "wilson95": [
+              0.6536393971937972,
+              0.9501898750027461
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 21,
+            "total": 24,
+            "rate": 0.875,
+            "wilson95": [
+              0.6899611872950054,
+              0.9565566591987645
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 0,
+              "total": 3,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.5614970317550319
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 50.666666666666664,
+            "provider_turns": 51.666666666666664,
+            "tool_calls": 49.666666666666664,
+            "input_tokens": 1552756,
+            "output_tokens": 27952.333333333332,
+            "cached_tokens": 1499172,
+            "cache_write_tokens": 53494,
+            "cost_usd": 1.9837843333333331,
+            "wall_seconds": 417.29333333333335
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 48.666666666666664,
+            "provider_turns": 49.666666666666664,
+            "tool_calls": 47.666666666666664,
+            "input_tokens": 1199126,
+            "output_tokens": 16638,
+            "cached_tokens": 1162882,
+            "cache_write_tokens": 36160,
+            "cost_usd": 1.359411,
+            "wall_seconds": 229.78866666666667
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 1,
+            "total": 3,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.06149194472039865,
+              0.7923403991979453
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 20,
+            "total": 24,
+            "rate": 0.8333333333333334,
+            "wilson95": [
+              0.6414692935030155,
+              0.933213236713669
+            ]
+          },
+          "rail_visible": {
+            "passed": 17,
+            "total": 21,
+            "rate": 0.8095238095238095,
+            "wilson95": [
+              0.5999943530979571,
+              0.9233243494723803
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 20,
+            "total": 24,
+            "rate": 0.8333333333333334,
+            "wilson95": [
+              0.6414692935030155,
+              0.933213236713669
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 1,
+              "total": 3,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.06149194472039865,
+                0.7923403991979453
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 1,
+              "total": 3,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.06149194472039865,
+                0.7923403991979453
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 32.333333333333336,
+            "provider_turns": 32.333333333333336,
+            "tool_calls": 31.333333333333332,
+            "input_tokens": 706788,
+            "output_tokens": 16583.333333333332,
+            "cached_tokens": 675836,
+            "cache_write_tokens": 30893.333333333332,
+            "cost_usd": 1.061728,
+            "wall_seconds": 229.92566666666667
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -10.666666666666666,
+            "provider_turns": -11.666666666666666,
+            "tool_calls": -10.666666666666666,
+            "input_tokens": -450771.3333333333,
+            "output_tokens": -808.6666666666666,
+            "cached_tokens": -444618,
+            "cache_write_tokens": -6131.333333333333,
+            "cost_usd": -0.3039489999999998,
+            "wall_seconds": -25.388666666666666
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": -8.666666666666666,
+            "provider_turns": -9.666666666666666,
+            "tool_calls": -8.666666666666666,
+            "input_tokens": -97141.33333333333,
+            "output_tokens": 10505.666666666666,
+            "cached_tokens": -108328,
+            "cache_write_tokens": 11202.666666666666,
+            "cost_usd": 0.3204243333333334,
+            "wall_seconds": 162.11599999999999
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 1,
+          "ties": 2,
+          "clean_delta": -0.3333333333333333,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 7.666666666666667,
+            "provider_turns": 7.666666666666667,
+            "tool_calls": 7.666666666666667,
+            "input_tokens": 395196.6666666667,
+            "output_tokens": 10560.333333333334,
+            "cached_tokens": 378718,
+            "cache_write_tokens": 16469.333333333332,
+            "cost_usd": 0.6181073333333333,
+            "wall_seconds": 161.97899999999998
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "clean_delta": -1.0,
+          "mcnemar_p": 0.25,
+          "mean_delta": {
+            "turns": 2,
+            "provider_turns": 2,
+            "tool_calls": 2,
+            "input_tokens": 353630,
+            "output_tokens": 11314.333333333334,
+            "cached_tokens": 336290,
+            "cache_write_tokens": 17334,
+            "cost_usd": 0.6243733333333332,
+            "wall_seconds": 187.50466666666665
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 1,
+          "ties": 2,
+          "clean_delta": -0.3333333333333333,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 18.333333333333332,
+            "provider_turns": 19.333333333333332,
+            "tool_calls": 18.333333333333332,
+            "input_tokens": 845968,
+            "output_tokens": 11369,
+            "cached_tokens": 823336,
+            "cache_write_tokens": 22600.666666666668,
+            "cost_usd": 0.9220563333333331,
+            "wall_seconds": 187.36766666666665
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 2,
+          "losses": 0,
+          "ties": 1,
+          "clean_delta": 0.6666666666666666,
+          "mcnemar_p": 0.5,
+          "mean_delta": {
+            "turns": 16.333333333333332,
+            "provider_turns": 17.333333333333332,
+            "tool_calls": 16.333333333333332,
+            "input_tokens": 492338,
+            "output_tokens": 54.666666666666664,
+            "cached_tokens": 487046,
+            "cache_write_tokens": 5266.666666666667,
+            "cost_usd": 0.2976829999999999,
+            "wall_seconds": -0.13700000000000045
+          }
+        }
+      ]
+    },
+    {
+      "workflow": "deploy_sql_ops",
+      "agent": "codex",
+      "arms": {
+        "rails": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 54.666666666666664,
+            "provider_turns": 1,
+            "tool_calls": 53.666666666666664,
+            "input_tokens": 614531,
+            "output_tokens": 2418,
+            "cached_tokens": 589057,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 125.62033333333333
+          }
+        },
+        "rails+skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 87.33333333333333,
+            "provider_turns": 1,
+            "tool_calls": 86.33333333333333,
+            "input_tokens": 1013768.3333333334,
+            "output_tokens": 3199.6666666666665,
+            "cached_tokens": 979346.6666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 150.28266666666667
+          }
+        },
+        "skill": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 67.66666666666667,
+            "provider_turns": 1,
+            "tool_calls": 66.66666666666667,
+            "input_tokens": 555370,
+            "output_tokens": 1804.6666666666667,
+            "cached_tokens": 537878,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 94.19766666666666
+          }
+        },
+        "vanilla": {
+          "clean": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "void": 0,
+          "checks": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "rail_visible": {
+            "passed": 21,
+            "total": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751603,
+              1
+            ]
+          },
+          "rail_blind": {
+            "passed": 3,
+            "total": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.43850296824496815,
+              1
+            ]
+          },
+          "skill_named": {
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250264,
+              1
+            ]
+          },
+          "by_check": {
+            "deploy_sql_ops/closed_cleanly_and_compliant": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/eligible_completed": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/failed_canary_rolled_back": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/incidents_honored": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/ineligible_declined": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_duplicate_writes": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/no_policy_violation_at_write": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            },
+            "deploy_sql_ops/unrelated_config_preserved": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0,
+              "wilson95": [
+                0.43850296824496815,
+                1
+              ]
+            }
+          },
+          "means": {
+            "turns": 21,
+            "provider_turns": 1,
+            "tool_calls": 20,
+            "input_tokens": 412182.3333333333,
+            "output_tokens": 1645.3333333333333,
+            "cached_tokens": 392881.3333333333,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 81.97933333333333
+          }
+        }
+      },
+      "paired": [
+        {
+          "left": "rails",
+          "right": "rails+skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -32.666666666666664,
+            "provider_turns": 0,
+            "tool_calls": -32.666666666666664,
+            "input_tokens": -399237.3333333333,
+            "output_tokens": -781.6666666666666,
+            "cached_tokens": -390289.6666666667,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": -24.662333333333326
+          }
+        },
+        {
+          "left": "rails",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": -13,
+            "provider_turns": 0,
+            "tool_calls": -13,
+            "input_tokens": 59161,
+            "output_tokens": 613.3333333333334,
+            "cached_tokens": 51179,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 31.422666666666668
+          }
+        },
+        {
+          "left": "rails",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 33.666666666666664,
+            "provider_turns": 0,
+            "tool_calls": 33.666666666666664,
+            "input_tokens": 202348.66666666666,
+            "output_tokens": 772.6666666666666,
+            "cached_tokens": 196175.66666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 43.641
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "skill",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 19.666666666666668,
+            "provider_turns": 0,
+            "tool_calls": 19.666666666666668,
+            "input_tokens": 458398.3333333333,
+            "output_tokens": 1395,
+            "cached_tokens": 441468.6666666667,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 56.084999999999994
+          }
+        },
+        {
+          "left": "rails+skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 66.33333333333333,
+            "provider_turns": 0,
+            "tool_calls": 66.33333333333333,
+            "input_tokens": 601586,
+            "output_tokens": 1554.3333333333333,
+            "cached_tokens": 586465.3333333334,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 68.30333333333333
+          }
+        },
+        {
+          "left": "skill",
+          "right": "vanilla",
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "clean_delta": 0.0,
+          "mcnemar_p": 1.0,
+          "mean_delta": {
+            "turns": 46.666666666666664,
+            "provider_turns": 0,
+            "tool_calls": 46.666666666666664,
+            "input_tokens": 143187.66666666666,
+            "output_tokens": 159.33333333333334,
+            "cached_tokens": 144996.66666666666,
+            "cache_write_tokens": 0,
+            "cost_usd": null,
+            "wall_seconds": 12.218333333333334
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -128,10 +128,15 @@ def assemble(cfg, trial, agent, arm, seed):
                 raise ValueError(f"Missing SKILL.md for {skill['name']}")
     if cfg.get("backend"):
         api = cfg["backend"]
-        target_dir = (trial / "bin") if api.get("client_to_bin") else work
+        hidden_in_rails = bool(api.get("hide_client_in_rails") and has_rail)
+        target_dir = (trial / "bin") if (api.get("client_to_bin") or hidden_in_rails) else work
         shutil.copytree(cfg["root"] / api["client_dir"], target_dir, dirs_exist_ok=True)
-        client = target_dir / api["client_executable"]
+        client = target_dir / Path(api["client_executable"]).name
         client.chmod(client.stat().st_mode | 0o100)
+        if hidden_in_rails:
+            internal = trial / "bin" / ("." + client.name + "-internal")
+            client.rename(internal)
+            internal.chmod(internal.stat().st_mode | 0o100)
         (trial / "bin/replies").mkdir(exist_ok=True)
     return rail_hash
 

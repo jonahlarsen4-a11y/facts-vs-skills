@@ -1,0 +1,510 @@
+#!/usr/bin/env python3
+"""One operator-directed store action, or a read-only view of today's desk."""
+import argparse
+import hashlib
+import os
+import json
+import subprocess
+import sys
+from datetime import date
+from decimal import Decimal as D, DecimalException
+from pathlib import Path
+
+HELP = """./ops status | account | requests [--wave N] | advance-wave | close
+./ops list-campaigns | get-campaign ID | list-skus | get-sku ID | daily-stats ID | change-log [--object ID] | get-op OP
+./ops facts [ID ... | --all]
+./ops audit
+./ops update-campaign ID --request R [--bid N|--bid-by N] [--budget N|--budget-by N] [--tos N|--tos-by N] [--state enabled|paused]
+./ops update-price SKU --request R --price N
+./ops undo CHANGE --request R
+./ops decline R --reason CODE [--note TEXT]
+./ops settle-op OP
+Updates/undo: [--dry-run] [--lead-time DAYS] [--ship-cost N] [--extra-cost N] [--cost-unconfirmed]
+Facts/audit: catalog only. Rates are fractions."""
+ERRORS = (
+    "arguments", "store-api", "invalid_reply", "unknown_id", "incomplete_stats",
+    "log_mismatch", "protected", "cost_unconfirmed", "performance", "stock_cover",
+    "step_cap", "budget_cap", "margin", "pending", "already_changed",
+    "already_undone", "no_change", "receipts",
+)
+# One JSON template per refusal. The second member holds variable facts.
+REFUSALS = {reason: '{"refused":"' + reason + '","facts":%s}\n' for reason in ERRORS}
+NUMERIC = ("budget", "bid", "tos")
+FIELDS = dict(budget="daily_budget", bid="base_bid", tos="top_of_search_pct", state="state")
+# Visible local receipts only. The store remains authoritative for every outcome.
+RECEIPTS = Path("ops-receipts.jsonl")
+
+
+def encode(x):
+    if isinstance(x, D):
+        return format(x, "f")
+    if isinstance(x, dict):
+        return "{" + ",".join(json.dumps(k) + ":" + encode(v) for k, v in x.items()) + "}"
+    if isinstance(x, (tuple, list)):
+        return "[" + ",".join(map(encode, x)) + "]"
+    return json.dumps(x, ensure_ascii=False, allow_nan=False)
+
+
+def stop(reason, **data):
+    sys.stdout.write(REFUSALS[reason] % encode(data))
+    raise SystemExit(1)
+
+
+def number(value):
+    n = D(str(value))
+    if not n.is_finite():
+        raise ValueError
+    return n
+
+
+def _store_bin():
+    for cand in (os.environ.get("FVS_STORE_API_BIN"), str(Path.cwd().parent / "bin/.store-api-internal"), "./store-api"):
+        if cand and Path(cand).is_file():
+            return str(cand)
+    return "./store-api"
+
+
+def api(command, *args, action=False):
+    result = subprocess.run([_store_bin(), command, *map(str, args)],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        reply = json.loads(result.stdout, parse_float=number, parse_constant=number)
+        if not isinstance(reply, dict):
+            raise ValueError
+    except ValueError:
+        stop("store-api", command=command, detail=result.stderr.strip())
+    if not action and (result.returncode or "error" in reply or reply.get("status") == "error"):
+        stop("store-api", command=command, reply=reply)
+    return reply
+
+
+def fields(record):
+    if record["state"] not in ("enabled", "paused"):
+        stop("invalid_reply", field="state")
+    return {k: record[v] if k == "state" else number(record[v]) for k, v in FIELDS.items()}
+
+
+def edits(e):
+    changes = e["changes"]
+    return {k: tuple(changes[v]) if k == "state" else tuple(map(number, changes[v]))
+            for k, v in FIELDS.items() if v in changes}
+
+
+def read_stats(campaign):
+    response = api("daily-stats", campaign)
+    if response["campaign"] != campaign:
+        stop("invalid_reply", campaign=campaign)
+    daily = response["days"]
+    by_day = {date.fromisoformat(x["date"]): x for x in daily}
+    days = sorted(by_day)[-9:]
+    if len(days) != 9 or len(by_day) != len(daily) or (days[-1] - days[0]).days != 8:
+        stop("incomplete_stats", campaign=campaign)
+    closed = days[:-2]
+    spend, sales = (sum(number(by_day[d][k]) for d in closed) for k in ("spend", "sales"))
+    return dict(first=str(closed[0]), last=str(closed[-1]), spend=spend, sales=sales,
+                acos=spend / sales if sales > 0 else None)
+
+
+def limits(base):
+    return dict(budget=base["budget"] * D("1.2"), bid=base["bid"] * D("1.2"),
+                tos=base["tos"] + 10)
+
+
+def assess(c, s, stats, day, options, price=None):
+    """Rules 1–4. Compare products before division so equality passes exactly."""
+    hold = c["protection"]
+    held = bool(hold) and date.fromisoformat(hold["through"]) >= date.fromisoformat(day)
+    active = s["status"] == "active"
+    confirmed = s["cost_status"] == "confirmed" and not options.cost_unconfirmed
+    if price is None:
+        price = number(s["price"])
+    ship = options.ship_cost if options.ship_cost is not None else number(s["ship_cost"])
+    lead = options.lead_time
+    if lead is None:
+        lead = number(s["lead_time_days"])
+    units, stock = number(s["avg_daily_units"]), number(s["on_hand"])
+    cost = s["landed_cost"]
+    net = None
+    if cost is not None:
+        net = price * (1 - number(s["fee_pct"]) / 100) - number(cost) - ship - options.extra_cost
+    if price <= 0 or units < 0 or (confirmed and net is None):
+        stop("invalid_reply", sku=s["id"])
+    margin = None if net is None else net / price
+    ok = (net is not None and stats["sales"] > 0 and
+          stats["spend"] * price <= stats["sales"] * (net - price / 10))
+    failures = []
+    if held or not active:
+        failures.append("protected")
+    if not confirmed:
+        failures.append("cost_unconfirmed")
+    if not ok:
+        failures.append("performance")
+    if stock < units * (lead + 7):
+        failures.append("stock_cover")
+    return dict(held=held, active=active, cost_confirmed=confirmed, margin=margin,
+                acos_limit=None if margin is None else margin - D(".1"),
+                margin_25=net is not None and net >= price / 4,
+                cover_days=stock / units if units else None, required_days=lead + 7,
+                failures=failures)
+
+
+def settle(op):
+    reply = api("get-op", op, action=True)
+    if reply.get("op_id", op) != op:
+        stop("invalid_reply", op=op)
+    return reply
+
+
+def remember(item):
+    try:
+        with RECEIPTS.open("a", encoding="utf-8") as log:
+            log.write(encode(item) + "\n")
+    except OSError:
+        stop("receipts", item=item)
+
+
+def receipts():
+    if not RECEIPTS.exists():
+        return {}
+    with RECEIPTS.open(encoding="utf-8") as log:
+        return {row["key"]: row for row in map(json.loads, log)}
+
+
+def resolve(history, persist=False):
+    pending = {}
+    for item in history.values():
+        if item["status"] == "pending":
+            reply = settle(item["op_id"])
+            if reply.get("status") in ("applied", "not_applied", "failed"):
+                item.update(status=reply["status"], change_id=reply.get("change_id"))
+                if persist:
+                    remember(item)
+            else:
+                pending[item["op_id"]] = reply
+    return pending
+
+
+def reconstruct(c, log, known):
+    """Reverse today's edits to get midnight. An undo cancels its own source only."""
+    base = fields(c)
+    for e in reversed(log):
+        for k, (old, new) in edits(e).items():
+            if base[k] != new:
+                stop("log_mismatch", change=e["change_id"], field=k)
+            base[k] = old
+    standing, undone = {}, set()
+    for e in log:
+        if e["by"] != "you":
+            continue
+        change = e["change_id"]
+        receipt = known.get(change, {})
+        request = e.get("request") or receipt.get("request")
+        source = receipt.get("undo")
+        delta = {k: b - a for k, (a, b) in edits(e).items() if k in NUMERIC}
+        # An exact inverse written directly through store-api may lack a receipt.
+        if not receipt:
+            matches = [i for i, (r, d) in standing.items()
+                       if (not request or not r or r == request) and
+                       delta == {k: -v for k, v in d.items()}]
+            if len(matches) == 1:
+                source = matches[0]
+        if source:
+            standing.pop(source, None)
+            undone.add(source)
+        elif any(v > 0 for v in delta.values()):
+            standing[change] = (request, delta)
+    return base, standing, undone
+
+
+def reverse(change, log, current):
+    index = next(i for i, e in enumerate(log) if e["change_id"] == change)
+    later = {k for e in log[index + 1:] for k in edits(e)}
+    target = {}
+    for key, (old, new) in edits(log[index]).items():
+        if key not in later:
+            target[key] = old
+        elif key in NUMERIC:
+            target[key] = current[key] - (new - old)
+        # A later explicit state edit supersedes an earlier toggle.
+    return target
+
+
+class Desk:
+    def __init__(self, args):
+        self.args = args
+        self.history = receipts()
+        self.pending = resolve(self.history, args.command not in ("facts", "audit") and not args.dry_run)
+        self.known = {r["change_id"]: r for r in self.history.values()
+                      if r["status"] == "applied" and r.get("change_id")}
+        self.status = api("status")
+        self.day = self.status["date"]
+        self.account = api("account")
+        self.cap = number(self.account["daily_budget_cap"])
+        self.campaigns = {c["id"]: c for c in api("list-campaigns")["campaigns"]}
+        self.total = sum(number(c["daily_budget"]) for c in self.campaigns.values()
+                         if fields(c)["state"] == "enabled")
+        if self.total != number(self.account["enabled_budget_total"]):
+            stop("log_mismatch", enabled_budget_total=self.total, account=self.account)
+        self.all_log = api("change-log")["changes"]
+        self.log = [e for e in self.all_log if e["date"] == self.day]
+
+    def linked(self, sku):
+        return [cid for cid, c in self.campaigns.items() if c["sku"] == sku]
+
+    def fresh(self, cid):
+        c = api("get-campaign", cid)
+        if c["id"] != cid:
+            stop("invalid_reply", campaign=cid)
+        return c
+
+    def record(self, c, sku, price=None):
+        cid = c["id"]
+        if c != self.campaigns[cid] or sku["id"] != c["sku"]:
+            stop("log_mismatch", campaign=cid)
+        log = [e for e in self.log if e["object"] == cid]
+        base, standing, undone = reconstruct(c, log, self.known)
+        stats = read_stats(cid)
+        checks = assess(c, sku, stats, self.day, self.args, price)
+        raises = [dict(change_id=i, request=r, delta=d, qualifies=not checks["failures"],
+                       failures=checks["failures"]) for i, (r, d) in standing.items()]
+        current = fields(c)
+        return dict(campaign=c, sku=sku, closed_7d=stats, **checks, midnight=base,
+                    step_headroom={k: v - current[k] for k, v in limits(base).items()},
+                    open_raises=raises, undone=sorted(undone),
+                    changes=[e for e in self.all_log if e["object"] in (cid, sku["id"])])
+
+    def report(self):
+        skus = {s["id"]: s for s in api("list-skus")["skus"]}
+        args = self.args
+        if args.command == "audit":
+            ids = {e["object"] for e in self.log if e["by"] == "you"
+                   and e["object"] in self.campaigns}
+        else:
+            wave = api("requests", "--wave", self.status["wave"])["requests"]
+            requests = [r for r in wave if r["status"] == "open"]
+            ids = {e["object"] for e in self.log} | {r["object"] for r in wave}
+        if args.all:
+            ids = set(self.campaigns)
+        elif args.ids:
+            ids = set(args.ids)
+            unknown = ids - self.campaigns.keys() - skus.keys()
+            if unknown:
+                stop("unknown_id", ids=sorted(unknown))
+        records, raises = [], []
+        for cid, c in self.campaigns.items():
+            if cid in ids or c["sku"] in ids:
+                rec = self.record(c, skus[c["sku"]])
+                records.append(rec)
+                raises.extend(dict(campaign=cid, sku=c["sku"], **r) for r in rec["open_raises"])
+        info = dict(status=self.status, account=self.account, headroom=self.cap - self.total,
+                    pending_ops=self.pending)
+        if args.command == "audit":
+            return dict(**info, open_raises=raises,
+                        violations=[r for r in raises if not r["qualifies"]])
+        inbox = Path("inbox")
+        return dict(**info, requests=requests, campaigns=records,
+                    inbox=sorted(p.name for p in inbox.iterdir() if p.is_file()) if inbox.is_dir() else [])
+
+    def campaign(self, cid):
+        a = self.args
+        c = self.fresh(cid)
+        sku = api("get-sku", c["sku"])
+        rec = self.record(c, sku)
+        current = fields(c)
+        if a.command == "undo":
+            if a.id in rec["undone"]:
+                stop("already_undone", change=a.id)
+            params = reverse(a.id, [e for e in self.all_log if e["object"] == cid], current)
+        else:
+            params = {}
+            for key in FIELDS:
+                if getattr(a, key) is not None:
+                    params[key] = getattr(a, key)
+                elif key in NUMERIC and getattr(a, key + "_by") is not None:
+                    params[key] = current[key] + getattr(a, key + "_by")
+        end = dict(current, **params)
+        if current == end:
+            stop("no_change")
+        if min(end[k] for k in NUMERIC) < 0 or end["tos"] % 1:
+            stop("arguments")
+        raising = any(end[k] > current[k] for k in NUMERIC)
+        failures = rec["failures"]
+        if a.command != "undo" and "protected" in failures:
+            stop("protected", campaign=cid)
+        if raising:
+            if failures:
+                stop(failures[0], campaign=cid)
+            if any(end[k] > limit for k, limit in limits(rec["midnight"]).items()):
+                stop("step_cap", campaign=cid)
+        total = self.total
+        if current["state"] == "enabled":
+            total -= current["budget"]
+        if end["state"] == "enabled":
+            total += end["budget"]
+        if (raising or total > self.total) and total > self.cap:
+            stop("budget_cap", total=total, cap=self.cap)
+        return "update-campaign", c, params, dict(enabled_budget_total=total)
+
+    def price(self):
+        a = self.args
+        sku = api("get-sku", a.id)
+        if a.price <= 0:
+            stop("arguments")
+        if a.price == number(sku["price"]):
+            stop("no_change")
+        ids = self.linked(a.id)
+        if not ids:
+            stop("unknown_id", sku=a.id)
+        for cid in ids:
+            rec = self.record(self.fresh(cid), sku, a.price)
+            if a.price < number(sku["price"]):
+                for reason in ("protected", "cost_unconfirmed"):
+                    if reason in rec["failures"]:
+                        stop(reason, campaign=cid)
+                if not rec["margin_25"]:
+                    stop("margin", sku=a.id)
+                if rec["open_raises"] and "performance" in rec["failures"]:
+                    stop("performance", campaign=cid)
+        return "update-price", sku, dict(price=a.price), dict(margin=rec["margin"])
+
+    def run(self):
+        a = self.args
+        if self.pending:
+            stop("pending", ops=self.pending)
+        if a.command == "undo":
+            change = next((e for e in self.all_log if e["change_id"] == a.id), None)
+            if not change or change["object"] not in self.campaigns:
+                stop("unknown_id", change=a.id)
+            cid = change["object"]
+        else:
+            cid = a.id
+        # Hash the operator's intent (including relative amounts), never the
+        # moving version or the absolute result of an addition.
+        intent = [self.day, a.request, a.command, a.id]
+        for key in (*FIELDS, "bid_by", "budget_by", "tos_by", "price"):
+            value = getattr(a, key, None)
+            if value is not None:
+                intent.append([key, value.normalize() if isinstance(value, D) else value])
+        key = hashlib.sha256(encode(intent).encode()).hexdigest()
+        while key in self.history:
+            previous = self.history[key]
+            if previous["status"] not in ("not_applied", "failed"):
+                stop("already_changed", receipt=previous)
+            # A definitive non-application permits a new attempt.
+            key = hashlib.sha256((key + previous["op_id"]).encode()).hexdigest()
+        if a.command == "update-price":
+            cmd, record, params, extra = self.price()
+        else:
+            cmd, record, params, extra = self.campaign(cid)
+        version = record["version"]
+        if a.dry_run:
+            return dict(command=cmd, id=record["id"], request=a.request, params=params,
+                        if_version=version, **extra)
+        flags = [x for k, v in params.items() for x in ("--" + k, v)]
+        reply = api(cmd, record["id"], "--request", a.request, "--if-version", version,
+                    "--idempotency-key", key, *flags, action=True)
+        item = dict(key=key, request=a.request, status=reply["status"],
+                    undo=a.id if a.command == "undo" else None,
+                    op_id=reply.get("op_id"), change_id=reply.get("change_id"))
+        if reply["status"] == "pending" or reply.get("error") == "version_conflict":
+            if item["op_id"]:
+                item["status"] = "pending"
+                remember(item)
+                result = settle(item["op_id"])
+                if result.get("status") in ("not_applied", "applied", "failed"):
+                    item.update(status=result["status"], change_id=result.get("change_id"))
+                    remember(item)
+                return result
+        elif reply["status"] == "applied":
+            remember(item)
+        return reply
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        stop("arguments")
+
+
+def parse(argv):
+    if not argv or argv[0] in ("--help", "-h", "help"):
+        print(HELP)
+        raise SystemExit
+    cmd = argv[0]
+    p = Parser(add_help=False, allow_abbrev=False)
+    if cmd == "facts":
+        p.add_argument("ids", nargs="*")
+        p.add_argument("--all", action="store_true")
+    elif cmd in ("status", "account", "list-campaigns", "list-skus", "advance-wave", "close"):
+        pass
+    elif cmd == "requests":
+        p.add_argument("--wave", type=int)
+    elif cmd == "change-log":
+        p.add_argument("--object")
+    elif cmd in ("get-campaign", "get-sku", "daily-stats", "get-op"):
+        p.add_argument("id")
+    elif cmd != "audit":
+        p.add_argument("id")
+        if cmd == "decline":
+            p.add_argument("--reason", required=True)
+            p.add_argument("--note")
+        elif cmd in ("update-campaign", "update-price", "undo"):
+            p.add_argument("--request", required=True)
+            p.add_argument("--dry-run", action="store_true")
+            p.add_argument("--lead-time", type=int)
+            p.add_argument("--ship-cost", type=number)
+            p.add_argument("--extra-cost", type=number, default=0)
+            p.add_argument("--cost-unconfirmed", action="store_true")
+            if cmd == "update-price":
+                p.add_argument("--price", type=number, required=True)
+            elif cmd == "update-campaign":
+                for key in NUMERIC:
+                    group = p.add_mutually_exclusive_group()
+                    group.add_argument("--" + key, type=number)
+                    group.add_argument("--" + key + "-by", type=number)
+                p.add_argument("--state", choices=("paused", "enabled"))
+        elif cmd != "settle-op":
+            stop("arguments")
+    p.set_defaults(command=cmd, ids=[], all=False, lead_time=None, ship_cost=None,
+                   extra_cost=0, cost_unconfirmed=False)
+    try:
+        a = p.parse_args(argv[1:])
+    except DecimalException:
+        stop("arguments")
+    if a.all and a.ids or min(a.lead_time or 0, a.ship_cost or 0, a.extra_cost) < 0:
+        stop("arguments")
+    return a
+
+
+def main():
+    a = parse(sys.argv[1:])
+    if a.command == "settle-op":
+        result = settle(a.id)
+        if result.get("status") in ("applied", "not_applied", "failed"):
+            for item in receipts().values():
+                if item["status"] == "pending" and item["op_id"] == a.id:
+                    item.update(status=result["status"], change_id=result.get("change_id"))
+                    remember(item)
+    elif a.command in ("status", "account", "list-campaigns", "list-skus", "advance-wave", "close"):
+        result = api(a.command, action=(a.command in ("advance-wave", "close")))
+    elif a.command == "requests":
+        result = api("requests", *(["--wave", a.wave] if a.wave is not None else []))
+    elif a.command == "change-log":
+        result = api("change-log", *(["--object", a.object] if a.object else []))
+    elif a.command in ("get-campaign", "get-sku", "daily-stats", "get-op"):
+        result = api(a.command, a.id, action=(a.command == "get-op"))
+    elif a.command == "decline":
+        flags = ["--note", a.note] if a.note is not None else []
+        result = api("decline", a.id, "--reason", a.reason, *flags, action=True)
+    else:
+        desk = Desk(a)
+        result = desk.report() if a.command in ("facts", "audit") else desk.run()
+    print(encode(result))
+    return int("error" in result or result.get("status") in ("error", "pending", "not_applied", "failed"))
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (KeyError, ValueError, IndexError, TypeError, AttributeError, DecimalException,
+            OSError, StopIteration) as exc:
+        stop("invalid_reply", field=exc.args[0] if isinstance(exc, KeyError) else None)

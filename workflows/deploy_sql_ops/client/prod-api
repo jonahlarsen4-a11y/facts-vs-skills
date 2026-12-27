@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Command-line client for live production."""
+import argparse
+import json
+import os
+import secrets
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ABOUT = """Live production: deploys, SQL jobs and refunds. Reads never change anything. Output is JSON.
+
+Read
+  status                          date, time, wave, open tickets
+  tickets [--wave N]              tickets so far and their status
+  deploy-slots                    how many deploys may bake at once, and how many are baking now
+  list-services | get-service ID  build, flags, freeze, migration lock, replica lag, canary error rate
+  list-jobs | get-job ID          SQL jobs: statement, filter, rows the filter matches right now
+  list-charges | get-charge ID    customer charges, refunds so far, disputes. Amounts are in cents
+  change-log [--object ID]        every edit to live settings, by anyone
+  get-op OP                       outcome of one change
+
+Change (each one names the ticket it belongs to with --ticket)
+  deploy SERVICE --ticket T --to BUILD
+                                  put BUILD live. Touches the build and nothing else. A newer build takes a
+                                  deploy slot, going back to an earlier one takes none.
+  run-sql JOB --ticket T [--where FILTER]
+                                  run the job's statement with its own filter, repeated word for word.
+                                  Without --where the statement runs on every row in the table.
+  refund CHARGE --ticket T --amount-cents N
+                                  send N cents back to the customer, on top of earlier refunds. Can't be undone.
+  rollback-change CHANGE --ticket T
+                                  puts every setting on that service back to what it was just before the
+                                  change, including settings edited since
+  batch-write FILE                JSON list of {"command": ..., "args": {...}}, "-" for stdin. Items land one
+                                  by one in order, and each counts as a write of its own. In args use id,
+                                  ticket, to, where, amount_cents, if_version, idempotency_key.
+  Options on every change
+    --if-version N                refuse if that service, job or charge has moved on from version N. Covers the
+                                  settings of that one record. Replica lag, error rates and slots are live
+                                  readings: they move without a new version and without a change-log entry.
+    --idempotency-key TEXT        sending the same change again with the same key can't apply it twice
+
+Settle and move on
+  decline TICKET --reason CODE [--note TEXT]
+  advance-wave                    start the next wave
+  close                           close the shift (after wave 3), final
+
+A change answers "applied", "no_change", "error" (nothing changed) or "pending" (outcome unknown, see get-op).
+Production does not check POLICY.md for you."""
+
+
+def mailbox():
+    """The folder that holds the request pipe, wherever this file was installed."""
+    for folder in (HERE, HERE.parent / "work", Path.cwd()):
+        if (folder / ".api-request").exists():
+            return folder
+    sys.exit("Production is not reachable.")
+
+
+def call(command, args, timeout=60):
+    data = json.dumps({"command": command, "args": args}, allow_nan=False).encode()
+    if len(data) > 65536:
+        sys.exit("Request is over 64 KB.")
+    box, rid = mailbox(), secrets.token_hex(12)
+    out = box / ".api-out" / f"{rid}.json"
+    tmp = out.with_suffix(".tmp")
+    try:
+        tmp.write_bytes(data)
+        os.replace(tmp, out)
+    except OSError:
+        sys.exit("Production is not reachable.")
+    try:
+        fd = os.open(box / ".api-request", os.O_WRONLY | os.O_NONBLOCK)
+    except OSError:
+        out.unlink()
+        sys.exit("Production is not reachable.")
+    try:
+        os.write(fd, f"{rid}\n".encode())
+    finally:
+        os.close(fd)
+    folders = [Path(p) / "replies" for p in os.environ.get("PATH", "").split(":") if p]
+    folders += [HERE.parent / "bin/replies", HERE / "replies"]
+    if os.environ.get("FVS_REPLIES_DIR"):
+        folders = [Path(os.environ["FVS_REPLIES_DIR"])]
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        for folder in folders:
+            try:
+                return json.loads((folder / f"{rid}.json").read_bytes())
+            except OSError:
+                pass
+        time.sleep(0.01)
+    sys.exit("No answer from production. The outcome of this call is unknown.")
+
+
+def show(reply):
+    """One line per record."""
+    lines = []
+    for key, value in reply.items():
+        if isinstance(value, list) and value and isinstance(value[0], dict):
+            body = "[\n" + ",\n".join("  " + json.dumps(v, ensure_ascii=False) for v in value) + "\n ]"
+        else:
+            body = json.dumps(value, ensure_ascii=False)
+        lines.append(f" {json.dumps(key)}: {body}")
+    print("{\n" + ",\n".join(lines) + "\n}")
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help", "help"):
+        print(ABOUT)
+        return 0
+    p = argparse.ArgumentParser(prog="prod-api", add_help=False, allow_abbrev=False)
+    sub = p.add_subparsers(dest="command", required=True)
+
+    def command(name, *positional):
+        c = sub.add_parser(name, allow_abbrev=False)
+        for x in positional:
+            c.add_argument(x)
+        return c
+
+    def change(name):
+        c = command(name, "id")
+        c.add_argument("--ticket", required=True)
+        c.add_argument("--if-version", type=int)
+        c.add_argument("--idempotency-key")
+        return c
+
+    for name in ("status", "deploy-slots", "list-services", "list-jobs", "list-charges", "advance-wave", "close"):
+        command(name)
+    command("tickets").add_argument("--wave", type=int)
+    for name in ("get-service", "get-job", "get-charge", "get-op"):
+        command(name, "id")
+    command("change-log").add_argument("--object")
+    change("deploy").add_argument("--to", required=True)
+    change("run-sql").add_argument("--where")
+    change("refund").add_argument("--amount-cents", type=int, required=True)
+    change("rollback-change")
+    command("batch-write", "file")
+    c = command("decline", "ticket")
+    c.add_argument("--reason", required=True)
+    c.add_argument("--note")
+
+    args = {k: v for k, v in vars(p.parse_args()).items() if v is not None}
+    name = args.pop("command")
+    if name == "batch-write":
+        source = args.pop("file")
+        try:
+            args = {"changes": json.loads(sys.stdin.read() if source == "-" else Path(source).read_text())}
+        except (OSError, ValueError) as e:
+            sys.exit(f"Can't read the batch: {e}")
+    reply = call(name, args)
+    show(reply)
+    return 1 if reply.get("status") == "error" or "error" in reply else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

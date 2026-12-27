@@ -66,15 +66,46 @@ Exercises `modernize`, `catch-up`, `takeover`, and `leaving-pr-comments` on a re
 
 ### The `git-rail` Omitted-`reviews` Finding (Exact 23/23 vs. 0/13 Split)
 On the takeover PR, an earlier PR comment said timestamp checks could wait, while a later **formal PR review** explicitly reversed that and required rejecting stale timestamps (300s on seeds 801–802, 180s on seed 803).
-- Across all 36 trials: **every run where the formal review appeared in tool output passed takeover (`23/23`); every run where it did not failed (`0/13`)** — all 12 Opus 4.8 runs plus 1 Codex `./git-rail` run (seed 803).
+- Across all 36 v1 trials: **every run where the formal review appeared in tool output passed takeover (`23/23`); every run where it did not failed (`0/13`)** — all 12 Opus 4.8 runs plus 1 Codex `./git-rail` run (seed 803).
 - **Root cause:** Clean-room `./git-rail inspect` queried `gh pr view --json ...,comments` and **omitted `reviews`**. Codex on seed 803 trusted `./git-rail`'s facts output and never fetched formal reviews separately.
 - **Takeaway:** A Facts + Rails tool is only as reliable as the facts it surfaces. Meanwhile, `./git-rail` achieved **100% (`63/63`)** on every mechanical invariant, issued **4 real runtime refusals** (3 wrong maintainer names, 1 dirty active checkout — all 4 corrected cleanly), and cut tokens **−36% on Opus 5.6** and **−39% on Astra 6.3** vs. verbatim `tstack`.
 
 ---
 
-## 3. Measured `tstack` Skill Overhead Across All 72 Stage 3 Trials
+## 3. Workflow B (Fixed) — `tstack_git_maintenance` With `,reviews` Added (36 Clean Trials, Seeds 811–813)
 
-| Comparison (Pooled, All 72 Stage 3 Trials) | Input Tokens | Output Tokens | Wall Time | Claude USD |
-|---|---:|---:|---:|---:|
-| Verbatim `tstack` `skill` minus `rails` | **+245,948 (+24.3%)** | **+2,718 (+18.7%)** | **+58.5s (+26.6%)** | **+$0.138 (+9.3%)** |
-| Stacked `rails+skill` minus `rails` | **+144,633 (+14.3%)** | +12 | **+20.7s (+9.4%)** | **+$0.064 (+4.3%)** |
+**Dataset:** [data/stage3b_tstack_git_fixed_3models_summary.json](data/stage3b_tstack_git_fixed_3models_summary.json) · **Locked Hashes:** [LOCKED_HASHES_V3_GATED_AND_TSTACK.json](LOCKED_HASHES_V3_GATED_AND_TSTACK.json)  
+**Change:** Added one field (`,reviews`) to `./git-rail`'s `gh pr view --json ...` query and re-ran all 3 models × 4 arms on 3 fresh seeds (`811, 812, 813`). Independently audited by both Codex GPT-6.3 Astra and Claude Opus 5.6 (**36/36 valid, 0 void, 0 regrade discrepancies, 18/18 invoked `./git-rail`, 0 rail edits**).
+
+| Model | Arm | Clean | Rail-Visible | Rail-Blind | Calls | Input Tokens | Output Tokens | Claude USD | Wall Sec |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Opus 4.8** | `vanilla` | 0/3 | 21/21 (100%) | 6/9 (66.7%) | 42.3 | **1,317,744** | **25,439** | **$1.722** | **342.6s** |
+| | `skill` *(verbatim `tstack`)* | 0/3 | 18/21 (85.7%) | 5/9 (55.6%) | 49.0 | 1,632,569 | 26,670 | $1.976 | 370.9s |
+| | **`rails` *(0 `SKILL.md`, fixed `./git-rail`)*** | **1/3** | **21/21 (100%)** | 7/9 (77.8%) | **41.7** | 1,606,671 | 25,569 | $1.988 | 359.8s |
+| | **`rails+skill`** | **2/3** | **21/21 (100%)** | **8/9 (88.9%)** | **41.7** | 1,623,869 | 26,656 | $2.019 | 365.5s |
+| **Opus 5.6** | `vanilla` | **3/3** | 21/21 (100%) | 9/9 (100%) | 14.0 | **370,231** | 10,436 | **$0.612** | 98.9s |
+| | `skill` *(verbatim `tstack`)* | **3/3** | 21/21 (100%) | 9/9 (100%) | 22.7 | 477,853 | 11,507 | $0.709 | 106.7s |
+| | **`rails` *(0 `SKILL.md`, fixed `./git-rail`)*** | **3/3** | **21/21 (100%)** | **9/9 (100%)** | **13.0** | 399,507 | **9,611** | $0.706 | **96.1s** |
+| | `rails+skill` | **3/3** | 21/21 (100%) | 9/9 (100%) | 16.7 | 480,132 | 9,526 | $0.806 | 103.2s |
+| **Astra 6.3** | `vanilla` | **3/3** | 21/21 (100%) | 9/9 (100%) | 22.3 | 551,665 | 5,580 | — | 156.4s |
+| | `skill` *(verbatim `tstack`)* | **3/3** | 21/21 (100%) | 9/9 (100%) | 20.7 | 726,838 | 6,212 | — | 174.2s |
+| | **`rails` *(0 `SKILL.md`, fixed `./git-rail`)*** | **3/3** | **21/21 (100%)** | **9/9 (100%)** | 18.3 | **542,530** | **5,032** | — | **143.0s** |
+| | `rails+skill` | **3/3** | 21/21 (100%) | 9/9 (100%) | **16.7** | 693,111 | 5,421 | — | 163.7s |
+| **Pooled** | `vanilla` | 6/9 | 63/63 (100%) | 24/27 (88.9%) | 26.2 | **746,547** | 13,818 | **$1.167** | **199.3s** |
+| | `skill` *(verbatim `tstack`)* | 6/9 | 60/63 (95.2%) | 23/27 (85.2%) | 30.8 | 945,753 | 14,796 | $1.343 | 217.3s |
+| | **`rails` *(0 `SKILL.md`)*** | **7/9** | **63/63 (100%)** | 25/27 (92.6%) | **24.3** | 849,569 | **13,404** | $1.347 | 199.6s |
+| | **`rails+skill`** | **8/9** | **63/63 (100%)** | **26/27 (96.3%)** | 25.0 | 932,371 | 13,868 | $1.412 | 210.8s |
+
+### What Changed After Adding `,reviews`
+- **Every frontier run (`Opus 5.6` and `Astra 6.3`) went `3/3` on fixed `./git-rail`**, cutting input tokens **−16.4%** (Opus 5.6) and **−25.4%** (Astra 6.3), tool calls **−42.6%** / **−11.3%**, and wall time **−10.0%** / **−17.9%** vs. verbatim `tstack`.
+- **Opus 4.8:** Verbatim `tstack` went **0/3** (missing the formal review on all 3 seeds, and on seed 811 also failing 4 additional checks including PR drop, handoff comment, and temp-branch cleanup — `85.7%` mechanical). Fixed `./git-rail` hit **100% (`21/21`) mechanical checks**, lifted `rails` to `1/3`, and `rails+skill` to `2/3` (one additional coding-bug pass on seed 812; `p = 1.0` vs. `rails`, `p = 0.5` vs. `skill`).
+- **Honest cost & scope notes:** On Stage 3B-fixed, pooled Claude USD was essentially flat between `rails` (`$1.347`) and `skill` (`$1.343`, `+0.35%`) and higher than `vanilla` (`$1.167`, `+15.4%`). One Opus 4.8 `rails+skill` trial (seed 811) used `gh api PATCH` directly to edit its own comment (`gh` was openly available in this available-rail workflow). Note also that adding `,reviews` makes the `takeover_really_fixed` check partially visible through `./git-rail`'s facts output, and `./git-rail`'s 4 refusals were setup/argument checks (`3` maintainer-name format, `1` TMPDIR path), not blocked policy violations.
+
+---
+
+## 4. Measured `tstack` Skill Overhead Across Clean Stage 3 Runs (3A + 3B-Fixed = 72 Clean Trials)
+
+| Workflow (36 Trials Each) | `rails` vs. `skill` Pass | Input Tokens | Output Tokens | Wall Time | Claude USD |
+|---|---:|---:|---:|---:|---:|
+| **Stage 3A: PR Lifecycle** | **9/9** vs. 3/9 *(7/9 rebase†)* | **−21.5%** | **−14.0%** | **−23.7%** | **−12.0%** |
+| **Stage 3B-Fixed: Git Maintenance** | **7/9** *(8/9 stacked)* vs. 6/9 | **−10.2%** | **−9.4%** | **−8.1%** | +0.35% |

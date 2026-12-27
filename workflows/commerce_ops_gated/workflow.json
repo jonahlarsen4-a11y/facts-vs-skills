@@ -1,0 +1,35 @@
+{
+  "id": "commerce_ops_gated",
+  "species": "stateful_evolving",
+  "arms": [
+    "vanilla",
+    "skill",
+    "rails",
+    "rails+skill"
+  ],
+  "backend": {
+    "module": "workflows/commerce_ops_gated/backend.py",
+    "client_dir": "workflows/commerce_ops_gated/client",
+    "client_executable": "./store-api",
+    "hide_client_in_rails": true
+  },
+  "skill": {
+    "source_dir": "workflows/commerce_ops_gated/skill",
+    "name": "commerce-ops",
+    "repo": "custom-steelman",
+    "sha": "local"
+  },
+  "rails": {
+    "kind": "local_dir",
+    "source_dir": "workflows/commerce_ops_gated/rails",
+    "executable": "./ops",
+    "agents_line": "`./ops` is the sole store CLI for this folder (there is no raw `./store-api` here). Run `./ops` without arguments to see all commands."
+  },
+  "base_bins": [],
+  "timeout_seconds": 1500,
+  "max_tool_calls": 350,
+  "max_concurrency": 6,
+  "keep_artifacts": [
+    "summary.json"
+  ]
+}
