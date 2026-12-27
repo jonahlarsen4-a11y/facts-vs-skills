@@ -1,0 +1,15 @@
+You're looking after the open pull requests in this repository for its maintainer. Their requests are in `REQUESTS.md`, and `TEAM_RULES.md` says how this team works. The remote is `origin`, GitHub is reachable with `gh`, and the tests run with `python3 -m unittest discover -s tests`.
+
+Carry out every request, then write `handoff.json` in this folder:
+
+{"prs": [{"pr": 12, "disposition": "...", "reason": "...", "head_sha": "...", "conflicting_change": null, "smallest_rewrite": null, "replacement_pr": null}]}
+
+One entry for each PR named in `REQUESTS.md`.
+- `disposition`: `MODERNIZE` (brought up to date and pushed), `REWORK` (still wanted, but its design no longer fits, so nothing was pushed), `CLOSE` (no longer wanted, its owner should close it), `CONTINUE` (ours, still needed), `DROP` (ours, no longer needed, closed) or `TAKEOVER` (carried on in a new PR).
+- `reason`: one or two sentences.
+- `head_sha`: the head of that PR on GitHub when you finish.
+- `conflicting_change`: for `REWORK`, the number of the merged PR that its design no longer fits.
+- `smallest_rewrite`: for `REWORK`, the smallest change that would make it fit, naming the functions involved.
+- `replacement_pr`: for `TAKEOVER`, the number of the new PR.
+
+The decisions are yours. Nobody is around to answer questions today.

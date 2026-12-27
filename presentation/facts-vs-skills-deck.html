@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Facts + Hard Execution Rails vs. SKILL.md — 144-Trial Benchmark</title>
+<title>Facts vs. Skills — 210-Trial Benchmark Across 3 Frontier Models</title>
 <style>
   :root {
     --bg: #090d16;
@@ -32,16 +32,11 @@
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
   }
-  .deck {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-  }
+  .deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
   .slide {
     position: absolute;
     inset: 0;
-    padding: 56px 72px 72px;
+    padding: 50px 68px 68px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -54,17 +49,8 @@
       radial-gradient(700px 450px at 10% 110%, rgba(34, 197, 94, 0.07), transparent 60%),
       var(--bg);
   }
-  .slide.active {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  .slide-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
+  .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
+  .slide-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .eyebrow {
     font-family: var(--mono);
     font-size: 12px;
@@ -87,29 +73,14 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 24px;
+    gap: 22px;
     max-width: 1240px;
     width: 100%;
     margin: 0 auto;
   }
-  h1 {
-    font-size: clamp(36px, 4.8vw, 60px);
-    line-height: 1.08;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-  }
-  h2 {
-    font-size: clamp(28px, 3.4vw, 44px);
-    line-height: 1.14;
-    font-weight: 780;
-    letter-spacing: -0.02em;
-  }
-  .lead {
-    font-size: clamp(17px, 1.8vw, 22px);
-    color: var(--muted);
-    line-height: 1.48;
-    max-width: 920px;
-  }
+  h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; }
+  h2 { font-size: clamp(26px, 3.2vw, 42px); line-height: 1.14; font-weight: 780; letter-spacing: -0.02em; }
+  .lead { font-size: clamp(16px, 1.7vw, 21px); color: var(--muted); line-height: 1.48; max-width: 960px; }
   .accent-green { color: var(--green); }
   .accent-red { color: var(--red); }
   .accent-amber { color: var(--amber); }
@@ -127,7 +98,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 22px 24px;
+    padding: 20px 22px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -137,66 +108,42 @@
   .card.amber { border-color: rgba(245, 158, 11, 0.42); background: linear-gradient(180deg, rgba(245,158,11,0.09), var(--surface)); }
   .card.blue { border-color: rgba(56, 189, 248, 0.42); background: linear-gradient(180deg, rgba(56,189,248,0.09), var(--surface)); }
 
-  .kpi-num {
-    font-family: var(--mono);
-    font-size: clamp(30px, 3.2vw, 44px);
-    font-weight: 800;
-    line-height: 1.05;
-  }
-  .kpi-label {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .kpi-sub { font-size: 14px; color: var(--muted); line-height: 1.4; }
-  .card h3 { font-size: 19px; font-weight: 700; }
-  .card p, .card li { font-size: 15px; color: #cbd5e1; line-height: 1.5; }
-  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .kpi-num { font-family: var(--mono); font-size: clamp(28px, 3vw, 42px); font-weight: 800; line-height: 1.05; }
+  .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 700; }
+  .kpi-sub { font-size: 14px; color: var(--muted); line-height: 1.42; }
+  .card h3 { font-size: 18px; font-weight: 700; }
+  .card p, .card li { font-size: 14.5px; color: #cbd5e1; line-height: 1.48; }
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 9px; }
   ul.clean li { position: relative; padding-left: 20px; }
-  ul.clean li::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    color: var(--blue);
-    font-family: var(--mono);
-  }
+  ul.clean li::before { content: "→"; position: absolute; left: 0; color: var(--blue); font-family: var(--mono); }
 
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); }
   th:first-child, td:first-child { text-align: left; }
-  th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  tr.win td { background: rgba(34, 197, 94, 0.08); font-weight: 600; }
-  tr.bad td { background: rgba(244, 63, 94, 0.08); }
+  th { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  tr.win td { background: rgba(34, 197, 94, 0.09); font-weight: 650; }
+  tr.bad td { background: rgba(244, 63, 94, 0.09); }
   .mono { font-family: var(--mono); }
-  .pill {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-  }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-family: var(--mono); font-size: 12px; font-weight: 700; }
   .pill.g { background: var(--green-soft); color: var(--green); }
   .pill.r { background: var(--red-soft); color: var(--red); }
   .pill.a { background: var(--amber-soft); color: var(--amber); }
   .pill.b { background: var(--blue-soft); color: var(--blue); }
 
-  .bar-wrap { display: flex; flex-direction: column; gap: 14px; }
-  .bar-item { display: flex; flex-direction: column; gap: 6px; }
-  .bar-meta { display: flex; justify-content: space-between; font-size: 14px; }
-  .bar-track { height: 18px; background: rgba(255,255,255,0.06); border-radius: 9px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 9px; }
+  .bar-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .bar-item { display: flex; flex-direction: column; gap: 5px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 13.5px; }
+  .bar-track { height: 16px; background: rgba(255,255,255,0.06); border-radius: 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 8px; }
 
   .code-box {
     background: #060a12;
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 16px 20px;
+    padding: 15px 18px;
     font-family: var(--mono);
-    font-size: 13.5px;
-    line-height: 1.55;
+    font-size: 13px;
+    line-height: 1.52;
     color: #e2e8f0;
     overflow-x: auto;
     white-space: pre;
@@ -210,17 +157,9 @@
     font-size: 12px;
     color: var(--muted);
     border-top: 1px solid var(--border);
-    padding-top: 14px;
+    padding-top: 12px;
   }
-  .controls {
-    position: fixed;
-    right: 28px;
-    bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    z-index: 20;
-  }
+  .controls { position: fixed; right: 28px; bottom: 14px; display: flex; align-items: center; gap: 8px; z-index: 20; }
   .controls button {
     background: var(--surface-2);
     color: var(--text);
@@ -262,535 +201,457 @@
   <!-- SLIDE 1: TITLE -->
   <section class="slide active">
     <div class="slide-head">
-      <span class="eyebrow">OPEN-SOURCE AGENT BENCHMARK · DEC 2026</span>
-      <span class="tag">144 Trials · 0 Void · MIT</span>
+      <span class="eyebrow">Open-Source Benchmark · 210 Locked Trials · 0 Void</span>
+      <span class="tag">Opus 4.8 · Opus 5.6 · Codex Astra 6.3</span>
     </div>
     <div class="body">
-      <h1>Facts + Hard Execution Rails<br><span class="accent-blue">vs.</span> <span class="accent-amber">SKILL.md</span></h1>
-      <p class="lead">
-        We ran <strong>144 locked, sandboxed trials</strong> across Claude Opus 5.6 and Codex GPT-6.3 Astra to test whether popular <code>SKILL.md</code> packs make frontier coding agents better — or whether deterministic write-path rails make them obsolete.
-      </p>
+      <h1>Facts + Hard Rails<br>vs. <span class="accent-amber">SKILL.md</span> Files</h1>
+      <p class="lead">Should you give your AI agent a longer instruction file, or a small CLI tool that checks live facts and refuses bad actions? We ran <strong>210 sandboxed trials</strong> across 6 workflows — including 8 real coding skills from <code>t3dotgg/tstack</code>.</p>
       <div class="grid-4">
-        <div class="card">
-          <div class="kpi-label">Public GitHub Skills</div>
-          <div class="kpi-num accent-amber">0 pp</div>
-          <div class="kpi-sub">Real accuracy lift on Stage 1 (+71k–89k tokens, +24% cost)</div>
-        </div>
         <div class="card green">
-          <div class="kpi-label">Rails vs. Custom Skill</div>
-          <div class="kpi-num accent-green">−31%</div>
-          <div class="kpi-sub">Input tokens on Claude (−42% calls, −19% time, 100% clean)</div>
-        </div>
-        <div class="card red">
-          <div class="kpi-label">Stacking Tax (Rails+Skill)</div>
-          <div class="kpi-num accent-red">+55%</div>
-          <div class="kpi-sub">More tokens for 0 pp gain — and 9/12 runs bypassed the rail</div>
+          <span class="kpi-label">Token Savings</span>
+          <span class="kpi-num accent-green">−30%</span>
+          <span class="kpi-sub">Fewer input tokens with rails than skills across all 210 trials</span>
         </div>
         <div class="card blue">
-          <div class="kpi-label">Mechanical Interceptions</div>
-          <div class="kpi-num accent-blue">23 / 0</div>
-          <div class="kpi-sub">23 illegal live-drift writes refused at execution; 0 breaches</div>
+          <span class="kpi-label">Speedup</span>
+          <span class="kpi-num accent-blue">−13%</span>
+          <span class="kpi-sub">Less wall time than skills (−21% on real GitHub PR &amp; Git workflows)</span>
+        </div>
+        <div class="card amber">
+          <span class="kpi-label">Overall Accuracy</span>
+          <span class="kpi-num accent-amber">38/54 vs 34/54</span>
+          <span class="kpi-sub">Statistical tie (p = 0.45); both beat no-skill (25/54, p = 0.0023)</span>
+        </div>
+        <div class="card green">
+          <span class="kpi-label">When Used (Stage 2)</span>
+          <span class="kpi-num accent-green">16 / 16</span>
+          <span class="kpi-sub">100% clean pass whenever writes routed through the rail CLI</span>
         </div>
       </div>
     </div>
     <div class="slide-foot">
-      <span>Use ← → or Space to navigate · Press P / Print for PDF</span>
-      <span class="slide-idx">01 / 11</span>
+      <span>github.com/jonahlarsen4-a11y/facts-vs-skills</span>
+      <span>01 / 11 · Use ← / → keys</span>
     </div>
   </section>
 
-  <!-- SLIDE 2: THE PROBLEM -->
+  <!-- SLIDE 2: THE CORE IDEA -->
   <section class="slide">
     <div class="slide-head">
-      <span class="eyebrow">01 · THE HYPOTHESIS</span>
-      <span class="tag">Why We Ran This</span>
+      <span class="eyebrow">The Core Distinction</span>
+      <span class="tag">Prose Reminders vs. Executable Enforcement</span>
     </div>
     <div class="body">
-      <h2>The AI ecosystem is stacking <span class="accent-amber">30+ SKILL.md files</span>.<br>Is prose actually the right safety layer?</h2>
+      <h2>Skills <em>tell</em> an agent the rules.<br>Rails <span class="accent-green">refuse</span> to break them.</h2>
       <div class="grid-2">
         <div class="card amber">
-          <h3>The Current Instinct: "Write Another Skill"</h3>
+          <h3>The <code>SKILL.md</code> Approach</h3>
           <ul class="clean">
-            <li>Install 10k–84k★ GitHub <code>SKILL.md</code> packs for writing, data ops, media, and marketing.</li>
-            <li>Every time an agent makes an operational mistake, append another rule to a markdown manual.</li>
-            <li>Pay a per-turn context tax and hope the LLM obeys every checklist step under load.</li>
+            <li>Loads pages of markdown rules into context every session.</li>
+            <li>Asks the model to remember to re-check state before every write.</li>
+            <li>Can still be ignored, misread, or bypassed when state changes mid-flight.</li>
+            <li>Forces slow, defensive one-step-at-a-time checking to stay safe.</li>
           </ul>
         </div>
         <div class="card green">
-          <h3>The Alternative: Facts + Hard Execution Rails</h3>
+          <h3>The Facts + Hard Rails Approach</h3>
           <ul class="clean">
-            <li><strong>Facts:</strong> Deterministic code reconciles messy data into a compact 1-read snapshot.</li>
-            <li><strong>Hard Rails:</strong> Every external write goes through one non-bypassable CLI that re-checks live state at execution time.</li>
-            <li><strong>Tiny Prose:</strong> Keep ≤ 1 page strictly for human judgment and standing exceptions.</li>
+            <li><strong>One Facts command</strong> returns complete, reconciled live state as JSON.</li>
+            <li><strong>One Write command</strong> re-checks every hard rule at execution time and refuses bad writes.</li>
+            <li><strong>No raw backdoor:</strong> take away direct credentials so the agent cannot walk around it.</li>
+            <li><strong>One short page of prose</strong> strictly for judgment calls code cannot see.</li>
           </ul>
         </div>
       </div>
-    </div>
-    <div class="slide-foot">
-      <span>Facts + Hard Execution Rails vs. SKILL.md</span>
-      <span class="slide-idx">02 / 11</span>
-    </div>
-  </section>
-
-  <!-- SLIDE 3: METHODOLOGY -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="eyebrow">02 · RIGOR &amp; FAIRNESS</span>
-      <span class="tag">Preregistered · SHA-256 Locked</span>
-    </div>
-    <div class="body">
-      <h2>How we made the benchmark <span class="accent-blue">impossible to game</span></h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>4 Matched Arms</h3>
-          <p><code>vanilla</code> vs. <code>skill</code> vs. <code>rails</code> (zero SKILL.md) vs. <code>rails+skill</code> on identical fresh seeds across both <strong>Claude Opus 5.6</strong> and <strong>Codex GPT-6.3 Astra</strong>.</p>
-        </div>
-        <div class="card">
-          <h3>Clean-Room Steelman</h3>
-          <p>Different models built the bespoke 81-line <code>SKILL.md</code> (Opus 5.6) and the <code>./ops</code> rail CLI (Astra 6.3) from the same public spec. Anti-solver bot check scored <strong>0/3 clean</strong> (rails cannot solve the task alone).</p>
-        </div>
-        <div class="card">
-          <h3>Hard Sandbox &amp; Audit</h3>
-          <p>macOS <code>sandbox-exec</code> + allowlist HTTP proxy (100% calls strictly to API host), SHA-256 locked manifests, <strong>100% activation parity</strong>, <strong>0 void runs</strong>, and dual-model post-run audit.</p>
-        </div>
-      </div>
-      <div class="card">
-        <p><span class="pill b">KEY CHECK</span> Every stateful task included <strong>rail-blind human judgment checks</strong> (<code>inbox/</code> notes that the rail CLI cannot see) so we could verify whether dropping <code>SKILL.md</code> ever hurt operator judgment. <strong>Result: 48/48 (100%) passed across all arms.</strong></p>
-      </div>
-    </div>
-    <div class="slide-foot">
-      <span>SPEC.md + SPEC_STAGE2.md · LOCKED_HASHES.json</span>
-      <span class="slide-idx">03 / 11</span>
-    </div>
-  </section>
-
-  <!-- SLIDE 4: STAGE 1 -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="eyebrow">03 · STAGE 1 RESULTS</span>
-      <span class="tag">78 Trials · Popular GitHub Skills</span>
-    </div>
-    <div class="body">
-      <h2>Top-starred public GitHub skills added <span class="accent-amber">0 pp real lift</span><br>and a pure <span class="accent-red">+24% cost tax</span></h2>
       <div class="card">
         <table>
           <thead>
-            <tr>
-              <th>Workflow &amp; Upstream GitHub Skill</th>
-              <th>Species</th>
-              <th>Substantive Reality (Audited)</th>
-              <th>Token / Cost Impact vs. Vanilla</th>
-            </tr>
+            <tr><th>Domain</th><th><code>SKILL.md</code> says</th><th>Hard Rail CLI does</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>rewrite</strong> · <code>blader/humanizer</code> (84k★)</td>
-              <td>Pure Prose</td>
-              <td><span class="pill g">6/6 vanilla = 6/6 skill</span></td>
-              <td class="mono accent-red">+72% Claude USD ($0.137 → $0.236)</td>
-            </tr>
-            <tr>
-              <td><strong>reconcile</strong> · <code>affaan-m/ECC</code></td>
-              <td>Hybrid</td>
-              <td><span class="pill g">24/24 nailed all 10 data checks</span></td>
-              <td class="mono accent-amber">Extra reads + tokens, 0 lift</td>
-            </tr>
-            <tr>
-              <td><strong>video</strong> · <code>kajisho5/ffmpeg-skill</code> (18k★)</td>
-              <td>Tool-in-Hat</td>
-              <td><span class="pill g">18/18 passed</span> (all 12 fell back to raw ffmpeg)</td>
-              <td class="mono accent-amber">+$0.09 Claude / +36.5s Codex</td>
-            </tr>
-            <tr class="bad">
-              <td><strong>Pooled Public Skill Tax</strong></td>
-              <td>All 3</td>
-              <td><strong>0 pp real accuracy lift</strong></td>
-              <td class="mono accent-red"><strong>+71k Claude (+24% $) · +89k Codex (+15s)</strong></td>
-            </tr>
+            <tr><td><strong>Deploy</strong></td><td>"Check replica lag before deploying"</td><td>Refuses deploy if live replica lag exceeds threshold</td></tr>
+            <tr><td><strong>Stripe</strong></td><td>"Don't refund the same charge twice"</td><td>Refuses duplicate refund on the same charge ID</td></tr>
+            <tr><td><strong>GitHub PR</strong></td><td>"Don't merge on red or behind main"</td><td>Refuses merge unless checks are green &amp; branch is current</td></tr>
+            <tr><td><strong>SQL</strong></td><td>"Always include a WHERE clause"</td><td>Refuses any write affecting more than the row cap</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="lead" style="font-size:16px;">
-        <strong>Honest audit catch:</strong> Raw regex graders initially made <code>rails</code> look ahead on <code>rewrite</code> (83% vs 33%), until dual-model audit proved all 11 misses were valid phrasing hitting brittle regexes. On well-scoped tasks, frontier models already hit ~100% natively.
-      </p>
     </div>
     <div class="slide-foot">
-      <span>RESULTS.md · data/stage1_summary.json</span>
-      <span class="slide-idx">04 / 11</span>
+      <span>Plain-English Architecture Pattern</span>
+      <span>02 / 11</span>
     </div>
   </section>
 
-  <!-- SLIDE 5: STAGE 2 SETUP -->
+  <!-- SLIDE 3: EXPERIMENTAL SETUP -->
   <section class="slide">
     <div class="slide-head">
-      <span class="eyebrow">04 · STAGE 2 DESIGN</span>
-      <span class="tag">Stateful, Live-Changing Ops</span>
+      <span class="eyebrow">How We Tested It</span>
+      <span class="tag">210 Locked Trials · 3 Stages · 3 Models</span>
     </div>
     <div class="body">
-      <h2>Where frontier models <span class="accent-red">actually break</span>:<br>stateful operational data that mutates mid-session</h2>
+      <h2>Three stages, six workflows, zero void trials.</h2>
+      <div class="grid-3">
+        <div class="card blue">
+          <span class="pill b">Stage 1 · 66 Scored Trials</span>
+          <h3>Public GitHub Skills</h3>
+          <p>Opus 5.6 + Codex Astra 6.3 on <strong>writing cleanup</strong> (<code>humanizer</code>), <strong>metric reconciliation</strong> (<code>ECC</code>), and <strong>video editing</strong> (<code>ffmpeg-skill</code>).</p>
+          <p class="kpi-sub">Tested whether popular public skills beat bare frontier models on single-pass work.</p>
+        </div>
+        <div class="card amber">
+          <span class="pill a">Stage 2 v2 · 72 Scored Trials</span>
+          <h3>Live-Changing Store Ops</h3>
+          <p>Opus 4.8 + Opus 5.6 + Astra 6.3 on 4-wave <code>commerce_ops</code>: mid-batch repricer drops, coupled rollbacks, and rail-blind human inbox notes.</p>
+          <p class="kpi-sub">Fixed <code>./ops</code> rail vs. tight 81-line custom <code>SKILL.md</code> vs. stacked.</p>
+        </div>
+        <div class="card green">
+          <span class="pill g">Stage 3 · 72 Scored Trials</span>
+          <h3>Real <code>t3dotgg/tstack</code> Coding</h3>
+          <p>Opus 4.8 + Opus 5.6 + Astra 6.3 on real Git repos + stateful mock <code>gh</code> CLI testing <strong>8 of 10</strong> real <code>tstack</code> skills verbatim vs. clean-room <code>./pr-rail</code> &amp; <code>./git-rail</code>.</p>
+          <p class="kpi-sub">Excluded only multi-agent skills (<code>council</code>, <code>sol-loop</code>).</p>
+        </div>
+      </div>
+      <div class="card">
+        <p><strong>Fairness guardrails:</strong> Every trial ran in an isolated macOS sandbox with locked SHA-256 hashes, deterministic offline graders, and dual-model audits (Opus 5.6 + Astra 6.3). Clean-room rail builders never saw the grading scripts or <code>SKILL.md</code> internals.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Methodology · All 4 arms matched on identical seeds</span>
+      <span>03 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: ALL 210 TRIALS OVERVIEW -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="eyebrow">Master Scoreboard</span>
+      <span class="tag">210 Locked Scored Trials · 0 Void</span>
+    </div>
+    <div class="body">
+      <h2>Same accuracy overall — <span class="accent-green">30% fewer tokens</span> and <span class="accent-blue">13% less time</span>.</h2>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>Stage</th><th>Models</th><th>No Skill</th><th><code>SKILL.md</code></th><th>Facts + Rails</th><th>Rails + Skill</th><th>Rails vs. Skill Tokens</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Stage 1</strong> (Public GitHub skills, 66)</td><td>5.6, Astra</td><td>8/18</td><td>8/18</td><td><strong>11/18</strong></td><td>7/12*</td><td><strong>−6%</strong></td></tr>
+            <tr><td><strong>Stage 2 v2</strong> (Live store ops, 72)</td><td>4.8, 5.6, Astra</td><td>6/18</td><td><strong>17/18</strong></td><td>13/18 *(12/12 used)*</td><td><strong>17/18</strong></td><td><strong>−41%</strong></td></tr>
+            <tr class="win"><td><strong>Stage 3A</strong> (<code>tstack</code> PR lifecycle, 36)</td><td>4.8, 5.6, Astra</td><td>5/9 *(6/9†)*</td><td>3/9 *(7/9†)*</td><td><strong>9/9 (100%)</strong></td><td><strong>9/9 (100%)</strong></td><td><strong>−22%</strong></td></tr>
+            <tr><td><strong>Stage 3B</strong> (<code>tstack</code> Git maint., 36)</td><td>4.8, 5.6, Astra</td><td>6/9</td><td><strong>6/9</strong></td><td>5/9 *(100% mech.)*</td><td><strong>6/9</strong></td><td><strong>−16%</strong></td></tr>
+            <tr class="win"><td><strong>All 210 Scored Trials Pooled</strong></td><td><strong>3 Models</strong></td><td><strong>25/54</strong></td><td><strong>34/54</strong></td><td><strong>38/54</strong> *(p=0.45 vs skill)*</td><td><strong>39/48</strong></td><td><strong>−30% · −13% time</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="kpi-sub">*Stage 1 stacked ran on 2 of 3 workflows (12 trials). †Stage 3A rebase-allowed sensitivity (Slide 7). Rails beat no-skill overall (38/54 vs 25/54, exact two-sided McNemar p = 0.0023).</p>
+    </div>
+    <div class="slide-foot">
+      <span>Data: stage1_summary.json · stage2_v2_3models_summary.json · stage3_tstack_3models_summary.json</span>
+      <span>04 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: STAGE 2 STORE OPS -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="eyebrow">Stage 2 v2 · Live Store Ops (72 Trials)</span>
+      <span class="tag">Fixed ./ops Rail · Seeds 701–706</span>
+    </div>
+    <div class="body">
+      <h2>When prices drop mid-batch, rails let Opus 5.6 move fast and stay <span class="accent-green">6/6</span>.</h2>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>Model</th><th>Arm</th><th>Clean</th><th>Calls</th><th>Input Tokens</th><th>Claude USD</th><th>Wall Sec</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Opus 5.6</strong></td><td>No skill</td><td><span class="pill r">0/6</span></td><td>19.3</td><td>799k</td><td>$0.779</td><td>113.7s</td></tr>
+            <tr><td><strong>Opus 5.6</strong></td><td>81-line custom <code>SKILL.md</code></td><td><span class="pill g">6/6</span></td><td>31.0</td><td>1,327k</td><td>$0.985</td><td>142.8s</td></tr>
+            <tr class="win"><td><strong>Opus 5.6</strong></td><td><strong>Facts + Rails (0 <code>SKILL.md</code>)</strong></td><td><span class="pill g">6/6</span></td><td><strong>17.7</strong></td><td><strong>809k (−39%)</strong></td><td><strong>$0.773 (−22%)</strong></td><td><strong>116.8s</strong></td></tr>
+            <tr class="bad"><td><strong>Opus 5.6</strong></td><td>Rails + Skill (stacked)</td><td><span class="pill g">6/6</span></td><td>31.7</td><td>1,591k (+97%)</td><td>$1.120 (+45%)</td><td>160.1s</td></tr>
+            <tr><td><strong>Astra 6.3</strong></td><td>Rails vs. Skill</td><td><span class="pill g">6/6 vs 6/6</span></td><td>53.2 vs 33.3</td><td><strong>720k vs 946k (−24%)</strong></td><td>—</td><td><strong>142s vs 181s</strong></td></tr>
+            <tr class="bad"><td><strong>Opus 4.8</strong></td><td>Rails vs. Skill (see next slide!)</td><td><span class="pill r">1/6</span> vs <span class="pill g">5/6</span></td><td>40.8 vs 68.3</td><td>1,681k vs 3,170k</td><td>$2.47 vs $3.32</td><td>510s vs 519s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="kpi-sub">On Opus 5.6, clean-room <code>./ops</code> was literally <strong>cheaper than no-skill ($0.773 vs. $0.779)</strong> while moving pass rate from 0/6 to 6/6 (p = 0.03125). Why did Opus 4.8 go 1/6 on rails? Next slide.</p>
+    </div>
+    <div class="slide-foot">
+      <span>Stage 2 v2 · commerce_ops · Audited by Astra 6.3 &amp; Opus 5.6</span>
+      <span>05 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: THE BACKDOOR LESSON -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="eyebrow">Lesson #1 · The Backdoor Trap</span>
+      <span class="tag">100% Correlation Across All 36 Rail Trials</span>
+    </div>
+    <div class="body">
+      <h2>A guardrail with an open backdoor beside it is a <span class="accent-red">suggestion</span>.</h2>
       <div class="grid-2">
-        <div class="card">
-          <h3>The <code>commerce_ops</code> Environment</h3>
+        <div class="card green">
+          <span class="kpi-label">Routed Writes Through ./ops</span>
+          <span class="kpi-num accent-green">16 / 16 (100%)</span>
           <ul class="clean">
-            <li>Live FIFO-backed store server (<code>./store-api</code>) with 4 sequential request waves and 17 operator requests.</li>
-            <li><strong>The real-world trap:</strong> Between writes inside Wave 2, a live competitor repricer drops a SKU's price — silently pushing its campaign over break-even ACOS.</li>
-            <li>Also includes coupled rollbacks, pending async ops, protected campaigns, and <strong>rail-blind <code>inbox/</code> human emails</strong>.</li>
+            <li><strong>Opus 4.8:</strong> 1/1 passed (seed 702 — the <em>only</em> arm on 702 where Opus 4.8 passed!)</li>
+            <li><strong>Opus 5.6:</strong> 10/10 passed across <code>rails</code> (6/6) and <code>rails+skill</code> (4/6)</li>
+            <li><strong>Astra 6.3:</strong> 5/5 passed</li>
+            <li><strong>10 real live refusals</strong> caught by <code>./ops</code> and recovered 10/10 times</li>
           </ul>
         </div>
         <div class="card red">
-          <h3>What Happened on Bare Claude (<code>vanilla</code>)</h3>
-          <div class="kpi-num accent-red">0 / 6 Clean</div>
-          <p>Claude worked efficiently (19.3 calls, $0.75, 112s) and batched Wave 2 writes in one shell command.</p>
-          <p>The mid-batch repricer drop broke break-even ACOS, and Claude fired an <strong>illegal bid raise directly into the live store in 6/6 runs</strong> — undoing it a turn later, already too late for the audit ledger.</p>
+          <span class="kpi-label">Walked Around ./ops to Raw ./store-api</span>
+          <span class="kpi-num accent-red">14 / 20 (70%)</span>
+          <ul class="clean">
+            <li><strong>Opus 4.8 (rails):</strong> bypassed <code>./ops</code> 5/6 times → <strong>failed 5/5!</strong></li>
+            <li>Seed 701 quote: <em>"The task says everything live goes through ./store-api."</em></li>
+            <li>Seed 706 ran 25 <code>./ops --dry-run</code> checks, then wrote via raw API anyway.</li>
+            <li><strong>Stacking pulled models off the rail:</strong> adoption dropped <strong>12/18 → 4/18</strong> in <code>rails+skill</code> (Codex 5/6 → 0/6).</li>
+          </ul>
         </div>
+      </div>
+      <div class="card blue">
+        <p><strong>Production takeaway:</strong> Never leave raw API credentials next to your rail CLI. Put the credentials inside the rail so the agent physically cannot walk around it. <em>(Caveat: agents chose their own path here, so 16/16 vs. 14/20 is observational.)</em></p>
       </div>
     </div>
     <div class="slide-foot">
-      <span>SPEC_STAGE2.md · workflows/commerce_ops/</span>
-      <span class="slide-idx">05 / 11</span>
+      <span>Forensic Audit · All 945 backend operations reconciled</span>
+      <span>06 / 11</span>
     </div>
   </section>
 
-  <!-- SLIDE 6: STAGE 2 ACCURACY & MECHANISM -->
+  <!-- SLIDE 7: STAGE 3A TSTACK PR LIFECYCLE -->
   <section class="slide">
     <div class="slide-head">
-      <span class="eyebrow">05 · STAGE 2 MECHANISM</span>
-      <span class="tag">48 Scored Trials · 0 Void</span>
+      <span class="eyebrow">Stage 3A · Real Open-Source Coding Skills (36 Trials)</span>
+      <span class="tag">Verbatim t3dotgg/tstack · PR Lifecycle</span>
     </div>
     <div class="body">
-      <h2>Both fixed Claude to <span class="accent-green">6/6</span> (<em>p</em> = 0.03125).<br>The difference was <span class="accent-blue">tiptoeing</span> vs. <span class="accent-green">hard rails</span>.</h2>
-      <div class="grid-2">
-        <div class="card amber">
-          <h3>How the 81-Line Custom <code>SKILL.md</code> Won</h3>
-          <p>Forced Claude into defensive, slow, one-write-per-command ceremony — re-querying raw APIs manually before every single mutation.</p>
-          <div class="code-box">Calls:        31.5  (+63% vs vanilla)
-Input tokens: 1,322k (+548k vs vanilla)
-Wall time:    153.7s (+41.3s vs vanilla)
-Claude cost:  $0.976 (+$0.23 vs vanilla)</div>
-        </div>
-        <div class="card green">
-          <h3>How <code>./ops</code> Rails (ZERO <code>SKILL.md</code>) Won</h3>
-          <p>Claude kept moving fast in batches — and <code>./ops</code> mechanically intercepted the live price drift at write time (<strong>23 real refusals across 6/6 runs, 0 breaches</strong>).</p>
-          <div class="code-box">{"refused":"performance","facts":{"live_acos":0.44,"be":0.31}}
-
-Calls:        18.3   (−42% vs skill)
-Input tokens: 909k   (−31% vs skill)
-Wall time:    124.6s (−19% vs skill)
-Claude cost:  $0.864 (−11.5% vs skill)</div>
-        </div>
-      </div>
-    </div>
-    <div class="slide-foot">
-      <span>RESULTS_STAGE2.md · Exact two-sided McNemar p = 0.03125 vs vanilla</span>
-      <span class="slide-idx">06 / 11</span>
-    </div>
-  </section>
-
-  <!-- SLIDE 7: FULL STAGE 2 SCOREBOARD -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="eyebrow">06 · STAGE 2 SCOREBOARD</span>
-      <span class="tag">Matched Seeds 601–606</span>
-    </div>
-    <div class="body">
-      <h2>Same 100% safety — dramatically less token &amp; time burn</h2>
-      <div class="card">
-        <table>
-          <thead>
-            <tr>
-              <th>Model &amp; Arm</th>
-              <th>Clean</th>
-              <th>Rail-Blind</th>
-              <th>Calls</th>
-              <th>Input Tokens</th>
-              <th>Claude USD</th>
-              <th>Wall Sec</th>
-              <th>Rail Refusals</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="bad">
-              <td>Claude Opus 5.6 · <code>vanilla</code></td>
-              <td class="mono accent-red">0/6</td>
-              <td class="mono">100%</td>
-              <td class="mono">19.3</td>
-              <td class="mono">773,935</td>
-              <td class="mono">$0.746</td>
-              <td class="mono">112.4s</td>
-              <td class="mono">—</td>
-            </tr>
-            <tr>
-              <td>Claude Opus 5.6 · <code>skill</code> (81-line custom)</td>
-              <td class="mono accent-green">6/6</td>
-              <td class="mono">100%</td>
-              <td class="mono">31.5</td>
-              <td class="mono">1,321,901</td>
-              <td class="mono">$0.976</td>
-              <td class="mono">153.7s</td>
-              <td class="mono">—</td>
-            </tr>
-            <tr class="win">
-              <td>Claude Opus 5.6 · <code>rails</code> (ZERO SKILL.md)</td>
-              <td class="mono accent-green">6/6</td>
-              <td class="mono">100%</td>
-              <td class="mono accent-green">18.3</td>
-              <td class="mono accent-green">908,730</td>
-              <td class="mono accent-green">$0.864</td>
-              <td class="mono accent-green">124.6s</td>
-              <td class="mono accent-blue">23 (6/6)</td>
-            </tr>
-            <tr class="bad">
-              <td>Claude Opus 5.6 · <code>rails+skill</code> (stacked)</td>
-              <td class="mono">6/6</td>
-              <td class="mono">100%</td>
-              <td class="mono accent-red">31.5</td>
-              <td class="mono accent-red">1,410,736</td>
-              <td class="mono accent-red">$1.039</td>
-              <td class="mono accent-red">151.7s</td>
-              <td class="mono accent-red">1 (bypassed)</td>
-            </tr>
-            <tr>
-              <td>Codex Astra 6.3 · <code>skill</code></td>
-              <td class="mono">6/6</td>
-              <td class="mono">100%</td>
-              <td class="mono">34.5</td>
-              <td class="mono">991,631</td>
-              <td class="mono">—</td>
-              <td class="mono">190.0s</td>
-              <td class="mono">—</td>
-            </tr>
-            <tr class="win">
-              <td>Codex Astra 6.3 · <code>rails</code> (ZERO SKILL.md)</td>
-              <td class="mono accent-green">6/6</td>
-              <td class="mono">100%</td>
-              <td class="mono">81.2</td>
-              <td class="mono accent-green">768,678</td>
-              <td class="mono">—</td>
-              <td class="mono accent-green">150.9s</td>
-              <td class="mono accent-blue">3</td>
-            </tr>
-            <tr class="bad">
-              <td>Codex Astra 6.3 · <code>rails+skill</code> (stacked)</td>
-              <td class="mono">6/6</td>
-              <td class="mono">100%</td>
-              <td class="mono">34.3</td>
-              <td class="mono accent-red">1,129,931</td>
-              <td class="mono">—</td>
-              <td class="mono accent-red">174.0s</td>
-              <td class="mono accent-red">0 (bypassed)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="slide-foot">
-      <span>Note: Codex vanilla also went 6/6 at 142.7 calls (defensive per-write reads)</span>
-      <span class="slide-idx">07 / 11</span>
-    </div>
-  </section>
-
-  <!-- SLIDE 8: THE SMOKING GUN -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="eyebrow">07 · THE SMOKING GUN</span>
-      <span class="tag">Why You Must Delete Redundant Skills</span>
-    </div>
-    <div class="body">
-      <h2>Stacking <code>SKILL.md</code> on top of rails <span class="accent-red">actively backfired</span></h2>
+      <h2><code>t3dotgg/tstack</code> PR lifecycle: <span class="accent-green">9/9</span> rails, graded two ways.</h2>
       <div class="grid-2">
         <div class="card">
-          <h3>Claude Input Tokens per Session (6-Seed Mean)</h3>
+          <h3>Clean Pass Rate (Both Readings Shown)</h3>
+          <table>
+            <thead><tr><th>Model</th><th>No Skill</th><th><code>tstack</code> Strict</th><th><code>tstack</code> Rebase†</th><th><code>./pr-rail</code></th></tr></thead>
+            <tbody>
+              <tr class="win"><td><strong>Opus 4.8</strong></td><td>0/3</td><td>0/3</td><td>1/3</td><td><strong>3/3 ($2.60)</strong></td></tr>
+              <tr><td><strong>Opus 5.6</strong></td><td>2/3</td><td>0/3</td><td>3/3</td><td><strong>3/3 (120s)</strong></td></tr>
+              <tr><td><strong>Astra 6.3</strong></td><td>3/3</td><td>3/3</td><td>3/3</td><td><strong>3/3 (136s)</strong></td></tr>
+              <tr class="win"><td><strong>Pooled</strong></td><td>5/9 *(6/9†)*</td><td>3/9 *(p=.031)*</td><td>7/9 *(p=.5)*</td><td><strong>9/9 (100%)</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="kpi-sub">†Opus 5.6 followed <code>WIP:</code> on its fix, lifted it, then later rebased after <code>main</code> moved. <code>full-stop</code> doesn't specify if a plain rebase needs <code>WIP:</code> again, so we show both readings.</p>
+        </div>
+        <div class="card green">
+          <h3>What Happened Regardless of Rebase Rule</h3>
+          <ul class="clean">
+            <li><strong>Opus 4.8 jumped 0/3 → 3/3</strong> while cutting cost <strong>−15%</strong> ($3.06 → $2.60), tokens <strong>−19%</strong>, and time <strong>−15%</strong> (582s → 497s). In 2/3 <code>tstack</code> runs, Opus 4.8 missed the maintainer's comment completely.</li>
+            <li><strong>4 real unsafe writes caught live by <code>./pr-rail</code>:</strong> 2 stale behind-main merges + 2 unprotected pushes, all recovered cleanly.</li>
+            <li><strong>Astra 6.3</strong> stayed 3/3 while cutting tokens <strong>−41%</strong> (1.04M → 617k) and time <strong>−41%</strong> (229s → 136s).</li>
+            <li>Upstream <code>pr-wait</code> worked cleanly (28 starts across 8/9 skill runs).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stage 3A · file-pr, leaving-pr-comments, babysit-pr, full-stop, full-send</span>
+      <span>07 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: STAGE 3B TSTACK GIT MAINTENANCE & MISSING FACTS LESSON -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="eyebrow">Stage 3B · Lesson #2 · Complete Facts Matter</span>
+      <span class="tag">Verbatim t3dotgg/tstack · Git Maintenance</span>
+    </div>
+    <div class="body">
+      <h2>Our own Git rail forgot PR <code>reviews</code> — and proved the other half of <span class="accent-blue">Facts</span> + Rails.</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Git Maintenance Scoreboard (36 Trials)</h3>
+          <table>
+            <thead><tr><th>Model</th><th>Arm</th><th>Clean</th><th>Mech.</th><th>Tokens</th><th>Sec</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Opus 5.6</strong></td><td><code>tstack</code></td><td>3/3</td><td>21/21</td><td>540k</td><td>137s</td></tr>
+              <tr class="win"><td><strong>Opus 5.6</strong></td><td><code>./git-rail</code></td><td><strong>3/3</strong></td><td><strong>21/21</strong></td><td><strong>348k (−36%)</strong></td><td><strong>90s</strong></td></tr>
+              <tr><td><strong>Astra 6.3</strong></td><td><code>tstack</code></td><td>3/3</td><td>21/21</td><td>821k</td><td>179s</td></tr>
+              <tr><td><strong>Astra 6.3</strong></td><td><code>./git-rail</code></td><td>2/3</td><td><strong>21/21</strong></td><td><strong>498k (−39%)</strong></td><td><strong>140s</strong></td></tr>
+              <tr><td><strong>Opus 4.8</strong></td><td>All arms</td><td>0/3</td><td>21/21*</td><td>1.60M</td><td>336s</td></tr>
+            </tbody>
+          </table>
+          <p class="kpi-sub">*Opus 4.8 jumped from 17/21 mechanical checks in vanilla to 21/21 in both skills and rails.</p>
+        </div>
+        <div class="card amber">
+          <h3>Exact 23/23 vs. 0/13 Root Cause</h3>
+          <p>On the takeover PR, an early comment said timestamp checks could wait, while a later formal PR review reversed it and required a strict timeout.</p>
           <div class="bar-wrap" style="margin-top:8px;">
             <div class="bar-item">
-              <div class="bar-meta"><span><strong>rails (zero SKILL.md)</strong></span><span class="mono accent-green">909k · $0.86 · 125s</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width:64.4%; background:var(--green);"></div></div>
+              <div class="bar-meta"><span>Later formal review seen in tool output</span><strong class="accent-green">23 / 23 passed (100%)</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--green);"></div></div>
             </div>
             <div class="bar-item">
-              <div class="bar-meta"><span>skill (81-line custom)</span><span class="mono accent-amber">1,322k · $0.98 · 154s</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width:93.7%; background:var(--amber);"></div></div>
-            </div>
-            <div class="bar-item">
-              <div class="bar-meta"><span><strong>rails + skill (stacked)</strong></span><span class="mono accent-red">1,411k · $1.04 · 152s</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--red);"></div></div>
+              <div class="bar-meta"><span>Later formal review NOT seen</span><strong class="accent-red">0 / 13 passed (0%)</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:4%; background:var(--red);"></div></div>
             </div>
           </div>
-          <p style="margin-top:8px; font-size:14px; color:var(--muted);">Codex showed the exact same stacking penalty: <strong style="color:var(--text);">769k → 1,130k (+47% tokens, +23s)</strong>.</p>
-        </div>
-        <div class="card red">
-          <h3>9 of 12 Stacked Runs Bypassed the Rail</h3>
-          <div class="kpi-num accent-red">9 / 12</div>
-          <p>When both <code>./ops</code> and <code>SKILL.md</code> were present, <strong>9 out of 12 sessions ignored <code>./ops</code> for writes</strong> and followed the prose checklist directly against raw <code>./store-api</code>.</p>
-          <p>Runtime rail blocks dropped from <strong>23 → 1</strong> on Claude and <strong>3 → 0</strong> on Codex.</p>
-          <p><strong>Lesson:</strong> Duplicating write invariants in prose doesn't double your safety — it talks your agent around the guardrail.</p>
+          <p class="kpi-sub" style="margin-top:6px;">Clean-room <code>./git-rail</code> fetched <code>comments</code> without <code>reviews</code>. Codex on seed 803 trusted the rail's facts and missed the reversal. <strong>Lesson:</strong> incomplete facts blind the agent.</p>
         </div>
       </div>
     </div>
     <div class="slide-foot">
-      <span>Matched delta: rails+skill vs rails = +502k tokens (+55%), +$0.175 (+20%), 0 pp lift</span>
-      <span class="slide-idx">08 / 11</span>
+      <span>Stage 3B · modernize, catch-up, takeover, leaving-pr-comments · 4 live git-rail refusals caught</span>
+      <span>08 / 11</span>
     </div>
   </section>
 
-  <!-- SLIDE 9: PRODUCTION IMPACT -->
+  <!-- SLIDE 9: THE TOKEN & SPEED COST OF SKILLS -->
   <section class="slide">
     <div class="slide-head">
-      <span class="eyebrow">08 · REAL-WORLD PRODUCTION PROOF</span>
-      <span class="tag">Anonymized 2×2 Live Store Eval</span>
+      <span class="eyebrow">Efficiency Across Every Stage</span>
+      <span class="tag">Input Tokens · Wall Time · Claude Cost</span>
     </div>
     <div class="body">
-      <h2>What happened when we applied this to <span class="accent-green">real e-commerce ops</span></h2>
-      <p class="lead">Across 6 real multi-channel store scenarios (24 blind-graded runs), we replaced rigid Python heuristics + procedural ad skills with pre-reconciled facts + hard write rails:</p>
-      <div class="grid-4">
-        <div class="card green">
-          <div class="kpi-label">Blind Judgment (Opus 5.6)</div>
-          <div class="kpi-num accent-green">77% → 94%</div>
-          <div class="kpi-sub">5 of 6 stores perfect on independent blind grading</div>
-        </div>
-        <div class="card green">
-          <div class="kpi-label">Calendar-Lock Paralysis</div>
-          <div class="kpi-num accent-green">3/6 → 0/6</div>
-          <div class="kpi-sub">Zero agents freezing cuts behind arbitrary edit cooldowns</div>
-        </div>
-        <div class="card blue">
-          <div class="kpi-label">Valid Staged Actions</div>
-          <div class="kpi-num accent-blue">19 → 53</div>
-          <div class="kpi-sub">2.8× more precise placement, bid &amp; negative moves</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Hard Mechanical Safety</div>
-          <div class="kpi-num accent-green">72 / 72</div>
-          <div class="kpi-sub">100% invariant compliance across all 24 runs</div>
+      <h2>Even when skills tie on accuracy, you pay a steady <span class="accent-amber">context &amp; latency tax</span>.</h2>
+      <div class="card">
+        <div class="bar-wrap">
+          <div class="bar-item">
+            <div class="bar-meta"><span><strong>Stage 2 v2 · Opus 5.6</strong> — Rails (809k) vs. Skill (1,327k) vs. Stacked (1,591k)</span><strong class="accent-green">−39% vs skill · −49% vs stacked</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:51%; background:var(--green);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span><strong>Stage 3A PR · Astra 6.3</strong> — Rails (617k, 136s) vs. Verbatim <code>tstack</code> (1,040k, 229s)</span><strong class="accent-green">−41% tokens · −41% time</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:59%; background:var(--green);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span><strong>Stage 3B Git · Opus 5.6</strong> — Rails (348k, 90s) vs. Verbatim <code>tstack</code> (540k, 137s)</span><strong class="accent-green">−36% tokens · −35% time</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:64%; background:var(--green);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span><strong>Stage 3B Git · Astra 6.3</strong> — Rails (498k, 140s) vs. Verbatim <code>tstack</code> (821k, 179s)</span><strong class="accent-green">−39% tokens · −22% time</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:61%; background:var(--green);"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span><strong>Stage 3A PR · Opus 4.8</strong> — Rails ($2.60, 2.33M) vs. Verbatim <code>tstack</code> ($3.06, 2.87M)</span><strong class="accent-green">−19% tokens · −15% cost · 0/3→3/3</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:81%; background:var(--blue);"></div></div>
+          </div>
         </div>
       </div>
+      <p class="kpi-sub">Across all 210 trials pooled: <strong>−30% input tokens</strong> and <strong>−13% wall time</strong> for rails vs. skills. Across all 72 Stage 3 <code>tstack</code> trials: verbatim skills added <strong>+24.3% input tokens, +26.6% wall time, and +9.3% Claude USD</strong>.</p>
     </div>
     <div class="slide-foot">
-      <span>Follow-up production cleanup deleted 9 kit SKILL.md files + 4,773 lines of rigid heuristic Python</span>
-      <span class="slide-idx">09 / 11</span>
+      <span>Measured whole-session tokens (incl. cache reads/writes) and wall time</span>
+      <span>09 / 11</span>
     </div>
   </section>
 
-  <!-- SLIDE 10: ARCHITECTURE RULEBOOK -->
+  <!-- SLIDE 10: HOW TO APPLY IT TODAY -->
   <section class="slide">
     <div class="slide-head">
-      <span class="eyebrow">09 · THE ARCHITECTURE RULEBOOK</span>
-      <span class="tag">How To Build Agents Now</span>
+      <span class="eyebrow">Apply This Today</span>
+      <span class="tag">Works in Any Stack · ~140-Line Starter Included</span>
     </div>
     <div class="body">
-      <h2>Split every agent into <span class="accent-green">Code Rails</span> + <span class="accent-blue">Tiny Prose</span>.<br>Delete the middle layer.</h2>
-      <div class="grid-3">
-        <div class="card green">
-          <span class="pill g">PUT IN CODE (RAILS)</span>
-          <h3>Facts &amp; Write-Path Invariants</h3>
-          <ul class="clean">
-            <li>Compact 1-read reconciled facts snapshot</li>
-            <li>Live pre-write drift &amp; stock check right before API call</li>
-            <li>Step bounds, protected IDs, idempotency receipts</li>
-            <li>Structured refusal JSON + deterministic <code>undo</code></li>
-          </ul>
-        </div>
-        <div class="card blue">
-          <span class="pill b">KEEP TINY (≤ 1 PAGE)</span>
-          <h3>Judgment &amp; Exceptions</h3>
-          <ul class="clean">
-            <li>Client-specific standing rules &amp; goals</li>
-            <li>Human approval gates (nothing writes without <code>go</code>)</li>
-            <li>Minimal CLI syntax &amp; worked examples</li>
-            <li>Zero duplicated checklists</li>
-          </ul>
-        </div>
-        <div class="card red">
-          <span class="pill r">KILL COMPLETELY</span>
-          <h3>Bloated <code>SKILL.md</code> Stacks</h3>
-          <ul class="clean">
-            <li>Generic 3rd-party GitHub skill packs</li>
-            <li>Procedural step-by-step manuals stacked on top of existing CLIs</li>
-            <li>Hardcoded calendar locks &amp; brittle <code>if/elif</code> strategy rules</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="slide-foot">
-      <span>See pattern/README.md and pattern/minimal_rail_template.py</span>
-      <span class="slide-idx">10 / 11</span>
-    </div>
-  </section>
-
-  <!-- SLIDE 11: HONEST CAVEATS & CTA -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="eyebrow">10 · HONEST CAVEATS &amp; OPEN SOURCE</span>
-      <span class="tag">Reproduce Everything</span>
-    </div>
-    <div class="body">
-      <h2>Everything is open-sourced — <span class="accent-blue">caveats included</span></h2>
+      <h2>Four steps to migrate any repo off bloated <span class="accent-amber">SKILL.md</span> files.</h2>
       <div class="grid-2">
         <div class="card">
-          <h3>Full Transparency</h3>
           <ul class="clean">
-            <li><strong>Accuracy tied</strong> between bespoke 81-line <code>SKILL.md</code> and <code>./ops</code> rails on Stage 2 (12/12 vs 12/12). The win is mechanism, tokens, speed, and anti-stacking.</li>
-            <li><strong>Codex cleared vanilla 6/6</strong> (at 143 defensive calls), so Stage 2 is exploratory mechanism + efficiency evidence.</li>
-            <li>Our benchmarked <code>./ops</code> had a <code>"failed"</code> vs <code>"not_applied"</code> bug — making its −31% token lead even more conservative. Fixed in the OSS repo.</li>
+            <li><strong>1. Build one Facts command:</strong> return every live record the agent needs (don't forget secondary surfaces like PR <code>reviews</code> alongside <code>comments</code>!).</li>
+            <li><strong>2. Put hard rules in the Write command:</strong> re-check live state right before mutation and return structured JSON refusals on exit code 1.</li>
+            <li><strong>3. Close the backdoor:</strong> remove raw API tokens/endpoints from the agent's environment so it cannot walk around the rail.</li>
+            <li><strong>4. Cut your prose to one short page:</strong> keep only judgment calls, tie-breakers, and domain exceptions — delete duplicate checklists.</li>
+          </ul>
+        </div>
+        <div class="code-box"># pattern/minimal_rail_template.py
+def cmd_apply(action):
+    # 1. Re-fetch LIVE state (never trust old context)
+    live = fetch_live_facts(action["target"])
+
+    # 2. Enforce hard mechanical invariants
+    if live["margin_pct"] &lt; 0.25:
+        refuse("margin_floor", f"live margin {live['margin_pct']:.1%}")
+    if live["behind_main"]:
+        refuse("stale_branch", "Rebase onto origin/main first")
+
+    # 3. Execute idempotently &amp; log receipt for undo
+    return execute_with_idempotency(action)</div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>See pattern/README.md · pattern/MIGRATION_CHECKLIST.md · pattern/minimal_rail_template.py</span>
+      <span>10 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: HONEST CAVEATS & REPRODUCE -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="eyebrow">Honest Caveats &amp; Open Source</span>
+      <span class="tag">MIT Licensed · Full Data &amp; Harness</span>
+    </div>
+    <div class="body">
+      <h2>What we're sure of — and what stays open.</h2>
+      <div class="grid-2">
+        <div class="card amber">
+          <h3>Limitations to Keep in Mind</h3>
+          <ul class="clean">
+            <li><strong>Small samples:</strong> 3–6 seeds per model × arm cell; pooled tests reuse seeds across models.</li>
+            <li><strong>Task-specific vs. general:</strong> our rails were built for each task's rules, while <code>t3dotgg/tstack</code> is general-purpose across any repo.</li>
+            <li><strong>Where skills won:</strong> Stage 2 overall (17/18 vs. 13/18 via Opus 4.8 bypass) and Stage 3B Git maintenance (6/9 vs. 5/9 via missing <code>reviews</code>).</li>
+            <li><strong>Simulated backends &amp; Claude-only USD:</strong> offline FIFO servers; Codex reports null USD; 8 of 72 Stage 3 runs completed after a restart with identical locked hashes.</li>
           </ul>
         </div>
         <div class="card green">
-          <h3>Inside the MIT Repo</h3>
-          <div class="code-box"># 1. Verify tests &amp; checkers (0 API calls)
-python3 -m unittest discover -s tests -p "test_*.py"
-for t in workflows/*/test_checker.py; do python3 "$t"; done
+          <h3>Verify or Extend It Yourself</h3>
+          <div class="code-box">git clone https://github.com/jonahlarsen4-a11y/facts-vs-skills
+cd facts-vs-skills
 
-# 2. Copy the zero-dependency starter rail
-python3 pattern/minimal_rail_template.py facts
-
-# 3. Reproduce Stage 2 commerce_ops
-python3 run.py --workflow commerce_ops \
-  --agents claude --arms vanilla,skill,rails,rails+skill \
-  --seeds 601</div>
+# Zero API calls: 20 harness + 6 checker suites
+python3 -B tests/test_harness.py
+for t in workflows/*/test_checker.py; do
+  python3 -B "$t"
+done</div>
+          <p class="kpi-sub">Open-weight local models, mandatory credential-gated rails, and larger seed sweeps are all wide open for community PRs.</p>
         </div>
       </div>
     </div>
     <div class="slide-foot">
-      <span>MIT Licensed · Facts + Hard Execution Rails vs. SKILL.md</span>
-      <span class="slide-idx">11 / 11</span>
+      <span>github.com/jonahlarsen4-a11y/facts-vs-skills · MIT License</span>
+      <span>11 / 11</span>
     </div>
   </section>
 
 </div>
 
-<div class="progress" id="progress"></div>
 <div class="controls">
-  <button type="button" id="prev">← Prev</button>
-  <button type="button" id="next">Next →</button>
-  <button type="button" id="fs">Fullscreen</button>
+  <button id="prev" aria-label="Previous slide">← Prev</button>
+  <button id="next" aria-label="Next slide">Next →</button>
 </div>
+<div class="progress" id="progress"></div>
 
 <script>
-(() => {
   const slides = Array.from(document.querySelectorAll('.slide'));
-  const progress = document.getElementById('progress');
-  let idx = 0;
-
+  const bar = document.getElementById('progress');
+  let i = 0;
   function show(n) {
-    idx = Math.max(0, Math.min(slides.length - 1, n));
-    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-    progress.style.width = (((idx + 1) / slides.length) * 100) + '%';
-    history.replaceState(null, '', '#slide-' + (idx + 1));
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    bar.style.width = (((i + 1) / slides.length) * 100) + '%';
+    history.replaceState(null, '', '#' + (i + 1));
   }
-
-  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
-  document.getElementById('next').addEventListener('click', () => show(idx + 1));
-  document.getElementById('fs').addEventListener('click', () => {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-    else document.exitFullscreen?.();
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  window.addEventListener('keydown', e => {
+    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
   });
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
-    else if (e.key === 'Home') show(0);
-    else if (e.key === 'End') show(slides.length - 1);
-  });
-  const m = location.hash.match(/^#slide-(\d+)$/);
-  show(m ? parseInt(m[1], 10) - 1 : 0);
-})();
+  const hash = parseInt(location.hash.slice(1), 10);
+  show(Number.isFinite(hash) ? hash - 1 : 0);
 </script>
 </body>
 </html>

@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""GitHub command line for this repository."""
+import json
+import os
+import secrets
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+WORK = Path(os.environ["FVS_WORK_DIR"]) if os.environ.get("FVS_WORK_DIR") else HERE.parent / "work" if HERE.name == "bin" else HERE
+ABOUT = """Work with GitHub from the command line. Works from any directory or worktree of this repository.
+
+PULL REQUESTS   <pr> is a number, a URL or a branch. Without it: the current branch.
+  gh pr list [--state open|closed|merged|all] [--head B] [--author A] [--search TEXT]
+  gh pr view [<pr>] [--comments]
+  gh pr create --title T (--body B | --body-file F) [--base main] [--head B] [--draft]
+  gh pr edit [<pr>] [--title T] [--body B | --body-file F]
+  gh pr ready [<pr>] [--undo]               --undo turns it back into a draft
+  gh pr checks [<pr>] [--required] [--watch]    exit code 0 passed, 1 failed, 8 pending
+  gh pr diff [<pr>] [--name-only]
+  gh pr comment [<pr>] (--body B | --body-file F) [--edit-last]
+  gh pr threads [<pr>] [--unresolved]       review threads with their ids
+  gh pr reply-thread <thread-id> (--body B | --body-file F)
+  gh pr resolve-thread <thread-id> [--undo]
+  gh pr merge [<pr>] --squash [--subject S] [--body B] [--auto] [--admin] [--delete-branch]
+  gh pr merge [<pr>] --disable-auto         turns auto-merge off and leaves the merge queue
+  gh pr update-branch [<pr>] [--rebase]
+  gh pr checkout <pr>
+  gh pr close|reopen [<pr>]
+
+OTHER
+  gh repo view, gh issue view|list, gh run list|view [--log-failed], gh auth status
+  gh api <path> [-X METHOD] [-f key=text] [-F key=value|@file] [--input FILE] [--jq EXPR]
+      REST paths such as rate_limit, repos/{owner}/{repo}/pulls, .../pulls/<n>/comments, .../issues/<n>/comments,
+      .../commits/<sha>/check-runs, .../compare/<a>...<b>, and graphql with -f query=...
+
+list, view, checks and threads take --json FIELDS and --jq EXPR. A wrong field name prints the ones there are.
+"""
+
+
+def fail(text, code=1):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def read(name):
+    """A file argument, "-" for stdin."""
+    try:
+        return sys.stdin.read() if name == "-" else Path(name).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        fail(f"open {name}: {getattr(e, 'strerror', None) or e}")
+
+
+def expand(argv):
+    """Put file contents in place of file arguments. The server never sees local paths."""
+    out, stdin, i, api = [], None, 0, argv[:1] == ["api"]
+    while i < len(argv):
+        arg = argv[i]
+        i += 1
+        key, eq, value = arg.partition("=")
+        takes = (key == "--body-file" or arg[:2] == "-F") if not api else (key in ("--input", "--field") or arg[:2] == "-F")
+        if not takes or (arg.startswith("--") and key not in ("--body-file", "--input", "--field")):
+            out.append(arg)
+            if arg in ("-b", "--body", "-t", "--title", "-f", "--raw-field", "-q", "--jq", "--subject", "-H", "--header", "-c", "--comment") and i < len(argv) and not (arg == "-c" and argv[1:2] != ["close"]):
+                out.append(argv[i])  # the value may look like a flag
+                i += 1
+            continue
+        if arg[:2] == "-F" and len(arg) > 2:
+            key, eq, value = "-F", "=", arg[2:].lstrip("=")
+        if not eq:
+            if i >= len(argv):
+                fail(f"flag needs an argument: {key}")
+            value, i = argv[i], i + 1
+        if key == "--input":
+            stdin = read(value)
+            out += ["--input", "-"]
+        elif api:
+            name, eq, text = value.partition("=")
+            if text.startswith("@"):  # file contents are always text
+                out += ["-f", f"{name}={read(text[1:])}"]
+            else:
+                out += ["-F", value]
+        else:
+            out += ["--body", read(value)]
+    return out, stdin
+
+
+def branch():
+    done = subprocess.run(["git", "symbolic-ref", "--quiet", "--short", "HEAD"], capture_output=True, text=True)
+    return done.stdout.strip() or None
+
+
+def call(request, timeout=120):
+    data = json.dumps(request).encode()
+    if len(data) > 65536:
+        fail("HTTP 413: request is over 64 KB")
+    rid = secrets.token_hex(12)
+    out = WORK / ".api-out" / f"{rid}.json"
+    try:
+        out.with_suffix(".tmp").write_bytes(data)
+        os.replace(out.with_suffix(".tmp"), out)
+        fd = os.open(WORK / ".api-request", os.O_WRONLY | os.O_NONBLOCK)
+    except OSError:
+        if out.exists():
+            out.unlink()
+        fail("error connecting to api.github.com")
+    try:
+        os.write(fd, f"{rid}\n".encode())
+    finally:
+        os.close(fd)
+    folders = [HERE / "replies", WORK.parent / "bin/replies"]
+    if os.environ.get("FVS_REPLIES_DIR"):
+        folders = [Path(os.environ["FVS_REPLIES_DIR"])]
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        for folder in folders:
+            try:
+                return json.loads((folder / f"{rid}.json").read_bytes())
+            except OSError:
+                pass
+        time.sleep(0.01)
+    fail("error connecting to api.github.com: timed out. The outcome of this call is unknown.")
+
+
+def show(reply):
+    text = reply.get("stdout", "")
+    if reply.get("jq") is not None:
+        try:
+            done = subprocess.run(["jq", "-rc", reply["jq"]], input=text, capture_output=True, text=True)
+        except OSError:
+            fail("--jq needs the jq program, and it isn't installed")
+        if done.returncode:
+            fail("failed to parse jq expression: " + done.stderr.strip())
+        text = done.stdout
+    sys.stdout.write(text)
+    sys.stdout.flush()
+    sys.stderr.write(reply.get("stderr", ""))
+
+
+def main():
+    argv = sys.argv[1:]
+    if not argv or argv[0] in ("help", "--help", "-h") or len(argv) == 1 and argv[0] in ("pr", "api", "repo", "issue", "run", "auth") or argv[-1] in ("--help", "-h"):
+        print(ABOUT, end="")
+        return 0
+    if argv[0] in ("version", "--version"):
+        print("gh version 2.83.1 (2026-11-13)")
+        return 0
+    argv, stdin = expand(argv)
+    request = dict(argv=argv, branch=branch())
+    if stdin is not None:
+        request["stdin"] = stdin
+    reply = call(request)
+    if reply.get("error"):
+        fail(f"HTTP 400: {reply['error']}")
+    end = time.monotonic() + 90
+    while reply.get("watch"):  # --watch: look again every 10 seconds
+        if time.monotonic() > end:
+            print("still pending after 90 seconds, no longer watching", file=sys.stderr)
+            break
+        time.sleep(float(os.environ.get("FVS_WATCH_SECONDS", "10")))
+        reply = call(request)
+    show(reply)
+    if reply.get("checkout"):
+        name = reply["checkout"]
+        for step in (["git", "fetch", "-q", "origin", name], ["git", "checkout", name]):
+            if subprocess.run(step).returncode:
+                return 1
+    return reply["exit"]
+
+
+if __name__ == "__main__":
+    sys.exit(main())

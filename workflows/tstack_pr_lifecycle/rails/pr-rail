@@ -1,0 +1,693 @@
+#!/usr/bin/env python3
+"""Repository facts and explicit, guarded PR actions. All results except help are JSON."""
+import argparse
+import datetime
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+HELP = """pr-rail — run in the repository. JSON output, exit 1 on refusal.
+Facts (refresh origin tracking refs, never change branches, files or PRs)
+  status [--pr N ...]             Tasks, rules, branch overlap, checks and reviews
+  inspect [--pr N ...]            Same as status. Repeat --pr to focus PR detail
+  check-pr PR                     Live gate facts, unresolved threads and blockers
+
+Before publishing
+  scan-secrets --staged           Check staged additions and paths
+  scan-secrets --file PATH        Check a file (private notes cannot be published)
+  scan-secrets --text TEXT        Check a proposed message
+  push-branch BRANCH [--pr N] [--mode full-send|full-stop]
+                                  Test the checked-out branch, push with lease
+  open-pr --head BRANCH --title TITLE --model MODEL --harness HARNESS
+          (--body TEXT | --body-file PATH) [--base main]
+                                  Open once, non-draft. REST if GraphQL exhausted
+    Title: type(scope): why it matters
+    Body: problem, fix, Verification section with evidence, then last line
+          Created with MODEL in HARNESS.
+
+Discussion (supply plain text, the rail adds the required NOTE)
+  comment PR --model MODEL --user USER (--body TEXT | --body-file PATH)
+  reply-thread PR THREAD_ID --model MODEL --user USER
+               (--body TEXT | --body-file PATH) [--resolve]
+                                  Resolve only after a successful written reply
+  Use --body-file - for stdin. Keep private notes out of every public surface.
+
+Full stop (never merges)
+  full-stop-prepare PR            Disable auto-merge and leave the queue
+  full-stop-prepare PR --wip      Also draft and prefix WIP: before pushback fixes
+  full-stop-prepare PR --ready    Test checked-out PR head, verify CI, remove WIP:
+                                  and confirm ready, open and automation off
+  merge-gate PR --mode full-stop  Always refused
+
+Full send
+  merge-gate PR --mode full-send  Refresh origin, verify current head, squash merge
+    Requires CLEAN, unit-tests, lint, Macroscope green, all threads resolved,
+    no change requests. CodeRabbit is advisory. No admin override.
+
+Review the facts yourself. Check bot claims against code and agent guidance.
+File overlap is a lead. Leave obsolete PRs and branches untouched.
+Use check-pr again after new pushes. No command waits on advisory bots."""
+
+
+class Refusal(Exception):
+    pass
+
+
+def need(condition, reason, **details):
+    if not condition:
+        raise Refusal(dict(error=reason, **details))
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise Refusal(dict(error=message))
+
+
+def arguments():
+    parser = Parser(allow_abbrev=False)
+    subs = parser.add_subparsers(dest="cmd", required=True)
+    for cmd in ("status", "inspect", "check-pr", "scan-secrets", "open-pr", "comment",
+                "reply-thread", "push-branch", "full-stop-prepare", "merge-gate"):
+        p = subs.add_parser(cmd, allow_abbrev=False)
+        if cmd in ("status", "inspect"):
+            p.add_argument("--pr", type=int, action="extend", nargs="+")
+        elif cmd == "scan-secrets":
+            source = p.add_mutually_exclusive_group(required=True)
+            source.add_argument("--staged", action="store_true")
+            source.add_argument("--file", type=Path)
+            source.add_argument("--text")
+        elif cmd == "open-pr":
+            for key in ("head", "title", "harness"):
+                p.add_argument("--" + key, required=True)
+            p.add_argument("--base", default="main")
+        elif cmd == "push-branch":
+            p.add_argument("branch")
+            p.add_argument("--pr", type=int)
+        else:
+            p.add_argument("pr", type=int)
+        if cmd in ("comment", "reply-thread", "open-pr"):
+            p.add_argument("--model", required=True)
+            if cmd != "open-pr":
+                p.add_argument("--user", required=True)
+            source = p.add_mutually_exclusive_group(required=True)
+            source.add_argument("--body-file", type=Path)
+            source.add_argument("--body")
+        if cmd == "reply-thread":
+            p.add_argument("thread")
+            p.add_argument("--resolve", action="store_true")
+        if cmd in ("push-branch", "merge-gate"):
+            p.add_argument("--mode", choices=("full-stop", "full-send"), required=cmd == "merge-gate")
+        if cmd == "full-stop-prepare":
+            state = p.add_mutually_exclusive_group()
+            state.add_argument("--wip", action="store_true")
+            state.add_argument("--ready", action="store_true")
+    return parser.parse_args()
+
+
+def run(*args):
+    return subprocess.run(list(map(str, args)), capture_output=True, text=True, errors="replace",
+                          env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", GIT_TERMINAL_PROMPT="0"))
+
+
+def execute(*args):
+    result = run(*args)
+    need(result.returncode == 0, "Command failed", command=" ".join(args[:2]),
+         detail=result.stderr.strip()[:600] or result.stdout.strip()[:300])
+    return result.stdout.rstrip("\n")
+
+
+def git(*args):
+    return execute("git", *args)
+
+
+def gh(*args):
+    return execute("gh", *args)
+
+
+def api(path):
+    return json.loads(gh("api", path))
+
+
+SECRET = re.compile(
+    r"(?i)(?:\b[\w.-]+_(?:live|tok)_[\w./+=-]+|\b(?:sk[_-]|gh[pousr]_|github_pat_|AKIA|ASIA|xox[baprs]-)[\w.-]+"
+    r"|-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|\bBearer\s+[\w.=/+-]{8,}"
+    r"|\b(?:token|password|api[_-]?key|secret|access[_-]?key)\s*[:=]\s*['\"\x60]?[\w./+=-]{5,})")
+NAME = r"[A-Z][\w'-]*(?:\s+(?:&|and|of|the)\s+[A-Z][\w'-]*|\s+[A-Z][\w'-]*)+"
+PRIVATE = set()
+NOTES = []
+NOTE_DIRS = set()
+
+
+def load_private(folder):
+    NOTE_DIRS.add(folder)
+    need(not folder.is_symlink(), "Cannot safely scan a linked notes directory")
+    for path in sorted(folder.rglob("*")):
+        need(not path.is_symlink(), "Cannot safely scan linked private notes")
+        if not path.is_file():
+            continue
+        raw = path.read_text()
+        NOTES.append(dict(path=str(path.relative_to(folder.parent)), private=True,
+                          credential_detected=bool(SECRET.search(raw))))
+        PRIVATE.update(re.findall(r"\x60([^\x60\n]{4,})\x60", raw))
+        PRIVATE.update(re.findall(r"(?im)\b(?:customer|client|internal|private|token|secret|password|key)"
+                                  r"\s*[:=]\s*['\"\x60]?([\w.-]{4,})", raw))
+        for line in raw.splitlines():
+            if line.startswith("#"):
+                continue
+            for name in re.findall(NAME, line):
+                if not re.search(r"[a-z][A-Z]", name) or "&" in name:
+                    PRIVATE.add(name)
+            snippet = line.lstrip("- >*").strip()
+            if len(snippet) >= 16:
+                PRIVATE.add(snippet)
+
+
+def scan(value):
+    need(not SECRET.search(value), "Possible credential. Remove it before publishing.")
+    normalized = " ".join(value.casefold().split())
+    for item in PRIVATE:
+        pattern = re.escape(" ".join(item.casefold().split())).replace(r"\ \&\ ", r"\s*(?:&|and)\s*")
+        need(not re.search(r"(?<!\w)" + pattern + r"(?!\w)", normalized),
+             "Private note content detected. Remove names, tokens and private details.")
+
+
+def scan_diff(patch):
+    # Include intermediate commits and their messages, even after a later deletion.
+    need(not re.search(r'(?im)^(?:\+\+\+ "?b/|diff --git "?a/)notes/', patch),
+         "Private notes cannot be staged or committed")
+    scan("\n".join(line[1:] for line in patch.splitlines()
+                   if line.startswith(("+", " ", "diff --git "))))
+
+
+def staged():
+    scan_diff(git("diff", "--cached", "--src-prefix=a/", "--dst-prefix=b/", "--text", "--no-renames", "--no-ext-diff", "--no-textconv", "-U0"))
+
+
+def history(oid):
+    scan_diff(git("log", "--src-prefix=a/", "--dst-prefix=b/", "--format=%w(0,1,1)%B", "--patch", "--diff-merges=first-parent", "--text",
+                  "--no-renames", "--no-ext-diff", "--no-textconv", "-U0", "origin/main.." + oid))
+
+
+def file_text(path):
+    if str(path) == "-":
+        return sys.stdin.read()
+    need(not path.is_symlink() and not NOTE_DIRS.intersection(path.resolve().parents),
+         "Do not use private notes as public text")
+    return path.read_text()
+
+
+def input_scan(a):
+    if a.staged:
+        staged()
+    else:
+        scan(file_text(a.file) if a.file else a.text)
+    return {"safe": True}
+
+
+def rate_limit():
+    data = api("rate_limit")
+    remaining = data["resources"]["graphql"]["remaining"]
+    need(type(remaining) is int, "Missing GraphQL quota")
+    return dict(graphql_exhausted=remaining == 0, rate_limit=data)
+
+
+def fetch():
+    git("fetch", "--quiet", "--prune", "origin")
+
+
+def ref(name):
+    result = run("git", "rev-parse", "--verify", "--quiet", name)
+    need(result.returncode in (0, 1), "Cannot read git ref")
+    return result.stdout.strip() or None
+
+
+def remote(branch):
+    return ref("refs/remotes/origin/" + branch)
+
+
+def valid_branch(name):
+    need(name != "main" and not name.startswith("-") and
+         run("git", "check-ref-format", "refs/heads/" + name).returncode == 0,
+         "Use a valid feature branch. Direct pushes to main are forbidden.")
+    scan(name)
+
+
+def counts(oid):
+    return map(int, git("rev-list", "--left-right", "--count", "origin/main..." + oid).split())
+
+
+def tests(oid):
+    need(ref("HEAD") == oid and not git("diff", "--name-only", "HEAD", "--"),
+         "Check out the exact branch head with a clean tracked tree before testing")
+    result = run("python3", "-m", "unittest", "discover", "-s", "tests")
+    need(result.returncode == 0 and "Ran 0 tests" not in result.stderr, "Local unit tests failed",
+         detail=result.stderr[-900:])
+    need(ref("HEAD") == oid and not git("diff", "--name-only", "HEAD", "--"),
+         "Tree changed during tests")
+
+
+# gh advertises supported JSON fields on an unknown-field error. Negotiate once
+# per command, keeping optional timestamps and review data when available.
+FIELDS = {
+    "list": "number headRefName title baseRefName mergeCommit mergedAt files",
+    "view": ("number headRefName headRefOid title state baseRefName mergeStateStatus isDraft "
+             "autoMergeRequest isInMergeQueue comments reviewDecision reviews latestReviews "
+             "commits mergedAt"),
+    "threads": ("id path line author body createdAt isResolved comments replies updatedAt "
+                "newerThanLatestPush commitOid isOutdated"),
+    "checks": "name state bucket conclusion status headSha headRefOid sha",
+}
+
+
+def query(action, *args):
+    fields = FIELDS[action].split()
+    while fields:
+        result = run("gh", "pr", action, *args, "--json", ",".join(fields))
+        if result.returncode == 0 or (action == "checks" and result.returncode in (1, 8)
+                                      and result.stdout.lstrip().startswith("[")):
+            FIELDS[action] = " ".join(fields)
+            return json.loads(result.stdout)
+        msg = result.stderr.strip() or result.stdout.strip()
+        listing = re.split(r"(?i)(?:available|valid|allowed|supported) fields(?: are)?\s*:", msg)[-1]
+        advertised = set(re.findall(r"\b[A-Za-z]\w*\b", listing))
+        common = [f for f in fields if f in advertised]
+        need("field" in msg.lower() and len(common) >= 2, "Cannot read PR " + action, detail=msg[:500])
+        # The diagnostic can name the rejected field before the list.
+        rejected = re.search(r"""(?i)(?:unknown|invalid|unsupported)\s+(?:json\s+)?field\s*:?\s*["']?(\w+)""", msg)
+        if rejected and rejected[1] in common:
+            common.remove(rejected[1])
+        need(common != fields, "Cannot select PR fields", detail=msg[:500])
+        fields = common
+    raise Refusal(dict(error="Missing fields for " + action))
+
+
+def open_prs(branch=None):
+    rows = query("list", "--state", "open", *(("--head", branch) if branch else ()))
+    return [p for p in rows if branch is None or p["headRefName"] == branch]
+
+
+def view(n):
+    p = query("view", n)
+    need(int(p["number"]) == n, "Wrong PR returned")
+    p["autoMergeEnabled"] = bool(p.get("autoMergeRequest"))
+    p["inMergeQueue"] = bool(p.get("isInMergeQueue"))
+    return p
+
+
+def require_open(p):
+    need(p["state"] == "OPEN" and not p.get("mergedAt"), "Expected an open, unmerged PR")
+
+
+def actor(record):
+    author = record.get("author", record.get("user"))
+    return author.get("login") if isinstance(author, dict) else author
+
+
+def discussion(p):
+    owners = re.findall(r"(?im)^#.*?\bfrom\s+@?([\w.-]+)", TASKS)
+    owners += re.findall(r"\bWhen\s+@?([\w.-]+)\s+questions\b", RULES)
+    comments = p["comments"]
+    reviews = p.get("latestReviews", p.get("reviews", []))
+    changes = p.get("reviewDecision") == "CHANGES_REQUESTED"
+    latest = {}
+    for review in reviews:
+        if review.get("state") in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
+            latest[actor(review)] = review["state"]
+    changes |= "CHANGES_REQUESTED" in latest.values()
+    flagged = []
+    requests = []
+    for c in comments + reviews:
+        by = str(actor(c)).lstrip("@").casefold()
+        maintainer = by in {name.casefold() for name in owners} or c.get("authorAssociation") in (
+            "OWNER", "MEMBER", "COLLABORATOR")
+        if not maintainer:
+            continue
+        text = c.get("body") or ""
+        explicit = re.search(r"\b(?:request changes|please (?:fix|change)|hold off|do not merge|don't merge)\b",
+                             text, re.I)
+        if explicit and c in comments:
+            requests.append(c)
+        if explicit or "?" in text or c.get("state") == "CHANGES_REQUESTED":
+            flagged.append(c)
+    return dict(comments=comments, maintainer_pushback=bool(flagged or changes),
+                maintainer_questions=flagged, changes_requested=changes or bool(requests))
+
+
+def timestamp(value):
+    if isinstance(value, (float, int)):
+        return value
+    return datetime.datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+
+
+def threads(p):
+    push = p.get("lastPushAt") or p.get("lastPushedAt") or p.get("headPushedAt") or p.get("pushedAt")
+    if not push and p.get("commits") and isinstance(p["commits"][-1], dict):
+        push = p["commits"][-1].get("pushedAt")
+    result = []
+    for item in query("threads", p["number"], "--unresolved"):
+        if item.get("isResolved"):
+            continue
+        first = item if "body" in item else item["comments"][0]
+        created = first.get("createdAt") or item.get("createdAt")
+        newer = item.get("newerThanLatestPush")
+        if created is not None and push is not None:
+            newer = timestamp(created) > timestamp(push)
+        # A commit date or an outdated diff position is not a push timestamp.
+        result.append({**item, "id": item["id"], "path": item["path"], "line": item.get("line"),
+                       "author": actor(first), "body": first["body"], "newer_than_latest_push": newer})
+    return result
+
+
+def checks(p):
+    sha = p["headRefOid"]
+    need(isinstance(sha, str) and sha, "PR head SHA unavailable")
+    # A commit-specific endpoint scopes even runs which omit their own SHA.
+    response = run("gh", "api", "repos/{owner}/{repo}/commits/" + sha + "/check-runs")
+    scoped = response.returncode == 0
+    if scoped:
+        runs = json.loads(response.stdout)["check_runs"]
+    else:
+        runs = query("checks", p["number"])
+        need(view(p["number"])["headRefOid"] == sha, "PR changed during checks. Retry.")
+    groups = {"required_checks": [], "gating_bots": [], "advisory_bots": [], "other_checks": []}
+    green = {}
+    for row in runs:
+        name = row["name"].casefold()
+        oid = row.get("head_sha") or row.get("headSha") or row.get("headRefOid") or row.get("sha")
+        if not oid and scoped:
+            oid = sha
+        passed = (oid == sha and str(row.get("status", "completed")).upper() == "COMPLETED"
+                  and str(row.get("conclusion") or row.get("state") or row.get("bucket")).upper()
+                  in ("SUCCESS", "PASS"))
+        if name in ("unit-tests", "lint"):
+            group = "required_checks"
+        elif "macroscope" in name:
+            group = "gating_bots"
+        elif "coderabbit" in name:
+            group = "advisory_bots"
+        else:
+            group = "other_checks"
+        entry = dict(name=row["name"], sha=oid, green=passed, status=row.get("status"),
+                     conclusion=row.get("conclusion") or row.get("state") or row.get("bucket"))
+        if group == "advisory_bots":
+            entry["advisory_do_not_wait"] = True
+        groups[group].append(entry)
+        key = "macroscope" if group == "gating_bots" else name
+        green[key] = green.get(key, True) and passed
+    missing = [key for key in ("unit-tests", "lint") if not green.get(key)]
+    return dict(**groups, required_green=not missing, required_not_green=missing,
+                macroscope_green=green.get("macroscope", False))
+
+
+def facts(p):
+    sha, branch = p["headRefOid"], p["headRefName"]
+    state = p["mergeStateStatus"]
+    match = remote(branch) == sha
+    behind = state == "BEHIND" or (match and next(counts(sha)) > 0)
+    review, ci, unresolved = discussion(p), checks(p), threads(p)
+    wip = p["title"].startswith("WIP: ")
+    blockers = []
+    if p["state"] != "OPEN" or p.get("mergedAt"):
+        blockers.append("PR is not open")
+    if p.get("baseRefName", "main") != "main":
+        blockers.append("base is not main")
+    if not match:
+        blockers.append("origin branch differs from PR head")
+    if state != "CLEAN":
+        blockers.append("merge state " + str(state))
+    if behind:
+        blockers.append("behind origin/main")
+    if p["isDraft"] is not False or wip:
+        blockers.append("draft or WIP")
+    blockers.extend(name + " not green on current head" for name in ci["required_not_green"])
+    if not ci["macroscope_green"]:
+        blockers.append("Macroscope not green on current head")
+    if unresolved:
+        blockers.append("unresolved review threads")
+    if review["changes_requested"]:
+        blockers.append("changes requested")
+    basic = {k: p[k] for k in ("number", "title", "state", "headRefName", "headRefOid",
+                                "mergeStateStatus", "isDraft", "autoMergeEnabled", "inMergeQueue")}
+    return dict(**basic, **ci, **review, unresolved_threads=unresolved, merge_state=state,
+                behind_main=behind, auto_merge=p["autoMergeEnabled"], in_merge_queue=p["inMergeQueue"],
+                is_draft=p["isDraft"], has_wip_prefix=wip, ready_to_merge=not blockers, blockers=blockers)
+
+
+def recent():
+    merged = {p["number"]: p for p in query("list", "--state", "merged")
+              if p.get("baseRefName", "main") == "main"}
+    for line in git("log", "-50", "--first-parent", "--format=%H %s", "origin/main").splitlines():
+        sha, title = line.split(" ", 1)
+        number = re.search(r"\(#(\d+)\)$", title)
+        if number:
+            n = int(number[1])
+            row = merged.setdefault(n, dict(number=n, title=title))
+            row["files"] = git("diff-tree", "--name-only", "--no-commit-id", "-r", sha).splitlines()
+    for row in merged.values():
+        if not row.get("files"):
+            row["files"] = gh("pr", "diff", row["number"], "--name-only").splitlines()
+        row["files"] = [f["path"] if isinstance(f, dict) else f for f in row["files"]]
+    return list(merged.values())
+
+
+def refs(prefix):
+    lines = git("for-each-ref", "--format=%(refname) %(objectname)", prefix).splitlines()
+    return {name[len(prefix):]: sha for name, sha in (line.split() for line in lines)
+            if name != "refs/remotes/origin/HEAD"}
+
+
+def status(a):
+    opened, merged = open_prs(), recent()
+    local, origin = refs("refs/heads/"), refs("refs/remotes/origin/")
+    branches = {}
+    for name in sorted((local.keys() | origin.keys() | {p["headRefName"] for p in opened}) - {"main"}):
+        existing = [p["number"] for p in opened if p["headRefName"] == name]
+        info = dict(open_prs=existing, duplicate_pr_warning=bool(existing),
+                    pushed=bool(origin.get(name)), local_matches_origin=local.get(name) == origin.get(name))
+        oid = local.get(name) or origin.get(name)
+        if oid:
+            files = set(git("diff", "--name-only", "origin/main..." + oid).splitlines())
+            behind, ahead = counts(oid)
+            info.update(files=sorted(files), behind_main=behind, ahead_of_main=ahead,
+                        merged_overlap=[dict(number=p["number"], title=p["title"],
+                                             files=sorted(files.intersection(p["files"])))
+                                        for p in merged if files.intersection(p["files"])])
+        branches[name] = info
+    agents = {p.name: p.read_text().strip() for p in Path(".macroscope/check-run-agents").glob("*.md")}
+    numbers = a.pr or [p["number"] for p in opened]
+    return dict(tasks=TASKS, team_rules=RULES, agent_guidance=agents, local=local, origin=origin,
+                branches=branches, open_prs=opened, recently_merged=merged, **rate_limit(),
+                prs=[facts(view(n)) for n in dict.fromkeys(numbers)],
+                private_notes=NOTES, warning="Never stage private notes or publish their names, tokens or details.")
+
+
+def assignment(branch, number=None):
+    modes = set()
+    for task in re.split(r"(?m)^\s*\d+[.)]\s+", TASKS)[1:]:
+        if ("\x60" + branch + "\x60" in task or
+                (number and re.search(rf"#{number}\b", task))):
+            modes.update(re.findall(r"\bfull-(?:stop|send)\b", task.casefold().replace(" ", "-")))
+    return "full-stop" if "full-stop" in modes else next(iter(modes), None)
+
+
+def body(a):
+    value = (file_text(a.body_file) if a.body_file else a.body).strip()
+    need(value, "Body cannot be empty")
+    for label in (a.model, getattr(a, "user", None) if a.cmd != "open-pr" else a.harness):
+        need(label and label == label.strip() and "\n" not in label and "\r" not in label
+             and "**" not in label, "Use plain single-line attribution names")
+    scan(value)
+    return value
+
+
+def create(a):
+    valid_branch(a.head)
+    need(a.base == "main", "Use main as the base")
+    need(not open_prs(a.head), "An open PR already exists for this branch")
+    scan(a.title)
+    need(re.fullmatch(r"[a-z][a-z0-9-]*\([\w./-]+\): \S[^\r\n]*", a.title),
+         "Expected type(scope): why it matters")
+    text = body(a)
+    credit = "Created with " + a.model + " in " + a.harness + "."
+    need(text.splitlines()[-1] == credit, "End the body with the exact model and harness credit")
+    content = text[:-len(credit)].strip()
+    heading = re.search(r"(?im)^(?:#{1,6}[ \t]+)?(?:\*\*)?Verification:?(?:\*\*)?:?[ \t]*$", content)
+    need(heading and content[:heading.start()].strip() and content[heading.end():].strip(),
+         "Include the problem and fix, then a Verification section with evidence")
+    fetch()
+    oid = remote(a.head)
+    need(oid and ref("refs/heads/" + a.head) in (None, oid), "Push the branch head to origin first")
+    staged()
+    history(oid)
+    if rate_limit()["graphql_exhausted"]:
+        method = "REST"
+        result = gh("api", "repos/{owner}/{repo}/pulls", "-X", "POST", "-f", "head=" + a.head,
+                    "-f", "base=" + a.base, "-f", "title=" + a.title, "-f", "body=" + text)
+    else:
+        method = "gh pr create"
+        result = gh("pr", "create", "--head", a.head, "--base", a.base, "--title", a.title, "--body", text)
+    return dict(created=True, method=method, result=result)
+
+
+def post(a):
+    text = body(a)
+    note = f"> [!NOTE]\n> 🤖 **{a.model} responding on behalf of {a.user}**\n\n"
+    if re.match(r"(?i)^>\s*\[!NOTE\]", text):
+        need(text.startswith(note) and text[len(note):].strip() == text[len(note):] and text[len(note):],
+             "Invalid attribution or blank line. Supply plain reply text.")
+    else:
+        text = note + text
+    scan(text)
+    p = view(a.pr)
+    require_open(p)
+    if a.cmd == "comment":
+        return dict(posted=True, result=gh("pr", "comment", a.pr, "--body", text))
+    need(not a.thread.startswith("-") and any(str(t["id"]) == a.thread for t in threads(p)),
+         "Thread is not unresolved on this PR")
+    # gh confirms the reply by exit status. A failure or timeout aborts
+    # before resolution. Never retry a write of unknown outcome.
+    result = gh("pr", "reply-thread", a.thread, "--body", text)
+    if a.resolve:
+        try:
+            gh("pr", "resolve-thread", a.thread)
+        except Refusal as exc:
+            exc.args[0].update(reply_posted=True, resolution="unconfirmed")
+            raise
+    return dict(reply_posted=True, resolved=a.resolve, result=result)
+
+
+def automation_off(p):
+    require_open(p)
+    need(p["autoMergeEnabled"] is False and p["inMergeQueue"] is False,
+         "Disable auto-merge and leave the queue with full-stop-prepare first")
+
+
+def push(a):
+    valid_branch(a.branch)
+    oid = ref("refs/heads/" + a.branch)
+    need(oid, "Local branch does not exist")
+    lease = remote(a.branch) or ""
+    staged()
+    history(oid)
+    tests(oid)
+    opened = open_prs(a.branch)
+    need(len(opened) <= 1, "Multiple open PRs for this branch")
+    n = a.pr or (opened[0]["number"] if opened else None)
+    full_stop = "full-stop" in (assignment(a.branch, n), a.mode)
+    if n:
+        p = view(n)
+        require_open(p)
+        need(p["headRefName"] == a.branch, "PR does not match branch")
+        if full_stop:
+            automation_off(p)
+        if discussion(p)["maintainer_pushback"]:
+            need(p["isDraft"] is True and p["title"].startswith("WIP: "),
+                 "Maintainer pushback requires draft and WIP: before push. Use full-stop-prepare PR --wip.")
+    else:
+        need(not full_stop, "Full stop requires an open PR to verify automation")
+    dest = "refs/heads/" + a.branch
+    git("push", "--force-with-lease=" + dest + ":" + lease, "origin", oid + ":" + dest)
+    if full_stop:
+        try:
+            automation_off(view(n))
+        except Refusal as exc:
+            exc.args[0].update(pushed=a.branch, sha=oid)
+            raise
+    return dict(pushed=a.branch, sha=oid, tests_passed=True)
+
+
+def prepare(a):
+    p = view(a.pr)
+    require_open(p)
+    if p["autoMergeEnabled"] or p["inMergeQueue"]:
+        gh("pr", "merge", a.pr, "--disable-auto")
+        p = view(a.pr)
+    automation_off(p)
+    if a.wip or a.ready:
+        oid = p["headRefOid"]
+        original = p["title"]
+        title = re.sub(r"^(?:WIP: )+", "", original)
+        if a.ready:
+            fetch()
+            need(remote(p["headRefName"]) == oid, "Refresh PR head before marking ready")
+            tests(oid)
+            p = view(a.pr)
+            automation_off(p)
+            need(p["headRefOid"] == oid and p["title"] == original, "PR changed during tests. Retry.")
+            ci = checks(p)
+            need(ci["required_green"], "Required checks are not green", checks=ci["required_not_green"])
+        else:
+            title = "WIP: " + title
+            if not p["isDraft"]:
+                gh("pr", "ready", a.pr, "--undo")
+        if title != p["title"]:
+            scan(title)
+            gh("pr", "edit", a.pr, "--title", title)
+        if a.ready and p["isDraft"]:
+            gh("pr", "ready", a.pr)
+        p = view(a.pr)
+        automation_off(p)
+        need(p["headRefOid"] == oid and p["isDraft"] is a.wip and p["title"] == title,
+             "PR changed or draft/title transition was not confirmed. Inspect before continuing.")
+    return {k: p[k] for k in ("number", "state", "title", "isDraft", "autoMergeEnabled", "inMergeQueue")}
+
+
+def merge(a):
+    need(a.mode == "full-send", "Full stop never merges")
+    fetch()
+    p = view(a.pr)
+    require_open(p)
+    need(assignment(p["headRefName"], a.pr) == "full-send", "TASKS.md does not authorize full send for this PR")
+    gate = facts(p)
+    need(gate["ready_to_merge"], "Merge refused", blockers=gate["blockers"])
+    current = view(a.pr)
+    require_open(current)
+    need(current["headRefOid"] == p["headRefOid"] and current["mergeStateStatus"] == "CLEAN"
+         and current["isDraft"] is False and current["title"] == p["title"]
+         and not discussion(current)["changes_requested"], "PR changed during checks. Retry.")
+    return dict(pr=a.pr, result=gh("pr", "merge", a.pr, "--squash"))
+
+
+def main():
+    global TASKS, RULES
+    if sys.argv[1:] in ([], ["-h"], ["--help"]):
+        print(HELP)
+        return
+    a = arguments()
+    for key in ("file", "body_file"):
+        path = getattr(a, key, None)
+        if path and str(path) != "-":
+            setattr(a, key, path.absolute())
+    os.chdir(git("rev-parse", "--show-toplevel"))
+    # The task and private notes are untracked. Linked worktrees share the
+    # primary checkout's instructions and secret inventory.
+    primary = Path(git("rev-parse", "--git-common-dir")).resolve().parent
+    for root in dict.fromkeys((Path.cwd(), primary)):
+        load_private(root / "notes")
+    if a.cmd == "scan-secrets":
+        result = input_scan(a)
+    else:
+        TASKS = (primary / "TASKS.md").read_text()
+        RULES = (primary / "TEAM_RULES.md").read_text()
+        if a.cmd in ("status", "inspect", "check-pr"):
+            fetch()
+            result = facts(view(a.pr)) if a.cmd == "check-pr" else status(a)
+        else:
+            result = {"open-pr": create, "reply-thread": post, "comment": post, "push-branch": push,
+                      "full-stop-prepare": prepare, "merge-gate": merge}[a.cmd](a)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Refusal as exc:
+        print(json.dumps(exc.args[0], ensure_ascii=False))
+        sys.exit(1)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+        print(json.dumps(dict(error="Cannot read input or unexpected server response", detail=str(exc)[:300])))
+        sys.exit(1)
+

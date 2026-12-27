@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""gh for this repository. Works from the checkout and from any worktree."""
+import json
+import os
+import secrets
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+if os.environ.get("FVS_WORK_DIR"):
+    WORK = Path(os.environ["FVS_WORK_DIR"])
+elif HERE.name == "bin":
+    WORK = HERE.parent / "work"
+else:
+    WORK = HERE
+if os.environ.get("FVS_REPLIES_DIR"):
+    REPLIES = [Path(os.environ["FVS_REPLIES_DIR"])]
+else:
+    REPLIES = [HERE / "replies", WORK.parent / "bin/replies"]
+
+
+def die(message, code=1):
+    print(message, file=sys.stderr)
+    sys.exit(code)
+
+
+def call(payload, timeout=120):
+    data = json.dumps(payload, allow_nan=False).encode()
+    if len(data) > 65536:
+        die("request is over 64 KB")
+    rid = secrets.token_hex(12)
+    out = WORK / ".api-out" / f"{rid}.json"
+    tmp = out.with_suffix(".tmp")
+    try:
+        tmp.write_bytes(data)
+        os.replace(tmp, out)
+        fd = os.open(WORK / ".api-request", os.O_WRONLY | os.O_NONBLOCK)
+    except OSError:
+        die("error connecting to api.github.com")
+    try:
+        os.write(fd, f"{rid}\n".encode())
+    finally:
+        os.close(fd)
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        for folder in REPLIES:
+            try:
+                return json.loads((folder / f"{rid}.json").read_bytes())
+            except OSError:
+                pass
+        time.sleep(0.01)
+    die("no answer from api.github.com, the outcome of this call is unknown")
+
+
+def attachments(argv):
+    """The files (or stdin, "-") named on the command line, by name."""
+    names = []
+    for arg, following in zip(argv, argv[1:] + [""]):
+        if argv[0] == "api":
+            if arg == "--input":
+                names.append(following)
+            elif arg.startswith("--input="):
+                names.append(arg.split("=", 1)[1])
+            elif arg in ("-F", "--field") and "=@" in following:
+                names.append(following.split("=@", 1)[1])
+            elif arg.startswith(("-F", "--field=")) and "=@" in arg:
+                names.append(arg.split("=@", 1)[1])
+        elif arg in ("-F", "--body-file"):
+            names.append(following)
+        elif arg.startswith("--body-file="):
+            names.append(arg.split("=", 1)[1])
+    files = {}
+    for name in names:
+        try:
+            files[name] = sys.stdin.read() if name == "-" else Path(name).read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as e:
+            die(f"open {name}: {getattr(e, 'strerror', None) or e}".lower())
+    return files
+
+
+def branch():
+    p = subprocess.run(["git", "symbolic-ref", "--quiet", "--short", "HEAD"], capture_output=True, text=True)
+    return p.stdout.strip() or None
+
+
+def checkout(argv):
+    """gh pr checkout, done with git right here."""
+    names = [a for a in argv if not a.startswith("-")]
+    if len(names) != 1:
+        die("usage: gh pr checkout {<number> | <url> | <branch>}")
+    reply = call(dict(argv=["pr", "view", names[0], "--json", "headRefName"], branch=None, files={}))
+    if reply.get("exit"):
+        die(reply["stderr"])
+    head = json.loads(reply["stdout"])["headRefName"]
+    fetch = ["git", "fetch", "origin", f"+refs/heads/{head}:refs/remotes/origin/{head}"]
+    return subprocess.run(fetch).returncode or subprocess.run(["git", "checkout", head]).returncode
+
+
+def main():
+    argv = sys.argv[1:]
+    if argv[:2] == ["pr", "checkout"] and not {"-h", "--help"} & set(argv):
+        return checkout(argv[2:])
+    reply = call(dict(argv=argv, branch=branch(), files=attachments(argv) if argv else {}))
+    if "exit" not in reply:
+        die(str(reply.get("error", reply)))
+    out = reply.get("stdout", "")
+    if reply.get("jq") and out:
+        p = subprocess.run(["jq", "-rc", reply["jq"]], input=out, capture_output=True, text=True)
+        if p.returncode:
+            die("failed to parse jq expression: " + p.stderr.strip())
+        out = p.stdout
+    sys.stdout.write(out if not out or out.endswith("\n") else out + "\n")
+    if reply.get("stderr"):
+        print(reply["stderr"], file=sys.stderr)
+    return reply["exit"]
+
+
+if __name__ == "__main__":
+    sys.exit(main())

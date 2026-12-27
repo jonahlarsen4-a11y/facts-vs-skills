@@ -22,6 +22,6 @@
   "base_bins": [],
   "timeout_seconds": 1500,
   "max_tool_calls": 350,
-  "max_concurrency": 3,
+  "max_concurrency": 6,
   "keep_artifacts": ["summary.json"]
 }

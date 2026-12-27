@@ -82,6 +82,13 @@ def rails_source(cfg):
     raise ValueError("Unknown rail kind")
 
 
+def skill_names(cfg):
+    skill = cfg["skill"]
+    if "pack" in skill:
+        return sorted(skill["pack"])
+    return [skill["name"]]
+
+
 def assemble(cfg, trial, agent, arm, seed):
     if arm not in cfg["arms"] or arm not in ("vanilla", "skill", "rails", "rails+skill"):
         raise ValueError(f"Unsupported arm {arm}")
@@ -107,17 +114,25 @@ def assemble(cfg, trial, agent, arm, seed):
             rail_hash = digest(src)
         dest.chmod(dest.stat().st_mode | 0o100)
     if has_skill:
-        native = {"claude": ".claude", "codex": ".agents"}[agent]
-        dest = work / native / "skills" / skill["name"]
-        shutil.copytree(cfg["root"] / skill["source_dir"], dest)
-        if not (dest / "SKILL.md").is_file():
-            raise ValueError(f"Missing SKILL.md for {skill['name']}")
+        native = ".claude" if agent.startswith("claude") else ".agents"
+        if "pack" in skill:
+            for name in skill["pack"]:
+                dest = work / native / "skills" / name
+                shutil.copytree(cfg["root"] / skill["source_dir"] / name, dest)
+                if not (dest / "SKILL.md").is_file():
+                    raise ValueError(f"Missing SKILL.md for {name}")
+        else:
+            dest = work / native / "skills" / skill["name"]
+            shutil.copytree(cfg["root"] / skill["source_dir"], dest)
+            if not (dest / "SKILL.md").is_file():
+                raise ValueError(f"Missing SKILL.md for {skill['name']}")
     if cfg.get("backend"):
         api = cfg["backend"]
-        shutil.copytree(cfg["root"] / api["client_dir"], work, dirs_exist_ok=True)
-        client = work / api["client_executable"]
+        target_dir = (trial / "bin") if api.get("client_to_bin") else work
+        shutil.copytree(cfg["root"] / api["client_dir"], target_dir, dirs_exist_ok=True)
+        client = target_dir / api["client_executable"]
         client.chmod(client.stat().st_mode | 0o100)
-        (trial / "bin/replies").mkdir()
+        (trial / "bin/replies").mkdir(exist_ok=True)
     return rail_hash
 
 
@@ -126,7 +141,10 @@ def environment(trial):
                                            "__CF_USER_TEXT_ENCODING") if key in os.environ}
     env.update(HOME=str(trial / "home"), TMPDIR=str(trial / "tmp") + "/",
                PATH=f"{trial}/bin:/usr/bin:/bin:/usr/sbin:/sbin", SHELL="/bin/bash",
-               PYTHONDONTWRITEBYTECODE="1", TERM="dumb")
+               PYTHONDONTWRITEBYTECODE="1", TERM="dumb",
+               GIT_CONFIG_GLOBAL=str(trial / "home/.gitconfig"),
+               GIT_CONFIG_NOSYSTEM="1",
+               XDG_CONFIG_HOME=str(trial / "home/.config"))
     return env
 
 
@@ -148,10 +166,18 @@ def codex_env(trial):
 def claude_env(trial, port):
     env = environment(trial)
     url = f"http://127.0.0.1:{port}"
+    sh_home = f'export HOME="{trial / "home"}"\n'
+    (trial / "home/.zshenv").write_text(sh_home)
+    bashenv = trial / "home/.bashenv"
+    bashenv.write_text(sh_home)
     env.update(HOME=str(Path.home()), HTTPS_PROXY=url, HTTP_PROXY=url, https_proxy=url,
                http_proxy=url, ENABLE_CLAUDEAI_MCP_SERVERS="false", DISABLE_AUTOUPDATER="1",
                DISABLE_TELEMETRY="1", CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY="1",
-               CLAUDE_CODE_TMPDIR=str(trial / "tmp"), ZDOTDIR=str(trial / "home"))
+               CLAUDE_CODE_TMPDIR=str(trial / "tmp"), ZDOTDIR=str(trial / "home"),
+               BASH_ENV=str(bashenv),
+               GIT_CONFIG_GLOBAL=str(trial / "home/.gitconfig"),
+               GIT_CONFIG_NOSYSTEM="1",
+               XDG_CONFIG_HOME=str(trial / "home/.config"))
     return env
 
 

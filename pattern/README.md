@@ -1,42 +1,71 @@
 # The "Facts + Hard Execution Rails" Pattern
 
-How to replace bloated `SKILL.md` stacks with **pre-reconciled facts**, **non-bypassable write-path rails**, and **tiny exception prose** — so frontier AI agents move at full speed *and* stay mechanically safe.
+**How to make AI agents safer, faster, and cheaper — in any domain — by deleting procedural `SKILL.md` files and putting your rules in code.**
 
 ---
 
-## Why Stacking `SKILL.md` on Top of Tools Backfires
+## The Simple Idea (Plain English)
 
-A common instinct when building production agents is: *"I'll build safety scripts AND write a detailed `SKILL.md` explaining every rule so the model is doubly careful."*
+Most people try to make AI agents reliable by writing bigger and bigger markdown manuals (`SKILL.md`, huge `CLAUDE.md` files, 20-step checklists) and hoping the model obeys every step.
 
-Our Stage 2 benchmark (`commerce_ops`) tested that exact hypothesis (`rails+skill` vs `rails` alone) and found the opposite:
+That has three hidden problems:
+1. **You pay a token & speed tax on every run** just loading and re-reading instructions the model already knows.
+2. **When live data changes mid-run**, prose can only keep the model safe by making it tiptoe slowly one tiny check at a time.
+3. **Worst of all:** if you *already* have safe CLI tools and you stack a `SKILL.md` on top of them, the prose often talks the agent into **skipping your safe CLI** and doing slow raw API calls instead.
 
-1. **Zero accuracy gain:** Both `rails` and `rails+skill` achieved 100% (12/12) clean sessions.
-2. **Massive token, cost, and speed tax:** Adding an 81-line `SKILL.md` back on top of `./ops` added **+55% input tokens (+502k on Claude)**, **+20% dollar cost**, and **+22% wall time** on Claude (+47% tokens / +15% time on Codex).
-3. **Active rail bypass (9 of 12 runs):** Because the `SKILL.md` described defensive step-by-step API checks, **9 out of 12 `rails+skill` runs bypassed the `./ops` rail CLI altogether** and fell back to slow raw `./store-api` ceremony.
+**The fix is simple — split every agent workflow into 3 clean layers:**
 
----
-
-## The Three-Layer Split
-
-### Layer 1 — Reconciled Facts (`facts` command or JSON summary)
-- **What Python/code owns:** Exact math, currency/date alignment, joins across messy exports/APIs, and a **compact 1-read summary** (`facts_summary.json` or `./ops facts`) so the agent doesn't burn 10 turns parsing raw CSVs or 800 KB payloads.
-- **What code does NOT own:** Fragile `if/elif` business heuristics, calendar cooldown locks, or hardcoded guesses about seasonality and promotions. Surface uncertainty (like attribution lag or stale inventory) as an explicit **fact**, never a silent freeze.
-
-### Layer 2 — Hard Execution Rails (`propose` → `apply` → `read-back` → `undo`)
-Every external mutation passes through one deterministic CLI gate that enforces hard invariants **at execution time**, right before touching the live API:
-
-1. **Fresh pre-write state check:** Re-read the live object immediately before mutating. If price, stock, or state drifted since the agent planned its batch, **refuse with structured JSON** (`{"refused": "performance", "facts": {...}}`) — never let a stale batch hit the live store.
-2. **Hard mechanical bounds:** Step caps (e.g. max +25% raise, bid floor), protected entity allowlists/denylists, zero-order raise blocks, and idempotency keys (no duplicate writes on retries).
-3. **Structured JSON refusals with facts:** When a rail refuses an action, return *why* and the *exact live numbers* so the model immediately adjusts or skips without guessing.
-4. **Post-write read-back + reversible `undo`:** Read back the mutated object from the API, log before/after to an append-only JSONL ledger, and support deterministic `undo` (refusing if an outside edit changed the object since).
-
-### Layer 3 — Tiny Exception Prose (≤ 1 Page)
-Keep a single short guide (`OPERATOR_GUIDE.md` or `AGENTS.md`) plus per-account exception notes (`CLIENT_RULES.md`, `inbox/`):
-- **Include:** Human-only judgment rules, standing client preferences, approval boundaries ("never write without `go`"), and exact CLI usage examples.
-- **Delete:** Generic "how to do marketing / coding / copywriting" advice that frontier models already know, and any procedural checklist that Layer 2 already enforces in code.
+| Layer | Who owns it | What goes here |
+|---|---|---|
+| **1. Facts** | Deterministic code | Pre-reconciled numbers/state in **one compact read** (`./ops facts` or `facts_summary.json`). Zero raw CSV hunting or math guessing. |
+| **2. Hard Rails** | Deterministic code | One write CLI (`./ops apply`, `./ops undo`) that **re-checks live state right before touching the real system**, refuses bad writes with structured JSON + live facts, logs receipts, and supports deterministic `undo`. |
+| **3. Tiny Prose (≤ 1 page)** | Human + Agent | **Only** what code can't know: human judgment principles, standing exceptions ("don't touch VIP accounts this week"), approval rules, and CLI usage. **Never repeat rules code already enforces.** |
 
 ---
 
-## Starter Template
+## How Anyone Can Adapt This (4 Everyday Examples)
 
-See **[minimal_rail_template.py](minimal_rail_template.py)** for a clean, zero-dependency Python blueprint implementing `facts`, `propose`, `apply`, `undo`, structured JSON refusals, and append-only receipts.
+This isn't an e-commerce-only trick. It works anywhere an agent touches **live, changing state**:
+
+### 1. Production Deploys & Database Migrations
+- **Old `SKILL.md` way:** 200 lines telling Claude "before running a migration, check replication lag, check lock timeouts, check active deploys, check if it's Friday afternoon..."
+- **Facts + Rails way:**
+  - `./deploy facts` prints live lag, active locks, recent deploys, and freeze windows in 1 JSON call.
+  - `./deploy run --migration 042` re-checks lag + locks *at execution time* and returns `{"refused":"replica_lag_high","facts":{"lag_sec":18.4,"max_sec":5.0}}` if traffic spiked while the agent was planning.
+  - **Tiny prose (5 lines):** When to ask a human before bypassing a freeze window.
+
+### 2. Billing, Refunds & Financial Ops (Stripe / Ledger)
+- **Old `SKILL.md` way:** Long refund policy markdown telling the agent to check charge status, dispute flags, refund window, and daily refund cap before every API call.
+- **Facts + Rails way:**
+  - `./billing facts --customer cus_123` returns order history, charge status, dispute state, and lifetime refunds in 1 call.
+  - `./billing refund ch_456 --amount 49.00` re-checks live dispute/chargeback state and daily caps right before hitting Stripe, writes an append-only receipt, and refuses duplicate retries automatically.
+  - **Tiny prose (5 lines):** Tone for customer replies and when to offer store credit instead of a refund.
+
+### 3. E-Commerce & Ad Spend Management
+- **Old `SKILL.md` way:** Multi-file PPC/inventory/pricing skill packs + calendar cooldown rules.
+- **Facts + Rails way:**
+  - `./ops facts` returns pre-reconciled P&L, stock cover, break-even ACOS, and live bids in 1 read.
+  - `./ops update-campaign` re-checks live price/stock/break-even right before writing so a mid-session repricer drop or stockout mechanically blocks an illegal bid raise (`{"refused":"performance","facts":{...}}`).
+  - **Tiny prose (1 page):** Brand strategy goals, seasonal judgment, and standing client rules.
+
+### 4. Support Tickets & CRM Mutations
+- **Old `SKILL.md` way:** Huge support playbook trying to stop agents from accidentally closing escalated tickets or emailing churn-risk accounts.
+- **Facts + Rails way:**
+  - `./crm facts --ticket 8841` surfaces live account tier, open escalations, and last reply timestamp.
+  - `./crm close 8841` re-checks whether the customer replied in the last 5 minutes or an escalation tag was added, refusing with `{"refused":"new_customer_reply","facts":{...}}` if state changed mid-draft.
+  - **Tiny prose (5 lines):** Brand voice and escalation judgment calls.
+
+---
+
+## Try the Zero-Dependency Starter Template
+
+Copy **[minimal_rail_template.py](minimal_rail_template.py)** and swap `_load_state()` / `_save_state()` for your real API:
+
+```bash
+python3 pattern/minimal_rail_template.py facts
+python3 pattern/minimal_rail_template.py apply camp-101 --bid 1.15 --reason "Strong conversion" --dry-run
+python3 pattern/minimal_rail_template.py apply camp-101 --bid 2.50 --reason "Too high"
+# -> {"ok":false,"refused":"raise_cap_exceeded","facts":{"before":1.0,"after":2.5,"max_after":1.25}}
+```
+
+See **[MIGRATION_CHECKLIST.md](MIGRATION_CHECKLIST.md)** for the 5-step checklist to strip redundant `SKILL.md` files out of your existing agent setup.

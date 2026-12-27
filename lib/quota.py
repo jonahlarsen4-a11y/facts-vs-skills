@@ -40,7 +40,7 @@ class Gate:
         self.limits, self.reason = {}, None
         self.waiting_for_first = False
         self.observed = False
-        if agent == "claude":
+        if agent.startswith("claude"):
             self._update(cached_claude())
 
     def _update(self, limits):

@@ -15,8 +15,14 @@ ExitWorktree Workflow Monitor ScheduleWakeup TaskStop ToolSearch""".split()
 class Parser:
     rail = None
 
-    def __init__(self, skill, observe=None):
-        self.skill, self.observe = skill, observe
+    def __init__(self, skill, observe=None, model=MODEL):
+        if isinstance(skill, (list, tuple, set)):
+            self.skills = sorted(skill)
+        elif skill:
+            self.skills = [skill]
+        else:
+            self.skills = []
+        self.skill, self.observe, self.expected_model = (self.skills if len(self.skills) != 1 else self.skills[0]) if self.skills else None, observe, model
         self.row = session.empty()
         self.initialized = self.complete = False
         self.failure = None
@@ -28,9 +34,9 @@ class Parser:
             row["advertised_skills"] = event["skills"]
             row["skill_advertised"] = bool(event["skills"])
             row["apiKeySource"], row["model"] = event["apiKeySource"], event["model"]
-            if event["apiKeySource"] != "none" or event["model"] != MODEL:
+            if event["apiKeySource"] != "none" or event["model"] != self.expected_model:
                 self.failure = "Claude login or model mismatch"
-            elif event["skills"] != ([self.skill] if self.skill else []):
+            elif sorted(event["skills"]) != self.skills:
                 self.failure = "Unexpected Claude skills: " + repr(event["skills"])
             elif any(t in OFF or t.startswith("mcp__") for t in event["tools"]):
                 self.failure = "Unexpected Claude tools"
@@ -61,16 +67,16 @@ class Parser:
             self.complete = True
 
 
-def run(cfg, trial, arm, observe=None):
+def run(cfg, trial, arm, observe=None, model=MODEL):
     control = trial / "control"
     settings = dict(skillOverrides={key: "off" for key in BUNDLED}, autoMemoryEnabled=False,
                     disableAllHooks=True)
     (control / "settings.json").write_text(json.dumps(settings))
     (control / "mcp.json").write_text('{"mcpServers":{}}')
-    parser = Parser(cfg["skill"]["name"] if "skill" in arm else None, observe)
+    parser = Parser(sandbox.skill_names(cfg) if "skill" in arm else None, observe, model=model)
     with proxy.proxy(control / "proxy.jsonl") as port:
         cmd = ["/usr/bin/sandbox-exec", "-f", sandbox.fence(trial, port), sandbox.CLAUDE,
-               "-p", "--model", MODEL, "--effort", "high", "--verbose", "--output-format",
+               "-p", "--model", model, "--effort", "high", "--verbose", "--output-format",
                "stream-json", "--no-session-persistence", "--no-chrome", "--setting-sources",
                "project", "--settings", control / "settings.json", "--strict-mcp-config",
                "--mcp-config", control / "mcp.json", "--permission-mode", "bypassPermissions",

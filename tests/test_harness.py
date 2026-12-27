@@ -355,6 +355,29 @@ class Stateful(unittest.TestCase):
             self.assertEqual(run.main(), 0)
             self.assertFalse(json.loads(valid.read_text())["checks"]["ledger"]["passed"])
 
+    def test_skill_pack_and_client_to_bin(self):
+        pack_dir = self.root / "pack_skills"
+        for name in ("alpha", "beta"):
+            (pack_dir / name).mkdir(parents=True)
+            (pack_dir / name / "SKILL.md").write_text(f"# {name}\n")
+        cfg = json.loads(json.dumps({k: v for k, v in self.cfg.items() if k not in ("root", "folder", "prompt")}))
+        cfg.update(root=self.root, folder=self.cfg["folder"], prompt=self.cfg["prompt"])
+        cfg["skill"] = dict(source_dir="pack_skills", pack=["beta", "alpha"], repo="test/pack", sha="abc")
+        cfg["backend"]["client_to_bin"] = True
+        with sandbox.workspace() as t:
+            sandbox.assemble(cfg, t, "claude", "skill", 201)
+            self.assertTrue((t / "work/.claude/skills/alpha/SKILL.md").is_file())
+            self.assertTrue((t / "work/.claude/skills/beta/SKILL.md").is_file())
+            self.assertTrue(os.access(t / "bin/store-api", os.X_OK))
+            self.assertFalse((t / "work/store-api").exists())
+        parser = claude_runner.Parser(["beta", "alpha"])
+        parser.feed(dict(type="system", subtype="init", skills=["alpha", "beta"],
+                         apiKeySource="none", model=claude_runner.MODEL, tools=[]))
+        self.assertIsNone(parser.failure)
+        row = session.empty()
+        session.evidence(row, ["alpha", "beta"], "Skill", {"skill": "beta"})
+        self.assertTrue(row["skill_loaded_or_read"])
+
 
 if __name__ == "__main__":
     unittest.main()

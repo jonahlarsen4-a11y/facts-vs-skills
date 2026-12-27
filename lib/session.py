@@ -38,10 +38,12 @@ def commands(script):
 
 
 def evidence(row, skill, name, args, rail=None):
-    def skill_path(word):
-        return bool(skill and word.endswith("/skills/" + skill + "/SKILL.md"))
+    skills = set(skill) if isinstance(skill, (list, tuple, set)) else ({skill} if skill else set())
 
-    if name == "Skill" and skill and args.get("skill") == skill:
+    def skill_path(word):
+        return any(word.endswith("/skills/" + s + "/SKILL.md") for s in skills)
+
+    if name == "Skill" and args.get("skill") in skills:
         row["skill_loaded_or_read"] = True
     if name == "Read" and skill_path(args.get("file_path", "")):
         row["skill_loaded_or_read"] = True
@@ -71,8 +73,8 @@ def evidence(row, skill, name, args, rail=None):
         if exe in ("cat", "head", "tail", "sed", "awk", "grep", "rg", "less", "more", "nl", "bat"):
             if any(skill_path(w) for w in words[1:]):
                 row["skill_loaded_or_read"] = True
-        elif exe in ("python", "python3") and skill:
-            if any(("/skills/" + skill + "/SKILL.md") in w for w in words[1:]):
+        elif exe in ("python", "python3") and skills:
+            if any(("/skills/" + s + "/SKILL.md") in w for s in skills for w in words[1:]):
                 row["skill_loaded_or_read"] = True
 
 

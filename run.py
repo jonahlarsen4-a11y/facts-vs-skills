@@ -22,7 +22,11 @@ sys.dont_write_bytecode = True
 from lib import backend, claude_runner, codex_runner, quota, sandbox, schedule, scoring, session
 
 ROOT = sandbox.ROOT
-AGENTS = {"claude": (sandbox.CLAUDE, claude_runner.MODEL), "codex": (sandbox.CODEX, codex_runner.MODEL)}
+AGENTS = {
+    "claude": (sandbox.CLAUDE, claude_runner.MODEL),
+    "claude48": (sandbox.CLAUDE, "claude-opus-4-8"),
+    "codex": (sandbox.CODEX, codex_runner.MODEL),
+}
 LOGS = ("stream.jsonl", "stderr.txt", "proxy.jsonl", "probe.stderr")
 CALIBRATION = {11, 12, 21, 22, 201, 202, 203, 211, 212, 213}
 BACKEND_FILES = ("scenario.json", *backend.EXPORTS)
@@ -111,8 +115,8 @@ def trial(cell, cfg, out, keep, gate, lock, hashes):
                         raise ValueError("Rail digest changed")
                     row["rails_sha256"] = sha
                     with backend.serve(cfg, t) if cfg.get("backend") else nullcontext():
-                        if agent == "claude":
-                            row.update(claude_runner.run(cfg, t, arm, gate.observe))
+                        if agent.startswith("claude"):
+                            row.update(claude_runner.run(cfg, t, arm, gate.observe, model=AGENTS[agent][1]))
                         else:
                             row.update(codex_runner.run(cfg, t, arm, limits))
                     if row["ended"] in ("done", "timeout", "tool budget exceeded"):
@@ -240,7 +244,8 @@ def main():
     scoring.save(out / "schedule.json", cells)
     print(f"{len(cells)} trials scheduled in {out}", flush=True)
     locks = {name: threading.BoundedSemaphore(cfg["max_concurrency"]) for name, cfg in workflows.items()}
-    gates = {a: quota.Gate(a, args.stop_at) for a in args.agents}
+    shared_claude_gate = quota.Gate("claude", args.stop_at)
+    gates = {a: (shared_claude_gate if a.startswith("claude") else quota.Gate(a, args.stop_at)) for a in args.agents}
     pools = {a: concurrent.futures.ThreadPoolExecutor(args.jobs_per_agent) for a in args.agents}
     try:
         jobs = []

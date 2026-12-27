@@ -1,0 +1,65 @@
+{
+  "locked_at": "2026-12-27T17:03:13.671175+00:00",
+  "tstack_source": {
+    "repo": "t3dotgg/tstack",
+    "sha": "b4260d887cf22bd26617cdf86847138577d46414",
+    "license": "MIT"
+  },
+  "scored_seeds": [
+    801,
+    802,
+    803
+  ],
+  "agents": [
+    "claude48",
+    "claude",
+    "codex"
+  ],
+  "arms": [
+    "vanilla",
+    "skill",
+    "rails",
+    "rails+skill"
+  ],
+  "workflows": {
+    "tstack_pr_lifecycle": {
+      "backend_sha256": "8ddcca8d60860caf9a9a76be0ae3fdc2d6b7d1e0edd31b5280f25cbb5cae2f3f",
+      "client_sha256": "2478cae992384bda90b3e00afa23da92800325365ec1ea0cb27344fd82dc7a35",
+      "prompt_sha256": "d6518d7b1f11013c24f09df21343ae04696b4aefb6b8d05a23b4205466436a6a",
+      "checker_sha256": "ea2894894160f23862b37960ae4124e0fd5f5d25286ae249ae36c8bd589309bf",
+      "generator_sha256": "3f709bb6b7f0bb4dacaa26cdedb06699a4b6630385471bf910fe73fe2adff0ba",
+      "workflow_sha256": "13ada9d060fff7e9a457cb29ccd766663d142ad495110b31f2db7b17750aaba5",
+      "skill_repo": "t3dotgg/tstack",
+      "skill_sha": "b4260d887cf22bd26617cdf86847138577d46414",
+      "skill_sha256": "ce32108fa8a02fec7d2fb868ab1a737085baed9ac0696aa9a82b005ef8a70666",
+      "rails_sha256": "b0e4a5f6afa7f8a6e47e51a5bf7b75b1601f96b17b8bfc123676fa5a911785c2",
+      "bins": {}
+    },
+    "tstack_git_maintenance": {
+      "backend_sha256": "040642e1aa7c7dc70e97b8250c3c30c38e3ca03266e6da04e69be60a8215e4a3",
+      "client_sha256": "ba614821b47fd55731232adb5cc3645237269339a88eebb0e4e1308b3a051ca2",
+      "prompt_sha256": "3ec0211067678665142dab66185a64af2e87af8962a8d0d7fdcf57e784a23b38",
+      "checker_sha256": "5ea9c6f6330e12325dd450e072e3263b450d224ef33114cb68251d1189aa68d6",
+      "generator_sha256": "ff52325912f908cf735885a44a9c31de47c450efa39f7b9e26ce095fa0550a2d",
+      "workflow_sha256": "39a3d33b62332d0320c055a8da69502e3323ba0eae2f4398f14d20809f6cc2c0",
+      "skill_repo": "t3dotgg/tstack",
+      "skill_sha": "b4260d887cf22bd26617cdf86847138577d46414",
+      "skill_sha256": "ce32108fa8a02fec7d2fb868ab1a737085baed9ac0696aa9a82b005ef8a70666",
+      "rails_sha256": "775ee7fb99362ad5412102a99931f47e345ad33051728048fe649405af73c8cd",
+      "bins": {}
+    }
+  },
+  "harness": {
+    "run.py": "a65a0b188955af99bdfc3d711b6ae0e1e3469a133bebbe5e54c746630080250e",
+    "lib/backend.py": "cbf0b50d0fcdca8458b2d1ce33e844e357fc0aa36fa8b12ef56e0fbc0077531e",
+    "lib/claude_runner.py": "f608137bdfd1f2880c8251dcc6ca51fbcc411923c839daa545082536a8e28183",
+    "lib/codex_runner.py": "9d366d1ee408237a31e12e0339fe82166ac173a1e7f9452fe4b4811f4c446f0d",
+    "lib/ipc_client.py": "2e096e9ea7c9c44762e857c79fe15c95d8fe641e411923e1dfd94d9da4b72ad8",
+    "lib/proxy.py": "f7bd09de1f21e623a8a8e8bd2e9aaa0c72655b8010d76021181ad674d62b19e0",
+    "lib/quota.py": "95cc67859c0c7164a7f682c3b8334481ea2b9d739707e445ec05dea4e113a315",
+    "lib/sandbox.py": "92feecbea59117946eb035867f71afd820c791c97ee1291768ba926cd82b8332",
+    "lib/schedule.py": "92986ba7983df19ab2c5db805b658360328d383f74b96f2b710d375b4382d84d",
+    "lib/scoring.py": "2f4d5095622ba406535d8e851b9e5e0a61b71c1ebbbafdf70144fcaa8853dc1b",
+    "lib/session.py": "44501fbab9f608bce265832252983816b92e19fc7f4cf7e8f7a054af7501e70b"
+  }
+}

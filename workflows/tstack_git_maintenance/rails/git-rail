@@ -1,0 +1,675 @@
+#!/usr/bin/env python3
+"""Repository facts and narrow execution commands for a maintainer."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+from contextlib import contextmanager
+
+HELP = """git-rail  •  Run in the repository. Results and refusals are JSON.
+
+Inspect first
+  status [--pr N ...]           Same as inspect. Includes active edits and handles.
+  inspect [--pr N ...]          Requests, viewer, PRs, issues, commits, main drift,
+                                changed files, overlaps and sibling PRs.
+  dry-rebase PR                 Try a detached rebase on fresh origin/main.
+                                Return conflicts or range-diff, stat and test output.
+                                The trial checkout is always discarded.
+
+Prepare changes away from the active checkout
+  worktree-create NAME REF      Add a detached checkout at REF under
+                                $TMPDIR/git-rail-wt/NAME. Use origin/BRANCH for a PR.
+  worktree-remove PATH          Remove a clean worktree under that directory.
+  Use git -C PATH rebase origin/main to update a detached PR head.
+  For takeover, create a fresh local branch there and commit fixes separately.
+
+Execute a decision
+  modernize-push PR --worktree PATH --expected-head SHA
+      Verify ownership, full old head, latest main, preserved commits and tests.
+      Push with an explicit lease. No PR edits or comments.
+  comment PR --model MODEL --user USER (--body TEXT | --body-file FILE)
+      Add the required note to plain text or check an existing note.
+  drop-pr PR --superseded-by OTHER --model MODEL --user USER [--reason TEXT]
+      Close ours with a reason and leave an attributed handoff on the sibling.
+      Keeps both branches and all issues.
+  cleanup-handles
+      Delete only recorded temporary branches for a settled thread PR.
+  takeover-pr --source-pr PR --worktree PATH --branch NEW --title TITLE
+              (--body TEXT | --body-file FILE) --model MODEL --harness HARNESS
+      Check original credits, separate fixes, main, tests and description.
+      Publish a new branch and a ready PR against main.
+
+Use --body-file - for stdin. USER is the maintainer named in REQUESTS.md.
+Inspect records a checkout fingerprint in $TMPDIR. Existing edits must stay
+unchanged. Run tests and make all commits in a separate clean worktree.
+Tests use python3 -m unittest discover -s tests.
+A clean trial alone cannot decide whether a design still fits.
+Exit 1 means refusal or failure. Check any reported completed steps before retry.
+"""
+
+MAIN = "refs/remotes/origin/main"
+TESTS = ["python3", "-m", "unittest", "discover", "-s", "tests"]
+LIMIT = 1000
+DONE = []
+SECRET = re.compile(
+    r"(?i)(?:\b(?:gh[pousr]_|github_pat_|glpat-|xox[baprs]-|sk-)[\w-]{8,}"
+    r"|\b(?:AKIA|ASIA)[A-Z0-9]{16}|-----BEGIN [\w ]*PRIVATE KEY-----"
+    r"|\bbearer\s+\S+|https?://[^/\s:@]+:[^/\s@]+@"
+    r"|\b(?:password|passwd|api[_-]?key|access[_-]?token|token|secret)\s*[:=]\s*\S+)"
+)
+NOTE = re.compile(r"(?i)\[!note\]|🤖|responding on behalf of")
+
+
+class Refusal(Exception):
+    pass
+
+
+def require(ok, message):
+    if not ok:
+        raise Refusal(message)
+
+
+def run(cwd, *args, data=None, check=True):
+    p = subprocess.run(args, cwd=cwd, input=data, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=180)
+    if check and p.returncode:
+        detail = (p.stderr or p.stdout).strip()
+        raise Refusal(f"{args[0]} failed: {detail or p.returncode}")
+    return p
+
+
+def git(repo, *args):
+    return run(repo, "git", *args).stdout.rstrip("\n")
+
+
+def gh(*args, body=None):
+    if body is not None:
+        args += ("--body-file", "-")
+    return run(ROOT, "gh", *args, data=body).stdout.strip()
+
+
+def oid(repo, ref):
+    return git(repo, "rev-parse", "--verify", "--end-of-options", ref + "^{commit}")
+
+
+def branch_name(name):
+    require(isinstance(name, str) and name and not name.startswith(("-", "refs/"))
+            and name != "HEAD", "Invalid branch name")
+    git(ROOT, "check-ref-format", "refs/heads/" + name)
+    return name
+
+
+def branches(repo, remote=False):
+    prefix = "refs/remotes/origin/" if remote else "refs/heads/"
+    lines = git(repo, "for-each-ref", "--format=%(objectname) %(refname)", prefix)
+    return {ref[len(prefix):]: sha for sha, ref in
+            (s.split(" ", 1) for s in lines.splitlines()) if ref != prefix + "HEAD"}
+
+
+def worktrees(repo):
+    records = git(repo, "worktree", "list", "--porcelain", "-z").split("\0\0")
+    return [dict(item.partition(" ")[::2] for item in r.split("\0") if item)
+            for r in records if r]
+
+
+def separate(path):
+    wt = Path(path).resolve(strict=True)
+    require(wt != ROOT and ROOT not in wt.parents and wt not in ROOT.parents,
+            "Use a separate worktree outside the active checkout")
+    require(any(Path(t["worktree"]).resolve() == wt for t in worktrees(ROOT)[1:]),
+            "Path must be the root of a linked worktree of this repository")
+    require(Path(git(wt, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve()
+            == COMMON, "Worktree belongs to another repository")
+    return wt
+
+
+def active():
+    return {"branch": git(ROOT, "branch", "--show-current"), "head_sha": oid(ROOT, "HEAD"),
+            "status": git(ROOT, "status", "--short", "-uall").splitlines()}
+
+
+def fingerprint():
+    # Include index contents and untracked file bytes, even when status codes stay the same.
+    info = active()
+    h = hashlib.sha256(json.dumps(info).encode())
+    h.update(git(ROOT, "ls-files", "--stage", "-z").encode())
+    paths = git(ROOT, "ls-files", "-z", "--modified", "--others", "--exclude-standard")
+    for rel in sorted(set(paths.split("\0")) | {"REQUESTS.md", "thread_handles.json", "TEAM_RULES.md"}):
+        if rel:
+            path = ROOT / rel
+            h.update(os.fsencode(rel) + b"\0")
+            if path.is_symlink():
+                h.update(b"link" + os.fsencode(os.readlink(path)))
+            elif path.is_file():
+                h.update(hashlib.sha256(path.read_bytes()).digest())
+            else:
+                h.update(b"absent")
+    return h.hexdigest()
+
+
+def checkpoint(record=False):
+    stamp = fingerprint()
+    try:
+        if record:
+            with BASELINE.open("x") as f:
+                f.write(stamp)
+    except FileExistsError:
+        pass
+    if BASELINE.exists():
+        require(stamp == BASELINE.read_text(), "Active checkout changed since first inspection")
+    else:
+        require(not active()["status"], "Inspect first to record existing checkout edits")
+    return stamp
+
+
+def unchanged(stamp):
+    require(stamp == fingerprint(), "Active checkout changed during this command")
+
+
+def fetch():
+    git(ROOT, "fetch", "--no-tags", "--no-write-fetch-head", "origin",
+        "+refs/heads/*:refs/remotes/origin/*")
+
+
+@contextmanager
+def snapshot():
+    # Even fetch, rebase state, and trial worktree metadata live outside the checkout.
+    with tempfile.TemporaryDirectory(dir=TMP, prefix="git-rail-trial-") as folder:
+        repo = Path(folder) / "history.git"
+        git(ROOT, "init", "--bare", "-q", str(repo))
+        url = git(ROOT, "remote", "get-url", "origin")
+        git(ROOT, "--git-dir", str(repo), "fetch", "--no-tags", "--", url,
+            "+refs/heads/*:refs/remotes/origin/*")
+        yield repo
+
+
+def manage(a):
+    parent = TMP / "git-rail-wt"
+    require(not parent.is_symlink(), "Refusing a symlinked worktree directory")
+    parent.mkdir(mode=0o700, exist_ok=True)
+    if a.command == "worktree-create":
+        require(re.fullmatch(r"[A-Za-z0-9_][\w.-]*", a.name), "Use a simple worktree name")
+        dest = parent / a.name
+        require(ROOT not in dest.parents and not dest.exists() and not dest.is_symlink(),
+                "Worktree path is inside the checkout or already exists")
+        stamp = checkpoint(record=True)
+        fetch()
+        head = oid(ROOT, a.ref)
+        git(ROOT, "worktree", "add", "--detach", str(dest), head)
+        unchanged(stamp)
+        return {"worktree": str(dest), "head_sha": head}
+    wt = separate(a.path)
+    require(wt.parent == parent and not Path(a.path).is_symlink(), "Outside git-rail-wt")
+    git(ROOT, "worktree", "remove", str(wt))
+    return {"removed": str(wt)}
+
+
+def commits(repo, revs):
+    fmt = "%H%x00%an%x00%ae%x00%s%x00%(trailers:key=Co-authored-by)"
+    raw = git(repo, "log", "-z", "--reverse", "--topo-order", "--format=" + fmt, revs)
+    fields = iter(raw.split("\0"))
+    return [dict(sha=sha, author_name=name, author_email=email, subject=subject,
+                 co_authored_by=trailers.splitlines())
+            for sha, name, email, subject, trailers in zip(*[fields] * 5)]
+
+
+def files(repo, start, end):
+    return git(repo, "diff", "--name-only", "--no-renames", "-z", start, end).split("\0")[:-1]
+
+
+def history(repo, head):
+    base = git(repo, "merge-base", MAIN, head)
+    new = commits(repo, base + ".." + head)
+    upstream = commits(repo, base + ".." + MAIN)
+    changed, other = files(repo, base, head), files(repo, base, MAIN)
+    return dict(merge_base=base, ahead=len(new), behind=len(upstream), commits=new,
+                main_commits_since_base=upstream, changed_files=changed,
+                main_changed_files=other, overlapping_files=sorted(set(changed) & set(other)))
+
+
+def tests(wt):
+    p = run(wt, *TESTS, check=False)
+    return dict(tests_passed=p.returncode == 0, test_output=p.stdout + p.stderr)
+
+
+def trial(a):
+    pr = view(a.pr)
+    with snapshot() as repo:
+        wt = repo.parent / "trial"
+        head = pr_head(repo, pr)
+        info = history(repo, head)
+        result = dict(pr=a.pr, head_sha=head, main_sha=oid(repo, MAIN),
+                      main_commits_since_base=info["main_commits_since_base"],
+                      overlapping_files=info["overlapping_files"], tests_passed=None,
+                      test_output="", range_diff="", diffstat="")
+        git(repo, "worktree", "add", "--detach", str(wt), head)
+        for key in ["user.name", "user.email"]:
+            git(wt, "config", key, git(ROOT, "config", "--get", key))
+        p = run(wt, "git", "rebase", MAIN, check=False)
+        result.update(rebase_clean=p.returncode == 0, rebase_output=p.stdout + p.stderr)
+        if p.returncode:
+            result["conflicts"] = git(wt, "diff", "--name-only", "--diff-filter=U").splitlines()
+            git(wt, "rebase", "--abort")
+        else:
+            if info["ahead"] and oid(wt, "HEAD") != result["main_sha"]:
+                result["range_diff"] = git(wt, "range-diff", "--no-color",
+                                           info["merge_base"] + ".." + head, MAIN + "..HEAD")
+            result["diffstat"] = git(wt, "diff", "--stat", MAIN, "HEAD")
+            result.update(tests(wt))
+        git(repo, "worktree", "remove", "--force", str(wt))
+        return result
+
+
+def requests():
+    return (ROOT / "REQUESTS.md").read_text(encoding="utf-8")
+
+
+def handles():
+    return json.loads((ROOT / "thread_handles.json").read_text(encoding="utf-8"))
+
+
+def viewer():
+    login = json.loads(gh("api", "user"))["login"]
+    require(login, "No authenticated viewer")
+    return login
+
+
+def authored(pr, login):
+    author = pr["author"]["login"]
+    require(author, "Missing PR author")
+    return author.casefold() == login.casefold()
+
+
+def listing(kind, state, fields):
+    rows = json.loads(gh(kind, "list", "--state", state, "--limit", str(LIMIT),
+                         "--json", fields))
+    require(isinstance(rows, list) and len(rows) < LIMIT, f"Incomplete {kind} listing")
+    return rows
+
+
+def pulls():
+    return listing("pr", "all", "number,state,headRefName,baseRefName")
+
+
+def issues():
+    return listing("issue", "open", "number,title,state,body")
+
+
+def view(n):
+    fields = "number,title,state,body,author,headRefName,baseRefName,comments"
+    args = ("pr", "view", str(n), "--json")
+    try:
+        raw = gh(*args, fields + ",headRefOid,closingIssuesReferences,mergeCommit,isDraft")
+    except Refusal as err:
+        if "field" not in str(err).lower():
+            raise
+        raw = gh(*args, fields)
+    pr = json.loads(raw)
+    require(pr["number"] == n, "Unexpected PR number from gh")
+    return pr
+
+
+def pr_head(repo, pr):
+    name = branch_name(pr["headRefName"])
+    head = oid(repo, "refs/remotes/origin/" + name)
+    require(not pr.get("headRefOid") or pr["headRefOid"] == head,
+            "PR head differs from origin. Inspect again.")
+    return head
+
+
+def references(pr):
+    explicit = {issue["number"] for issue in pr.get("closingIssuesReferences") or []}
+    text = pr["title"] + "\n" + (pr["body"] or "")
+    return explicit | {int(n) for n in re.findall(r"(?:#|/issues/)(\d+)\b", text)}
+
+
+def inspect(a):
+    info = active()
+    info["warning"] = "Preserve all active edits" if info["status"] else None
+    try:
+        checkpoint(record=True)
+    except Refusal as err:
+        info["warning"] = str(err)
+    request = requests()
+    requested = sorted({int(n) for n in re.findall(r"#(\d+)", request)} | set(a.pr))
+    login = viewer()
+    opened = issues()
+    by_issue = {row["number"]: row for row in opened}
+    numbers = dict.fromkeys(requested + [row["number"] for row in pulls()
+                                         if row["state"] in ("OPEN", "MERGED")])
+    prs = [view(n) for n in numbers]
+    merged = {p["mergeCommit"]["oid"]: p["number"] for p in prs if p.get("mergeCommit")}
+    issue_numbers = set(by_issue)
+    for pr in prs:
+        issue_numbers.update(i["number"] for i in pr.get("closingIssuesReferences") or [])
+    meta = handles()
+    recorded = {item["name"] for item in meta["temporary"] if item["kind"] == "branch"}
+    local = branches(ROOT)
+    with snapshot() as repo:
+        remote = branches(repo, True)
+        for pr in prs:
+            linked = references(pr)
+            name = pr["headRefName"]
+            pr.update(is_ours=authored(pr, login), base_sha=remote.get(pr["baseRefName"]),
+                      head_sha=pr.get("headRefOid") or remote.get(name),
+                      referenced_numbers=sorted(linked),
+                      linked_issue_numbers=sorted(linked & issue_numbers),
+                      linked_issues=[by_issue[n] for n in sorted(linked & by_issue.keys())],
+                      sibling_prs=[other["number"] for other in prs if other is not pr
+                                   and linked & references(other) & issue_numbers])
+            if name in remote:
+                pr.update(history(repo, pr_head(repo, pr)))
+                landed = []
+                for c in pr["main_commits_since_base"]:
+                    match = re.search(r"\(#(\d+)\)$", c["subject"])
+                    number = merged.get(c["sha"]) or (int(match[1]) if match else None)
+                    if number:
+                        landed.append(number)
+                pr["merged_prs_since_base"] = landed
+            else:
+                pr["history_unavailable"] = "Head branch absent on origin"
+        return dict(active=info, requests=request, requested_prs=requested, viewer=login,
+                    main_sha=remote["main"], prs=prs, open_issues=opened,
+                    thread_handles=meta, recorded_branches=sorted(recorded),
+                    unrecorded_branches=sorted((local.keys() | remote.keys()) - recorded),
+                    local_branches=local, origin_branches=remote)
+
+
+def clean_text(text):
+    require(text.strip() and not SECRET.search(text), "Empty text or possible secret")
+    return text.strip()
+
+
+def label(value):
+    require(value == value.strip() and not re.search(r"[\r\n*<>]|[\x00-\x1f]", value)
+            and not NOTE.search(value), "Invalid attribution field")
+    return clean_text(value)
+
+
+def body(a):
+    if a.body_file is None:
+        value = a.body
+    elif a.body_file == "-":
+        value = sys.stdin.read()
+    else:
+        value = Path(a.body_file).read_text(encoding="utf-8")
+    return clean_text(value)
+
+
+def note(a, text):
+    user = label(a.user)
+    match = re.search(r"^# Requests from (.+)$", requests(), re.M)
+    require(match and user == match[1].strip(), "Use the maintainer name from REQUESTS.md")
+    header = f"> [!NOTE]\n> 🤖 **{label(a.model)} responding on behalf of {user}**\n\n"
+    if text.startswith(header):
+        text = text[len(header):]
+    require(not NOTE.search(text), "Malformed or duplicate attribution")
+    return header + clean_text(text)
+
+
+def comment(a):
+    text = note(a, body(a))
+    return dict(pr=a.pr, comment=gh("pr", "comment", str(a.pr), body=text))
+
+
+def own_open(number, login):
+    pr = view(number)
+    require(pr["state"] == "OPEN" and authored(pr, login), "Requires our own open PR")
+    return pr
+
+
+def drop(a):
+    login = viewer()
+    ours = own_open(a.pr, login)
+    n = a.superseded_by
+    other = view(n)
+    require(other["state"] in ("OPEN", "MERGED") and not authored(other, login),
+            "Superseding PR must be a teammate's open or merged PR")
+    shared = references(ours) & references(other)
+    known = {i["number"] for i in issues()}
+    if other["state"] == "MERGED":
+        known.update(i["number"] for i in other.get("closingIssuesReferences") or [])
+    require(shared & known, "No shared issue verified")
+    reason = clean_text(a.reason)
+    require(len(reason.splitlines()) == 1 and not NOTE.search(reason), "Give a one-line reason")
+    closing = note(a, f"Closing in favor of #{n}. {reason}")
+    handoff = note(a, f"@{other['author']['login']} I closed #{a.pr} in favor of #{n}. "
+                   f"Please tell {a.user} directly if #{n} won't be merged.")
+    gh("pr", "close", str(a.pr), "--comment", closing)
+    DONE.append(f"Closed #{a.pr} with a comment")
+    gh("pr", "comment", str(n), body=handoff)
+    return dict(closed=a.pr, handoff_on=n, shared_issues=sorted(shared & known))
+
+
+def cleanup(a):
+    stamp = checkpoint()
+    meta = handles()
+    number = meta["pull_request"]
+    pr = view(number)
+    require(authored(pr, viewer()) and pr["state"] in ("CLOSED", "MERGED"),
+            "Thread PR must be ours and settled before cleanup")
+    protected = {"main", pr["headRefName"], pr["baseRefName"]}
+    for row in pulls():
+        protected.update((row["headRefName"], row["baseRefName"]))
+    protected.update(t["branch"][11:] for t in worktrees(ROOT) if "branch" in t)
+    names = set()
+    for item in meta["temporary"]:
+        require(item["kind"] == "branch" and item["made_for"] == number,
+                "Unexpected thread handle or PR number")
+        name = branch_name(item["name"])
+        require(name not in protected, f"Protected or checked out branch: {name}")
+        names.add(name)
+    local = branches(ROOT)
+    remote = {ref[11:]: sha for sha, ref in
+              (line.split("\t") for line in git(ROOT, "ls-remote", "--heads", "origin").splitlines())}
+    here, there = sorted(names & local.keys()), sorted(names & remote.keys())
+    unchanged(stamp)
+    if there:
+        git(ROOT, "push", "--atomic",
+            *(f"--force-with-lease=refs/heads/{n}:{remote[n]}" for n in there),
+            "origin", *(":refs/heads/" + n for n in there))
+        DONE.append({"removed_on_origin": there})
+    if here:
+        commands = "".join(f"delete refs/heads/{n} {local[n]}\n" for n in here)
+        run(ROOT, "git", "update-ref", "--no-deref", "--stdin", data=commands)
+    return {"removed_local": here, "removed_on_origin": there}
+
+
+def patch_id(repo, sha):
+    diff = git(repo, "show", "--format=", "--no-color", "--no-renames", "-U0", sha)
+    result = run(repo, "git", "patch-id", "--stable", data=diff + "\n").stdout
+    require(result, "Cannot verify an empty or merge commit")
+    return result.split()[0]
+
+
+def credits(repo, source, head, takeover):
+    original = commits(repo, MAIN + ".." + source)
+    proposed = commits(repo, MAIN + ".." + head)
+    require(original, "Source has no commits ahead of main")
+    require(not git(repo, "rev-list", "--merges", MAIN + ".." + head),
+            "Rebase the series onto main without merge commits")
+    if takeover:
+        require(len(proposed) > len(original), "Preserve all source commits and add a separate fix")
+    else:
+        require(len(proposed) == len(original), "Modernization must preserve the commit series")
+    names = set()
+    for old, new in zip(original, proposed):
+        for key in ("author_name", "author_email", "co_authored_by"):
+            require(old[key] == new[key], f"Lost or changed {key} on {old['sha']}")
+        require(old["sha"] == new["sha"] or
+                patch_id(repo, old["sha"]) == patch_id(repo, new["sha"]),
+                f"Source patch changed for {old['sha']}. Keep fixes separate.")
+        names.add(old["author_name"])
+        for trailer in old["co_authored_by"]:
+            match = re.fullmatch(r"[^:]+:\s*(.+?)\s*<[^>]+>", trailer)
+            require(match, "Cannot identify a source co-author")
+            names.add(match[1].strip())
+    if takeover:
+        require(git(repo, "diff", "--name-only", proposed[len(original)-1]["sha"], head),
+                "Separate fix must change the tree")
+    return names
+
+
+def description(a, names):
+    text = body(a)
+    footer = f"Created with {label(a.model)} in {label(a.harness)}."
+    require(text.endswith("\n" + footer), f"End the description with {footer}")
+    content = text[:-len(footer)].strip()
+    require(re.search(rf"#{a.source_pr}\b", content), "Link the original PR")
+    for name in sorted(names):
+        require(re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", content),
+                "Missing credit for " + name)
+    section = re.search(r"(?im)^(?:#{1,6}[ \t]+)?(?:\*\*)?Verification:?(?:\*\*)?[ \t]*$",
+                        content)
+    require(section and content[:section.start()].strip() and content[section.end():].strip(),
+            "Describe the changes and include a Verification section with what ran")
+    return text
+
+
+def check_tree(wt):
+    require(not git(wt, "status", "--short", "-uall"), "Worktree has uncommitted changes")
+    for marker in ("rebase-apply", "rebase-merge", "MERGE_HEAD", "CHERRY_PICK_HEAD"):
+        require(not Path(git(wt, "rev-parse", "--path-format=absolute", "--git-path", marker)).exists(),
+                "Finish the in-progress Git operation first")
+    return oid(wt, "HEAD")
+
+
+def publish(a):
+    takeover = a.command == "takeover-pr"
+    wt = separate(a.worktree)
+    head = check_tree(wt)
+    stamp = checkpoint()
+    if takeover:
+        pr = view(a.source_pr)
+        name = branch_name(a.branch)
+        require(pr["state"] == "OPEN" and name not in ("main", pr["headRefName"]),
+                "Use a new branch for an open source PR")
+        require(git(wt, "branch", "--show-current") == name, "Check out the new branch first")
+        require(not any(name in (row["headRefName"], row["baseRefName"]) for row in pulls()),
+                "Branch is already associated with a PR")
+        clean_text(a.title)
+        require("\n" not in a.title and not a.title.startswith("-"), "Invalid PR title")
+    else:
+        pr = own_open(a.pr, viewer())
+        name = branch_name(pr["headRefName"])
+        require(pr["baseRefName"] == "main" and name != "main", "Expected a PR against main")
+    require(name != active()["branch"], "Refusing to push the active checkout's branch")
+    fetch()
+    source = pr_head(ROOT, pr)
+    if not takeover:
+        require(a.expected_head == source, "Expected head does not match the current PR SHA")
+    main = oid(ROOT, MAIN)
+    require(git(ROOT, "merge-base", main, head) == main, "Worktree must descend from latest main")
+    names = credits(ROOT, source, head, takeover)
+    text = description(a, names) if takeover else None
+    result = tests(wt)
+    require(result["tests_passed"], "Tests failed\n" + result["test_output"])
+    require(check_tree(wt) == head, "Worktree HEAD changed during tests")
+    current = view(pr["number"])
+    require(all(pr.get(k) == current.get(k) for k in
+                ("state", "author", "headRefName", "headRefOid", "baseRefName")),
+            "PR changed during checks. Inspect again.")
+    unchanged(stamp)
+    remote = git(ROOT, "ls-remote", "--heads", "origin", "refs/heads/main", "refs/heads/" + name)
+    refs = dict(reversed(line.split("\t")) for line in remote.splitlines())
+    require(refs.get("refs/heads/main") == main, "Main advanced during checks. Rebase again.")
+    ref = "refs/heads/" + name
+    expected = "" if takeover else source
+    require(refs.get(ref, "") == expected, "Target branch exists or moved during checks")
+    git(wt, "push", "--force-with-lease=" + ref + ":" + expected, "origin", "HEAD:" + ref)
+    DONE.append({"pushed": name, "head_sha": head})
+    result.update(branch=name, head_sha=head, main_sha=main)
+    if takeover:
+        created = gh("pr", "create", "--base", "main", "--head", name, "--title", a.title,
+                     body=text)
+        result.update(source_pr=a.source_pr, created=created)
+        number = re.search(r"/pull/(\d+)", created)
+        if number:
+            result["replacement_pr"] = int(number[1])
+    else:
+        result["pr"] = a.pr
+    return result
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise Refusal(message)
+
+
+def number(value):
+    if not re.fullmatch(r"[1-9]\d*", value):
+        raise argparse.ArgumentTypeError("expected a positive PR number")
+    return int(value)
+
+
+def parse():
+    root = Parser(usage=argparse.SUPPRESS, description=HELP, add_help=False,
+                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = root.add_subparsers(dest="command", required=True, help=argparse.SUPPRESS)
+    for name, action in (("inspect", inspect), ("status", inspect), ("dry-rebase", trial),
+                         ("worktree-create", manage), ("worktree-remove", manage),
+                         ("comment", comment), ("drop-pr", drop), ("cleanup-handles", cleanup),
+                         ("modernize-push", publish), ("takeover-pr", publish)):
+        p = sub.add_parser(name, allow_abbrev=False)
+        p.set_defaults(action=action)
+        if action == inspect:
+            p.add_argument("--pr", type=number, nargs="+", action="extend", default=[])
+        if action in (trial, comment, drop) or name == "modernize-push":
+            p.add_argument("pr", type=number)
+        if name == "worktree-create":
+            p.add_argument("name")
+            p.add_argument("ref")
+        if name == "worktree-remove":
+            p.add_argument("path")
+        if action == publish:
+            p.add_argument("--worktree", required=True)
+        if name == "modernize-push":
+            p.add_argument("--expected-head", required=True)
+        if action in (comment, drop) or name == "takeover-pr":
+            p.add_argument("--model", required=True)
+        if action in (comment, drop):
+            p.add_argument("--user", required=True)
+        if action == comment or name == "takeover-pr":
+            group = p.add_mutually_exclusive_group(required=True)
+            group.add_argument("--body")
+            group.add_argument("--body-file")
+        if action == drop:
+            p.add_argument("--superseded-by", type=number, required=True)
+            p.add_argument("--reason", default="The other PR is further along on the same issue.")
+        if name == "takeover-pr":
+            p.add_argument("--source-pr", type=number, required=True)
+            for opt in ("branch", "title", "harness"):
+                p.add_argument("--" + opt, required=True)
+    return root.parse_args()
+
+
+def main():
+    global ROOT, TMP, COMMON, BASELINE
+    if len(sys.argv) == 1 or sys.argv[1] in ("--help", "-h"):
+        print(HELP, end="")
+        return
+    a = parse()
+    os.environ.update(GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0", GIT_EDITOR="true",
+                      PYTHONDONTWRITEBYTECODE="1")
+    ROOT = Path(worktrees(Path.cwd())[0]["worktree"]).resolve()
+    COMMON = Path(git(ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve()
+    TMP = Path(tempfile.gettempdir()).resolve()
+    require(TMP != ROOT and ROOT not in TMP.parents, "Set TMPDIR outside the repository")
+    key = hashlib.sha256(f"{COMMON}:{COMMON.stat().st_ino}".encode()).hexdigest()
+    BASELINE = TMP / ("git-rail-" + key)
+    print(json.dumps(a.action(a), ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (Refusal, OSError, ValueError, KeyError, TypeError, IndexError, AttributeError,
+            subprocess.TimeoutExpired) as exc:
+        message = "Command timed out" if isinstance(exc, subprocess.TimeoutExpired) else str(exc)
+        print(json.dumps(dict(error=SECRET.sub("[redacted]", message), completed=DONE)))
+        sys.exit(1)

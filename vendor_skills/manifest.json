@@ -128,6 +128,89 @@
           "bytes": 6719
         }
       ]
+    },
+    "tstack": {
+      "repo": "t3dotgg/tstack",
+      "sha": "b4260d887cf22bd26617cdf86847138577d46414",
+      "stars": 5509,
+      "license": "MIT",
+      "species": "hybrid_pack",
+      "included_single_agent_skills": [
+        "babysit-pr",
+        "catch-up",
+        "file-pr",
+        "full-send",
+        "full-stop",
+        "leaving-pr-comments",
+        "modernize",
+        "takeover"
+      ],
+      "excluded_multi_agent_skills": [
+        "council",
+        "sol-loop"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1068
+        },
+        {
+          "path": "README.md",
+          "bytes": 2432
+        },
+        {
+          "path": "skills/babysit-pr/SKILL.md",
+          "bytes": 2121
+        },
+        {
+          "path": "skills/babysit-pr/scripts/pr-wait",
+          "bytes": 24724
+        },
+        {
+          "path": "skills/catch-up/SKILL.md",
+          "bytes": 3524
+        },
+        {
+          "path": "skills/file-pr/SKILL.md",
+          "bytes": 2818
+        },
+        {
+          "path": "skills/full-send/SKILL.md",
+          "bytes": 2434
+        },
+        {
+          "path": "skills/full-send/agents/openai.yaml",
+          "bytes": 205
+        },
+        {
+          "path": "skills/full-stop/SKILL.md",
+          "bytes": 2702
+        },
+        {
+          "path": "skills/full-stop/agents/openai.yaml",
+          "bytes": 184
+        },
+        {
+          "path": "skills/leaving-pr-comments/SKILL.md",
+          "bytes": 1868
+        },
+        {
+          "path": "skills/leaving-pr-comments/agents/openai.yaml",
+          "bytes": 198
+        },
+        {
+          "path": "skills/modernize/SKILL.md",
+          "bytes": 1892
+        },
+        {
+          "path": "skills/modernize/agents/openai.yaml",
+          "bytes": 263
+        },
+        {
+          "path": "skills/takeover/SKILL.md",
+          "bytes": 2064
+        }
+      ]
     }
   },
   "trees": {
@@ -234,6 +317,25 @@
       "skills/engineering/setup-matt-pocock-skills/SKILL.md",
       "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml",
       "skills/engineering/setup-matt-pocock-skills/domain.md"
+    ],
+    "t3dotgg/tstack": [
+      "LICENSE",
+      "README.md",
+      "skills/babysit-pr/SKILL.md",
+      "skills/babysit-pr/scripts/pr-wait",
+      "skills/catch-up/SKILL.md",
+      "skills/council/SKILL.md",
+      "skills/file-pr/SKILL.md",
+      "skills/full-send/SKILL.md",
+      "skills/full-send/agents/openai.yaml",
+      "skills/full-stop/SKILL.md",
+      "skills/full-stop/agents/openai.yaml",
+      "skills/leaving-pr-comments/SKILL.md",
+      "skills/leaving-pr-comments/agents/openai.yaml",
+      "skills/modernize/SKILL.md",
+      "skills/modernize/agents/openai.yaml",
+      "skills/sol-loop/SKILL.md",
+      "skills/takeover/SKILL.md"
     ]
   }
 }

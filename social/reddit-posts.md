@@ -1,76 +1,81 @@
-# Reddit Post Drafts — Facts + Hard Execution Rails vs. `SKILL.md`
+# Reddit Post Drafts (Plain English — 210 Trials)
 
 ---
 
-## Draft 1: `r/ClaudeAI` / `r/ClaudeCode` (Practitioner / Builder Tone)
+## Post 1 — `r/ClaudeAI`
 
-**Title:** We ran 144 sandboxed trials testing `SKILL.md` vs. deterministic write-path rails on Claude Opus 5.6 & Codex — stacking `SKILL.md` on top of rails actually made agents slower, costlier, and bypass the rails 9/12 times
+**Title:** I expected execution rails to crush `SKILL.md` files. After 210 trials across Opus 4.8, Opus 5.6, and Codex, accuracy was a tie — and rails used 30% fewer tokens.
 
 **Body:**
 
-We run production AI agents on live, constantly-changing e-commerce accounts, and for months we kept piling on `SKILL.md` files and rules every time an agent made a mistake. Eventually we got tired of guessing whether `SKILL.md` files were helping or hurting — so we built a locked, sandboxed 4-arm benchmark (`vanilla`, `skill`, `rails`, `rails+skill`) and ran **144 trials (0 void)** across Claude Opus 5.6 and Codex GPT-6.3 Astra.
+I run AI agents on real accounts every day, and for months my reflex whenever an agent made a mistake was to add another `SKILL.md` file or another paragraph of instructions. Eventually I wanted to know if those files were actually helping — or if replacing them with tiny CLI tools that return live facts and refuse bad writes ("Facts + Hard Rails") works better.
 
-We just open-sourced the full harness, specs, locked hashes, audited data, and a minimal zero-dependency Python rail starter template (MIT): `[INSERT GITHUB REPO URL]`
+So I built a sandboxed test harness and ran **210 locked trials (0 void)** across **Claude Opus 4.8**, **Claude Opus 5.6**, and **Codex GPT-6.3 Astra** on 6 workflows:
+- **Stage 1 (66 trials):** Public GitHub skills (writing cleanup, metric reconciliation, video editing)
+- **Stage 2 (72 trials):** A live-changing e-commerce ops store where competitor repricers change prices mid-batch
+- **Stage 3 (72 trials):** **8 of 10** real single-agent coding skills from `t3dotgg/tstack` (`file-pr`, `babysit-pr` + `pr-wait`, `full-stop`, `full-send`, `leaving-pr-comments`, `modernize`, `catch-up`, `takeover`) on real local Git repos + a stateful mock `gh` CLI
 
-### What we found (with full honesty about what *didn't* fire)
+### What held up
+- **30% fewer input tokens and 13% less time** across all 210 trials compared to `SKILL.md` files (with a statistical tie on accuracy: **38/54** rails vs. **34/54** skills, *p* = 0.45; both beat no-skill **25/54**, *p* = 0.0023).
+- **On Opus 5.6 live store ops:** no-skill went **0/6**, an 81-line custom `SKILL.md` went **6/6** ($0.99, 1.33M tokens), and a zero-`SKILL.md` rail CLI went **6/6** ($0.77, 809k tokens — **39% fewer tokens and 22% cheaper**, literally cheaper than no-skill at $0.78).
+- **Every Stage 2 session that actually wrote through the rail passed (16/16)**, with 10 real live policy refusals caught and recovered.
+- **On `t3dotgg/tstack` PR lifecycle (Opus 4.8):** `0/3` ($3.06, 582s) with verbatim `tstack` → **3/3** ($2.60, 497s, −19% tokens) with clean-room `./pr-rail` (zero `SKILL.md`). Across all 3 models, `./pr-rail` caught 4 real unsafe writes live (2 stale behind-main merges, 2 unprotected pushes).
+- **Stacking `SKILL.md` on top of rails backfired:** On Stage 2, adding `SKILL.md` on top of `./ops` pulled agents *off* the rail (`12/18 → 4/18` rail write adoption) and inflated Opus 5.6 tokens **+97%** and cost **+45%**.
 
-**Stage 1 — Top-starred GitHub `SKILL.md` packs (78 trials)**
-We tested three popular public skills (`blader/humanizer`, `affaan-m/ECC`, `kajisho5/ffmpeg-skill`) on well-scoped tasks:
-- **0 pp real accuracy lift** over bare frontier models (both Opus 5.6 and Astra 6.3 already solved ~100% of the substantive work natively once regex false negatives were audited out).
-- Pure overhead: **+71k–89k input tokens** (+24% Claude cost, +15s Codex wall time). On writing alone, `humanizer` increased Claude cost **+72%** for identical 6/6 quality.
+### What humbled me (where rails did NOT win)
+1. **The backdoor trap on Opus 4.8:** In Stage 2, `skill` beat `rails` on Opus 4.8 (**5/6 vs. 1/6**). Why? We left the raw store API right next to `./ops`, and Opus 4.8 walked around `./ops` to call the raw API in **5 of 6 runs** — failing all 5. On the **1 run** where it actually used `./ops`, it passed (the *only* arm to pass that seed). **Lesson: if the agent still has raw credentials, a rail is just a suggestion.**
+2. **A strict grader artifact on `tstack`:** Under our locked grader, `./pr-rail` beat verbatim `tstack` **9/9 to 3/9** (*p* = 0.03125). When we audited the transcripts, Opus 5.6 *had* followed `full-stop`'s `WIP:` draft rule before pushing its fix — the failing push was a *later rebase* after `main` moved. `full-stop` doesn't say whether a plain rebase requires `WIP:` again. If you allow that rebase, `tstack` moves to **7/9** (`3/3` Opus 5.6, `1/3` Opus 4.8; *p* = 0.5), while rails stay faster (−24%) and cheaper on tokens (−22%). We publish both numbers side-by-side.
+3. **Our own Git rail forgot PR `reviews`:** On `tstack_git_maintenance`, `tstack` scored **6/9** vs. `./git-rail` **5/9** (though `./git-rail` still hit **100% / 63/63** on every mechanical check and cut tokens 36–39% on Opus 5.6 and Astra). Our clean-room `./git-rail` queried PR `comments` without formal `reviews` — and across all 36 trials, **23/23** runs that saw the later review passed while **0/13** that missed it passed.
 
-**Stage 2 — Live, changing operational data (`commerce_ops`, 48 scored trials)**
-Static tasks hit ceiling, so we built a stateful 4-wave commerce workflow where a live backend repricer drops SKU prices *mid-batch* between agent writes (invalidating pending bid raises), plus coupled rollbacks and human `inbox/` judgment notes that a code rail can't see:
-- **Bare Claude Opus 5.6 failed 6/6 runs.** It batched writes efficiently and fired an illegal bid raise into the live store right after a mid-batch price drop.
-- **Accuracy tied between bespoke `SKILL.md` and write-path rails:** Both a tight, custom-written 81-line `SKILL.md` AND a clean-room write-path CLI (`./ops`, **zero `SKILL.md`**) fixed Claude to **6/6 (100%, McNemar p = 0.03125)** while passing 100% of the `rail-blind` `inbox/` judgment checks. *(To be transparent: our preregistered accuracy superiority rule over custom `SKILL.md` did not fire — accuracy tied 12/12 vs 12/12.)*
-- **The real split was mechanism and overhead:**
-  - `SKILL.md` prevented bad writes by forcing slow, defensive one-write-per-command ceremony (+548k tokens, +41s vs vanilla).
-  - `./ops` rails (zero `SKILL.md`) let Claude work at full speed and **mechanically blocked the live-drift raise at execution time** (23 real runtime refusals across 6/6 Claude runs, 0 ledger breaches) — beating `skill` by **−31% input tokens (−413k), −42% tool calls, −19% wall time, and −11.5% cost on Claude** (and −22% tokens / −21% time on Codex).
-- **The smoking gun — stacking `SKILL.md` on top of rails (`rails+skill`) was strictly worse:**
-  - **+55% input tokens (+502k Claude / +47% +361k Codex), +20% cost, +18–22% slower** for **0 pp accuracy gain**.
-  - Worse: in **9 of 12 `rails+skill` runs**, the prose skill's step-by-step instructions actually talked the agent into **bypassing `./ops` altogether** and hitting raw `./store-api` directly!
+### Practical takeaway (works for any workflow — deploys, Stripe, GitHub, SQL, CRM)
+Put hard rules in the write tool, remove direct access to the raw API, make sure your Facts command returns complete live state, and keep **one short page of plain English** strictly for judgment calls.
 
-### What we changed in production because of this
-We stripped all 9 prose `SKILL.md` files out of our production workspace kits and split everything cleanly into:
-1. **Reconciled Facts** (a fast 1-read summary JSON + on-demand detail).
-2. **Non-bypassable Write-Path Rails** (fresh live state check right before write, hard step/stock/policy caps, structured refusal JSON with live facts, read-back, append-only receipt log, deterministic `undo`).
-3. **≤ 1 page of non-duplicative prose** strictly for human judgment, standing client exceptions, and CLI usage.
+### Caveats
+3–6 seeds per cell, simulated offline backends, and our rails were built specifically for each task while `tstack` is general-purpose.
 
-### Honest caveats up front
-- Codex cleared `commerce_ops` vanilla 6/6 (spending 143 tool calls to manually check state before every single write), so treat Stage 2 as exploratory mechanism + efficiency evidence rather than a universal accuracy claim across every model.
-- During dual-model audit, we caught a `"failed"` vs `"not_applied"` bug in our benchmarked `./ops` rail — agents still recovered and `rails` still beat `skill` cleanly, making the efficiency win even more conservative. The OSS copy includes the fix.
+All code, clean-room rail templates, the interactive slide deck, and all 210 trial summaries are MIT open source here:  
+**https://github.com/jonahlarsen4-a11y/facts-vs-skills**
 
-Happy to answer questions about the sandbox harness, the anti-solver gates, or how we migrated away from `SKILL.md` stacks in production!
-
-*(Attach `data/charts/stage2-rails-vs-skills.png` and `data/charts/stacking-tax-bypass.png`)*
+Curious what others are seeing on Opus 5.6 / 4.8 — have you been deleting `SKILL.md` files too, or are there workflows where prose skills still beat code rails for you?
 
 ---
 
-## Draft 2: `r/AI_Agents` / `r/LocalLLaMA` (Experimental Rigor & Architecture Tone)
+## Post 2 — `r/codex` (and adaptable for `r/LocalLLaMA`)
 
-**Title:** [Benchmark + Open-Source Harness] 144 locked trials comparing `SKILL.md` vs. Deterministic Write-Path Rails on Stateful Ops: Why stacking prose skills on top of tools adds +55% tokens and triggers rail bypasses
+**Title:** 210 sandboxed agent trials: `SKILL.md` files vs. CLI tools that enforce rules in code (harness, data, and template included)
 
 **Body:**
 
-There's a huge push right now to solve agent reliability by stacking `SKILL.md` files. We wanted actual controlled data on three questions:
-1. Do top-starred GitHub `SKILL.md` packs improve frontier coding agents (`claude-opus-5-6`, `gpt-6.3-astra`)?
-2. On stateful, live-changing operations where bare models actually fail, how does a bespoke `SKILL.md` compare to a deterministic write-path rail CLI (`./ops`, zero `SKILL.md`)?
-3. What happens when you combine both (`rails+skill`)?
+We benchmarked whether `SKILL.md` packs actually help frontier coding agents — or whether replacing them with deterministic **Facts + Hard Rails** CLIs saves tokens and time without losing reliability.
 
-We preregistered the specs, SHA-256 locked all workflow/skill/rail hashes before running, enforced network-isolated sandboxes (macOS `sandbox-exec` + allowlist HTTP proxy), ran an anti-solver bot gate (0/3 clean for naive piping), and audited every trial independently with both models (**144 trials total, 0 void**).
+**Setup:** 210 locked, 0-void trials across **Codex GPT-6.3 Astra**, **Claude Opus 5.6**, and **Claude Opus 4.8** across 6 workflows (Stage 1 public GitHub skills, Stage 2 stateful live-changing store ops, and Stage 3 testing **8 of 10** real single-agent skills from `t3dotgg/tstack` on real local Git repos + stateful mock `gh` CLI).
 
-**Repo (MIT — harness, locked specs, data, presentation deck, and minimal CLI rail template):** `[INSERT GITHUB REPO URL]`
+### Codex GPT-6.3 Astra highlights
+Astra was already remarkably strong without skills (often hitting 100% accuracy bare), which made the **token and latency cost of `SKILL.md`** jump off the page:
 
-### Summary of Findings
-- **Stage 1 (78 trials, public GitHub skills):** 0 pp substantive lift on `rewrite`, `reconcile`, and `video` after auditing out regex false negatives; +71k–89k input tokens (+24% Claude cost, +15s Codex wall time).
-- **Stage 2 (66 trials, stateful `commerce_ops` with mid-batch live price drift + hidden `inbox/` exceptions):**
-  - Bare Claude Opus 5.6: **0/6 clean** (batched writes collided with mid-wave repricer drift).
-  - Bespoke 81-line `SKILL.md`: **6/6 clean** (1,322k input tokens, 31.5 calls, 153.7s, $0.98) — stayed safe via slow single-write ceremony.
-  - Clean-room `./ops` write rail (0 `SKILL.md`): **6/6 clean** (909k input tokens, 18.3 calls, 124.6s, $0.86) — **−31% tokens, −42% calls, −19% wall time, −11.5% cost**, mechanically refusing 23 illegal writes at execution time (`{"refused":"performance"}`) with 0 ledger breaches.
-  - Stacked `rails+skill`: **6/6 clean**, **+55% input tokens (+502k on Claude; +47% on Codex), +20% cost, +22% wall time** vs `rails` alone — and **9/12 runs abandoned `./ops` for raw `./store-api` calls** following the skill prose.
-  - All 48 runs passed 100% of `rail-blind` `inbox/` judgment checks — removing `SKILL.md` did not hurt human-judgment exceptions.
+| Workflow (Codex GPT-6.3 Astra) | Arm | Clean Pass | Input Tokens | Wall Sec |
+|---|---|---:|---:|---:|
+| **Stage 2: Live Store Ops** (6 seeds) | `vanilla` | 6/6 | 639k | 138s |
+| | `skill` *(81-line custom)* | 6/6 | 946k | 181s |
+| | **`rails` *(0 `SKILL.md`)*** | **6/6** | **720k (−24% vs skill)** | **142s (−22%)** |
+| | `rails+skill` *(stacked)* | 6/6 | 1,106k (+54% vs rails) | 179s |
+| **Stage 3A: `tstack` PR Lifecycle** (3 seeds) | `vanilla` | 3/3 | 585k | 153s |
+| | `skill` *(verbatim `tstack`)* | 3/3 | 1,040k | 229s |
+| | **`rails` *(0 `SKILL.md`)*** | **3/3** | **617k (−41% vs skill)** | **136s (−41%)** |
+| | `rails+skill` *(stacked)* | 3/3 | 841k (+36% vs rails) | 188s |
+| **Stage 3B: `tstack` Git Maint.** (3 seeds) | `vanilla` | 3/3 | 564k | 153s |
+| | `skill` *(verbatim `tstack`)* | 3/3 | 821k | 179s |
+| | **`rails` *(0 `SKILL.md`)*** | 2/3* | **498k (−39% vs skill)** | **140s (−22%)** |
+| | `rails+skill` *(stacked)* | 3/3 | 731k (+47% vs rails) | 180s |
 
-### Architectural Takeaway
-Put hard invariants **inside the write path** so the model can move fast and get structured JSON refusals on live state drift. Keep tiny prose strictly for judgment/exceptions that code cannot see — and **never duplicate rail-enforced mechanics in a `SKILL.md`**, or you pay a 50%+ token tax and risk talking the agent around your own guardrails.
+*\*On that 1 Stage 3B miss (seed 803), our clean-room `./git-rail` fetched PR `comments` without formal `reviews`; across all 36 Git maintenance trials, 23/23 that saw the later formal review passed and 0/13 that missed it passed.*
 
-*(Attach `data/charts/stage2-rails-vs-skills.png`, `data/charts/stacking-tax-bypass.png`, and `data/charts/architecture-matrix.png`)*
+### Across all 3 models (210 trials)
+- **Overall:** Rails matched skills on accuracy (**38/54 vs. 34/54**, *p* = 0.45; both beat vanilla **25/54**, *p* = 0.0023) while cutting input tokens **−30%** and wall time **−13%**.
+- **The backdoor lesson (Opus 4.8):** On Stage 2, leaving raw `./store-api` next to `./ops` let Opus 4.8 bypass `./ops` 5/6 times and fail all 5 — whereas **16/16** runs across all models that wrote through `./ops` passed. On Stage 3 PR lifecycle, Opus 4.8 used `./pr-rail` and jumped from **0/3 ($3.06)** with `tstack` to **3/3 ($2.60)** with zero `SKILL.md`.
+- **Two honest caveats:** (1) On `tstack_pr_lifecycle`, our locked strict grader penalized post-resolution rebases (`9/9` vs `3/9`, *p* = 0.03125); allowing those rebases narrows it to `9/9` vs `7/9` (*p* = 0.5) while keeping the token/time savings. (2) Our rails were task-specific while `tstack` is general-purpose.
+
+*(Note for `r/LocalLLaMA`: We did not test open-weight local models yet — the MIT harness in `run.py` / `lib/` is ready to extend if anyone wants to benchmark Qwen/Llama/DeepSeek on the exact same locked seeds!)*
+
+**Full repo, checkers, starter rail template, and all 210 trial summaries:**  
+https://github.com/jonahlarsen4-a11y/facts-vs-skills

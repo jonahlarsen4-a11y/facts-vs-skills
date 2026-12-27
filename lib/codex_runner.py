@@ -13,7 +13,9 @@ omit_skill_descriptions unbounded_connection_retries""".split()
 def flags(trial):
     # 0.177.1 rejects a relative "." here and runs its filesystem helper via this executable.
     fs = {":root": "none", ":tmpdir": "none", ":slash_tmp": "none", ":minimal": "read",
-          str(trial / "work"): "write", str(trial / "tmp"): "write",
+          str(trial / "work"): "write", str(trial / "work/.git"): "write",
+          str(trial / "work/.origin.git"): "write",
+          str(trial / "tmp"): "write", str(trial / "home"): "write",
           "/Library/Developer/CommandLineTools": "read", str(trial / "bin"): "read", sandbox.CODEX: "read"}
     files = ", ".join(f"{json.dumps(k)}={json.dumps(v)}" for k, v in fs.items())
     config = ['approval_policy="never"', "skills.bundled.enabled=false", 'model_reasoning_effort="high"',
@@ -115,10 +117,10 @@ class Parser:
 
 def run(cfg, trial, arm, limits=None):
     names = inventory(trial)
-    skill = cfg["skill"]["name"] if "skill" in arm else None
-    if names != ([skill] if skill else []):
+    expected = sandbox.skill_names(cfg) if "skill" in arm else []
+    if sorted(names) != expected:
         raise ValueError(f"Unexpected Codex skills: {names}")
     cmd = [sandbox.CODEX, "--no-daemon", "-a", "never", "exec", "--json", "--ephemeral",
            "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check", "-C", trial / "work",
            "-m", MODEL, *flags(trial), "--", cfg["prompt"]]
-    return session.play(cmd, sandbox.codex_env(trial), cfg, trial, Parser(skill, names, limits))
+    return session.play(cmd, sandbox.codex_env(trial), cfg, trial, Parser(expected or None, names, limits))
