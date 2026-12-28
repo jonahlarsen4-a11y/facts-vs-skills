@@ -18,12 +18,14 @@ Domains tested: **live store/ads ops**, **production deploys + SQL row caps + St
 
 ## The Pattern (Plain English)
 
-A `SKILL.md` file asks an agent to *remember* your rules. A **Facts + Hard Rails** CLI checks live reality right before a change lands and says **no** if a rule would break.
+A `SKILL.md` file asks an agent to *remember* your rules. **Facts + Hard Rails** splits the job cleanly: **keep one short plain-English page for goals and judgment, and put every hard rule in a small CLI** that checks live reality right before a change lands and says **no** if a rule would break.
 
-- **One read command (`facts` / `inspect`)** returns complete, reconciled live state as JSON.
-- **One write command** re-checks every hard rule against live state at execution time, refuses bad writes on exit 1 with an exact reason, and only then talks to the real API.
-- **Keep raw API access out of the agent's workspace** so older or hurried models cannot walk around the rail.
-- **Keep one short page of plain English** strictly for judgment calls the tool cannot see (human context, tradeoffs, code design).
+> **Clarification:** `"0 SKILL.md"` means zero sprawling procedural rulebooks restating mechanical checks — **not** "zero instructions." The agent still gets the task goal plus a short ≤ 1-page plain-English doc for priorities, tradeoffs, and when to stop and ask a human.
+
+- **One read command (`facts` / `inspect`)** returns complete, reconciled live state as JSON — with a `fetched_at` timestamp and explicit `null`/`[]` keys for every checked domain so silence is never misread as "all clear."
+- **One write command** re-checks every hard rule against live state at execution time, refuses bad writes on exit 1 with structured JSON (`refused`, `retryable`, `next_step`, `facts`), logs every refusal to an append-only refusal log, and only then talks to the real API.
+- **Keep raw API access and credentials behind a real boundary** (read-only mount, separate service `uid`, or daemon/server boundary — not just `chmod -w` under the same user) so models cannot walk around or patch the rail.
+- **Keep one short page of plain English** strictly for judgment calls the tool cannot see (goals, tradeoffs, code design, and a 1-line "stop and report on terminal refusals" rule).
 
 | Job | What a `SKILL.md` file says | What a Hard Rail CLI does |
 |---|---|---|
@@ -33,7 +35,7 @@ A `SKILL.md` file asks an agent to *remember* your rules. A **Facts + Hard Rails
 | **GitHub PRs** | *"Don't merge on red or behind main"* | Refuses merges while behind `main`, on failing checks, or on unprotected `WIP:` pushes |
 | **Store / Ads Ops** | *"Re-check price before raising bids"* | Re-fetches live price & margin at write time and blocks mid-batch repricer violations |
 
-Ready to use this in your own repo? Start with **[pattern/README.md](pattern/README.md)**, **[pattern/MIGRATION_CHECKLIST.md](pattern/MIGRATION_CHECKLIST.md)**, and the drop-in ~140-line starter script **[pattern/minimal_rail_template.py](pattern/minimal_rail_template.py)**.
+Ready to use this in your own repo? Start with **[pattern/README.md](pattern/README.md)**, **[pattern/MIGRATION_CHECKLIST.md](pattern/MIGRATION_CHECKLIST.md)**, and the drop-in Python starter **[pattern/minimal_rail_template.py](pattern/minimal_rail_template.py)** (stdlib only — includes `fetched_at` + explicit empty domain keys, `retryable` vs. terminal refusals, append-only `rail-refusals.jsonl` + `rail-receipts.jsonl`, and deterministic `undo`).
 
 ---
 
@@ -82,7 +84,7 @@ We hit three real rail-engineering bugs during development, fixed each one on fr
 | **2. Git Maint.** *(36 diag. trials)* | `5/9` vs. `6/9` | **Incomplete facts:** `./git-rail` queried PR `comments` without formal `reviews` (`23/23` passed when review seen vs. `0/13` when missed). | **`7/9` (`8/9` stacked) vs. `6/9`** *(100% mechanical, Opus 4.8 `0/3 → 1/3–2/3`)* |
 | **3. Deploy / SQL** *(36 diag. trials)* | `3/9` vs. `9/9` *(Claude `0/12`, Codex `6/6` tampered)* | **Buggy rail + writable executable:** `is_open()` rejected a valid Wave-3 retry. Claude obeyed safely (`0/12`); Codex patched `./ship-ops` live in all 6 rail runs! | **`9/9` vs. `9/9`** *(−43% tokens, −28% USD, 0 bypasses, 0 tampering)* |
 
-**Takeaway:** A buggy rail is worse than no rail (Stage 4 v1 took Claude from `4/6` vanilla to `0/12`), a rail with a backdoor is a suggestion, and a rail with incomplete facts blinds the agent. Build rails small, test every retry/error branch end-to-end, make the facts query complete, and keep credentials and rail binaries non-writable by the agent.
+**Takeaway:** A buggy rail is worse than no rail (Stage 4 v1 took Claude from `4/6` vanilla to `0/12`), a rail with a backdoor is a suggestion, and a rail with incomplete facts blinds the agent. Build rails small, test every retry/error branch and missing domain key end-to-end, log every refusal to an append-only file (`rail-refusals.jsonl`), and enforce real isolation in production (read-only mount, separate service `uid`, or daemon/server boundary holding credentials — `chmod -w` under the same `uid` does not stop a coding agent from running `chmod +w`).
 
 ![The 3 Mistakes That Break Rails & The Universal Architecture Matrix](data/charts/04-three-lessons-and-pattern.png)
 
