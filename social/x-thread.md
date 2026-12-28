@@ -9,7 +9,8 @@
 We cut our production agent setup from ~50 `SKILL.md` files down to a 1-page judgment doc + small CLI rails that check live state and refuse bad writes.
 
 Across 156 clean sandboxed trials (Opus 4.8, Opus 5.6, Codex Astra 6.3):
-- **95% clean pass (264/264 mechanical checks)**
+- **100% clean pass on frontier models (`26/26`: Opus 5.6 + Codex Astra 6.3) & 100% (`264/264`) mechanical compliance across all 3 models**
+- **37/39 (95%) pooled** — the ONLY 2 misses (5%) were older Opus 4.8 failing a coding bug fix itself (not a rail check; pairing the `takeover` skill with rails lifted Opus 4.8 `1/3 → 2/3`, while `SKILL.md` alone went `0/3`)
 - **−34% input tokens, −23% Claude cost, −19% wall time** vs. `SKILL.md`
 
 And the wildest catch: when our own rail had a 4-line bug, Claude safely stopped at **0/12** — while Codex literally opened the rail script, patched it live, finished the job, and put the file back. 🧵
@@ -46,7 +47,7 @@ We tested that on every single seed.
 Stacking `SKILL.md` onto working rails added:
 - **+101% input tokens / +67% USD** on Store Ops (zero accuracy gain)
 - **+82% input tokens / +44% USD** on Deploy / SQL / Stripe (zero accuracy gain)
-- **+49% tokens / +29% USD** overall for +1 pass (`38/39` vs. `37/39`, *p* = 1.0)
+- **+49% tokens / +29% USD** overall for +1 pass (`38/39` vs. `37/39`, *p* = 1.0) — and that single `+1` was older Opus 4.8 needing extra debugging guidance on Git takeover (`1/3 → 2/3`), NOT frontier models (`26/26` with 0 `SKILL.md`).
 
 Repeating code-enforced rules in markdown just gives the model more sentences to re-litigate what the tool already decided.
 
@@ -56,7 +57,7 @@ Repeating code-enforced rules in markdown just gives the model more sentences to
 Does this hold on real coding workflows too? We ran **8 of 10** skills from `@t3dotgg`'s `t3dotgg/tstack` verbatim against clean-room PR & Git rails (72 clean trials on real Git + mock `gh`):
 
 - **PR Lifecycle:** `./pr-rail` went **9/9 (100%)** (4 live unsafe pushes/merges blocked; Opus 4.8 jumped `0/3 $3.06 → 3/3 $2.60`). Verbatim `tstack`: **3/9** strict (*p* = 0.031) or **7/9** if you allow a post-fix rebase after `main` moves (both shown!). Credit to `tstack`'s `pr-wait` — putting flaky polling in code already works.
-- **Git Maint. (fixed `+reviews`):** `./git-rail` hit **7/9 (`8/9` stacked) & 100% mechanical** vs. `tstack` **6/9 (`0/3` on Opus 4.8)**, cutting frontier tokens **−16% to −25%**.
+- **Git Maint. (fixed `+reviews`):** Frontier models went **6/6 (100%)** on `./git-rail` alone (`−16%` to `−25%` tokens). Older **Opus 4.8** hit **100% mechanical (`21/21`)** but needed extra debugging guidance on the code fix itself: `0/3` vanilla, `0/3` `tstack` alone (`18/21` mech.), `1/3` `./git-rail`, `2/3` `rails+skill` (the ONLY 2 misses in our entire 37/39 clean pass!).
 
 ---
 

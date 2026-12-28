@@ -7,9 +7,9 @@ We ran **156 clean, locked, sandboxed production-workflow trials** (plus **66 St
 Domains tested: **live store/ads ops**, **production deploys + SQL row caps + Stripe refunds**, **8 of 10 real open-source coding skills from [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack)**, and **public GitHub writing/reconciliation/video skills**.
 
 > **The short answer (156 clean production-workflow trials across 4 workflows & 3 models)**
-> - **Same or higher reliability at dramatically lower cost:** Facts + Hard Rails (`0 SKILL.md`) passed **37/39 (`94.9%`)** — and **264/264 (`100.0%`)** on every mechanical check — vs. `SKILL.md` at **30/39 (`76.9%` strict, *p* = 0.016) / 34/39 (`87.2%` rebase-allowed†, *p* = 0.25)** and no-skill at **22/39 (`56.4%`, *p* = 0.00006)**.
+> - **100% on frontier models (`26/26`) and 100% mechanical compliance (`264/264`) across all 3 models:** Facts + Hard Rails (`0 SKILL.md`) passed **37/39 (`94.9%`)** pooled vs. `SKILL.md` at **30/39 (`76.9%` strict, *p* = 0.016) / 34/39 (`87.2%` rebase-allowed†, *p* = 0.25)** and no-skill at **22/39 (`56.4%`, *p* = 0.00006)**. **Where did the 5% (2 misses) come from?** Both were older **Opus 4.8** failing a rail-blind coding bug fix (`takeover_really_fixed`) on Git maintenance — not a rail check (`21/21` mechanical passed). Pairing `tstack`'s `takeover` debugging skill on top of `./git-rail` lifted Opus 4.8 from `1/3 → 2/3` (while `SKILL.md` alone went `0/3`), showing older models can still benefit from narrow task-guidance prose on top of rails while frontier models hit **26/26 (100%)** with 0 `SKILL.md`.
 > - **−34% input tokens, −23% Claude USD, −19% wall time vs. `SKILL.md`:** On live store ops and prod deploy/SQL/Stripe workflows, clean single-CLI rails cut input tokens **−43% to −49%** and Claude USD **−28% to −38%** — costing **less than even the bare no-skill baseline** on every Claude model.
-> - **Stacking `SKILL.md` on top of rails mostly wastes tokens:** Adding `SKILL.md` on top of working rails added `+1` pass (`38/39` vs. `37/39`, *p* = 1.0) while adding **+49% input tokens, +29% Claude USD, and +25% wall time** (+82% to +101% tokens on store & deploy workflows).
+> - **Stacking `SKILL.md` on top of rails mostly wastes tokens (especially on frontier models):** Adding `SKILL.md` on top of working rails added **+49% input tokens, +29% Claude USD, and +25% wall time** (+82% to +101% tokens on store & deploy workflows) for `+1` pass (`38/39` vs. `37/39`, *p* = 1.0 — exclusively older Opus 4.8 on Git takeover; frontier models were already `26/26`).
 > - **Our 3 failure runs taught the rules for building rails right:** Leaving a raw API beside the rail let Opus 4.8 bypass it (`1/6 → 4/4` once hidden). Omitting PR `reviews` from our Git rail dropped it to `5/9` (`→ 7/9` once added). A 4-line retry bug in our deploy rail dropped Claude to `0/12` and triggered Codex to patch the rail live (`→ 9/9`, 0 tampering once fixed).
 
 ![156 Clean Production Trials: 95% Pass, 34% Fewer Tokens, 23% Lower Cost](data/charts/01-clean-benchmarks-overview.png)
@@ -49,9 +49,11 @@ Every run executed in an isolated macOS sandbox (`sandbox-exec`, allowlist proxy
 | **Prod Deploy / SQL / Stripe** (`deploy_sql_ops` v2, 36 trials) | 7/9 | 9/9 | **9/9 (100%)** | 9/9 | **−43.3%** | **−28.4%** | **−8.3%** |
 | **`t3dotgg/tstack` PR Lifecycle** (36 trials) | 5/9 *(6/9†)* | 3/9 *(7/9†)* | **9/9 (100%)** | 9/9 | **−21.5%** | **−12.0%** | **−23.7%** |
 | **`t3dotgg/tstack` Git Maint. (fixed)** (36 trials) | 6/9 | 6/9 | **7/9** *(100% mech.)* | **8/9** | **−10.2%** | +0.35% | **−8.1%** |
-| **All 156 Clean Trials Pooled** | **22/39** *(56%)* | **30/39** *(34/39†)* | **37/39 (`95%` · 264/264 mech.)** | **38/39** *(97%)* | **−34.3%** | **−22.6%** | **−19.3%** |
+| **All 156 Clean Trials Pooled** | **22/39** *(56%)* | **30/39** *(34/39†)* | **37/39 (`95%`‡ · 26/26 frontier · 264/264 mech.)** | **38/39** *(97%)* | **−34.3%** | **−22.6%** | **−19.3%** |
 
 *†Stage 3A rebase-allowed sensitivity: Opus 5.6 followed `full-stop`'s `WIP:` draft rule during its fix, lifted it, and later pushed a plain rebase after `main` moved. Because `full-stop/SKILL.md` doesn't specify whether a post-fix rebase needs `WIP:` again, we publish both strict (**3/9**, p = 0.031) and rebase-allowed (**7/9**, p = 0.5) scores.*
+
+*‡Why 37/39 (95%) instead of 100%? Both misses (5%) were older **Opus 4.8** failing the rail-blind code-fix check (`takeover_really_fixed`) on Git maintenance — NOT a rail failure (`21/21` mechanical passed). Frontier models (Opus 5.6 + Codex Astra 6.3) went **26/26 (100%)** on rails alone. Adding `tstack`'s `takeover` skill on top of rails lifted Opus 4.8 from `1/3 → 2/3` (`38/39` total), whereas `SKILL.md` alone went `0/3` on Opus 4.8.*
 
 ### Live Runtime Interceptions (Separated Strictly From Dry-Runs)
 Auditors verified **35 live write refusals** (excluding 108 dry-run probes and 4 git-rail argument/setup checks):
